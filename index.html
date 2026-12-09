@@ -4983,28 +4983,46 @@
         }
         const item = list[idx];
         highlightP1PlayingCard(item.id);
-        updateP1NowPlayingBar(`▶ Shadowing ${idx + 1} / ${list.length}: ${item.phrase}`);
         p1SkipCallback = () => {
           if (!p1ShadowActive || myToken !== p1ShadowToken) return;
           if (p1ChainTimer) { clearTimeout(p1ChainTimer); p1ChainTimer = null; }
           idx++;
           runNext();
         };
-        speakP1Text(item.speakWord, 'US', p1Speed, () => {
+
+        const pairs = (Array.isArray(item.audioPairs) && item.audioPairs.length > 0)
+          ? item.audioPairs
+          : [{ en: item.speakWord, ex: item.example }];
+
+        let pIdx = 0;
+        function runPair() {
           if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-          scheduleNext(() => {
-            speakP1Text(item.example, 'US', p1Speed, () => {
-              if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-              scheduleNext(() => {
-                speakP1Text(item.example, 'UK', p1Speed, () => {
-                  if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-                  idx++;
-                  scheduleNext(runNext, 1100);
-                });
-              }, 550);
-            });
-          }, 450);
-        });
+          if (pIdx >= pairs.length) {
+            idx++;
+            scheduleNext(runNext, 950);
+            return;
+          }
+          const p = pairs[pIdx];
+          const exEn = p.ex || item.example;
+          const tag = pairs.length > 1 ? ` [${pIdx + 1}/${pairs.length}: ${p.en}]` : '';
+          updateP1NowPlayingBar(`▶ Shadowing ${idx + 1} / ${list.length}: ${item.phrase}${tag}`);
+          speakP1Text(p.en, 'US', p1Speed, () => {
+            if (!p1ShadowActive || myToken !== p1ShadowToken) return;
+            scheduleNext(() => {
+              speakP1Text(exEn, 'US', p1Speed, () => {
+                if (!p1ShadowActive || myToken !== p1ShadowToken) return;
+                scheduleNext(() => {
+                  speakP1Text(exEn, 'UK', p1Speed, () => {
+                    if (!p1ShadowActive || myToken !== p1ShadowToken) return;
+                    pIdx++;
+                    scheduleNext(runPair, pIdx < pairs.length ? 650 : 100);
+                  });
+                }, 500);
+              });
+            }, 400);
+          });
+        }
+        runPair();
       }
       runNext();
     }
