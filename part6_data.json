@@ -1256,5 +1256,21 @@
     ],
     "answer": "eligible",
     "explanation": "① Dấu hiệu (Quy tắc 8.1): 4 đáp án đều là Tính từ. Soi tiêu đề 'Product Warranty & Return Policy' và từ khóa 'authorized dealers', 'service plan', 'original receipt', 'free replacement' → chủ đề Chính sách / Bảo hành (kèm giới từ cứng 'eligible for').\n② Loại trừ & Chốt: Loại 'crowded' (đông đúc), 'scenic' (cảnh đẹp), 'portable' (di động). Chọn 'eligible' (đủ điều kiện).\n③ Nghĩa cụm: are eligible for a free replacement = đủ điều kiện được đổi mới miễn phí."
+  },
+  {
+    "id": "p6_75",
+    "tier": "450",
+    "group": "Đặc sản Part 6 — 2. Trạng từ liên kết đầu câu & Bẫy dấu câu",
+    "rule": "Quy tắc 6.1 — Trạng từ liên kết đầu câu & Bẫy dấu phẩy",
+    "theory": "🔑 Chốt nhanh: Đọc kẹp 1 câu trước + 1 câu chứa chỗ trống để bắt 6 quan hệ ý nghĩa. Nhớ: trạng từ liên kết KHÔNG nối 2 mệnh đề qua dấu phẩy (,)!\n● 6 Nhóm Trạng từ liên kết ETS ra đều nhất:\n  1. Bổ sung ý (Ngoài ra): [ In addition ], [ Furthermore ], [ Moreover ], [ Also ] — VD: In addition, members get free parking.\n  2. Kết quả (Do đó): [ Therefore ], [ As a result ], [ Consequently ] — VD: Therefore, unit costs fell sharply.\n  3. Tương phản / Thay thế: [ However ], [ Nevertheless ] (Tuy nhiên — VD: Sales rose. However, profit fell) | [ Instead ] (Thay vào đó — VD: The hall is booked. Instead, we will meet in Room C).\n  4. Song song cùng thời điểm: [ Meanwhile ] (Trong khi đó) — VD: Crews are upgrading heating. Meanwhile, heaters are available.\n  5. Hậu quả nếu KHÔNG làm theo: [ Otherwise ] (Nếu không thì — đứng sau yêu cầu/hạn chót) — VD: Submit before May 1. Otherwise, reservations will be canceled.\n  6. Ví dụ minh họa: [ For example ], [ For instance ] — VD: Many perks are included. For example, gym access is free.\n⚠️ Bẫy dấu câu sống còn:\n  • However, Therefore, Meanwhile, Otherwise CHỈ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n  • Thấy 'S + V, [ ___ ] S + V' → LOẠI NGAY nhóm này, chọn Liên từ [ but / so / although / because / while ] — VD: Costs rose, so we adjusted prices (LOẠI 'therefore').",
+    "question": "Notice to All Tenants:\nOur building offers several eco-friendly amenities to help offices lower energy bills. -- (135) --, motion-sensor lighting has been installed in every hallway and stairwell.",
+    "options": [
+      "However",
+      "For example",
+      "Otherwise",
+      "Instead"
+    ],
+    "answer": "For example",
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Trạng từ liên kết Part 6): Câu trước nêu khái quát 'nhiều tiện ích tiết kiệm năng lượng' (several eco-friendly amenities); câu sau đưa 1 ví dụ cụ thể ('đèn cảm biến chuyển động ở hành lang').\n② Loại trừ & Chốt: Mối quan hệ Khái quát → Ví dụ minh họa → chọn 'For example' (Ví dụ như). Loại 'However' (tương phản), 'Otherwise' (nếu không thì), 'Instead' (thay vào đó).\n③ Nghĩa cụm: For example, motion-sensor lighting = Ví dụ, hệ thống đèn cảm biến chuyển động."
   }
 ]
