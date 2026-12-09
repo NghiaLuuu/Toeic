@@ -1,10 +1,8 @@
 {
   "name": "toeic-practice",
   "version": "1.0.0",
+  "description": "Standalone TOEIC 450+ practice app (Part 1, Part 2, Part 5 & Part 6)",
   "scripts": {
     "start": "node server.js"
-  },
-  "dependencies": {
-    "pdf-parse": "^2.4.5"
   }
 }
