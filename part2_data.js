@@ -94,7 +94,7 @@ const PART2_FORMULAS = [
     rows: [
       { cue: "Nêu sự cố / Than phiền", direct: "Đưa ra giải pháp ngay (I'll call a technician / There's a restroom past the elevators)", indirect: "Trấn an (Don't worry, it's already fixed)", sampleQ: "The self-checkout machine is jammed again.", sampleA: "I'll go find a technician right now." },
       { cue: "Thông báo tin tức / Kế hoạch", direct: "Nhận xét cảm xúc (He'll be hard to replace / We won't pay as much) hoặc liên hệ bản thân", indirect: "Hỏi thêm chi tiết thực tế", sampleQ: "Our copy editor is leaving next month.", sampleA: "He'll be hard to replace." },
-      { cue: "Đề nghị / Gợi ý (We should / Could you)", direct: "Đồng tình (I was going to suggest the same thing / Sure) hoặc Từ chối khéo bằng lý do (The printer's out of toner)", indirect: "Đề xuất thời điểm khác", sampleQ: "Could you print the agenda copies?", sampleA: "The printer's out of toner." }
+      { cue: "Đề nghị / Gợi ý (We should / Why don't we)", direct: "Đồng tình (I was going to suggest the same thing / Good idea) hoặc Từ chối khéo kèm lý do", indirect: "Đề xuất thời điểm hoặc phương án khác", sampleQ: "Why don't we take a short break?", sampleA: "Good idea—I could use some coffee." }
     ]
   }
 ];
@@ -165,7 +165,7 @@ const PART2_SIMILAR_SOUNDS = [
   { words: "plan ↔ plant ↔ plane", speak: "plan, plant, plane", vi: "kế hoạch ↔ nhà máy/cây ↔ máy bay" }
 ];
 
-// 60 câu luyện nghe Part 2 chuẩn ETS (45 Lõi 450+ / 15 Mở rộng 550+)
+// 60 câu luyện nghe Part 2 chuẩn ETS (50 Lõi 450+ / 10 Mở rộng 550+)
 // cueKey dùng cho Mode "Phản xạ 2 chữ đầu": 'wh_place' | 'wh_time' | 'wh_person' | 'wh_reason' | 'wh_how_info' | 'choice' | 'yesno' | 'stmt'
 const PART2_QUESTIONS = [
   // ==================== NHÓM 1: WH- CƠ BẢN (14 CÂU) ====================
@@ -186,7 +186,7 @@ const PART2_QUESTIONS = [
     id: "p2_2", group: "p2_wh", core: true, tag: "Where (Ở đâu)", cueKey: "wh_place",
     firstWords: "Where do we leave...",
     question: "Where do we leave the outgoing packages for pickup?",
-    questionVi: "Chúng ta để các gói hàng gửi đi lấy ở đâu?",
+    questionVi: "Chúng ta để các gói hàng chờ gửi đi ở đâu?",
     options: [
       { key: "A", text: "The courier picks up at four.", vi: "Nhân viên giao nhận lấy hàng lúc bốn giờ.", trapTag: "🚫 Bẫy lặp từ 'picks up' + nhầm sang thời gian (When)" },
       { key: "B", text: "On the shelf by the loading door.", vi: "Trên kệ bên cạnh cửa bốc hàng.", trapTag: "✅ Chuẩn 100%: giới từ nơi chốn 'On the shelf by...'" },
@@ -332,7 +332,7 @@ const PART2_QUESTIONS = [
     questionVi: "Xe buýt trung chuyển ra sân bay rời bến lúc mấy giờ?",
     options: [
       { key: "A", text: "Right outside the north entrance.", vi: "Ngay bên ngoài lối vào phía bắc.", trapTag: "🚫 Nhầm từ hỏi: trả lời địa điểm (Where)" },
-      { key: "B", text: "Every thirty minutes on the hour.", vi: "Cứ ba mươi phút một chuyến đúng giờ.", trapTag: "✅ Chuẩn What time: nêu giờ giấc/lịch chạy xe" },
+      { key: "B", text: "Every thirty minutes, starting at six.", vi: "Cứ ba mươi phút một chuyến, bắt đầu từ sáu giờ.", trapTag: "✅ Chuẩn What time: nêu giờ giấc/lịch chạy xe" },
       { key: "C", text: "No, I took a taxi instead.", vi: "Không, tôi đi taxi thay thế rồi.", trapTag: "🚫 Gạch ngay: What time không trả lời 'No'!" }
     ],
     answer: "B",
@@ -513,7 +513,7 @@ const PART2_QUESTIONS = [
   // ==================== NHÓM 3: CÂU HỎI LỰA CHỌN A OR B? (10 CÂU) ====================
   {
     id: "p2_27", group: "p2_choice", core: true, tag: "A or B? (Đồng nghĩa)", cueKey: "choice",
-    firstWords: "Should we take...",
+    firstWords: "Should we take the train or drive...?",
     question: "Should we take the train or drive to the regional office?",
     questionVi: "Chúng ta nên đi tàu hỏa hay lái xe đến văn phòng khu vực?",
     options: [
@@ -526,7 +526,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_28", group: "p2_choice", core: true, tag: "A or B? (Either)", cueKey: "choice",
-    firstWords: "Would you prefer...",
+    firstWords: "Would you prefer ... Tuesday or Wednesday?",
     question: "Would you prefer to meet on Tuesday or Wednesday?",
     questionVi: "Bạn thích họp vào thứ Ba hay thứ Tư hơn?",
     options: [
@@ -539,7 +539,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_29", group: "p2_choice", core: true, tag: "A or B? (Nhường quyết định)", cueKey: "choice",
-    firstWords: "Do you want...",
+    firstWords: "Do you want ... black or blue?",
     question: "Do you want the black folders or the blue ones?",
     questionVi: "Bạn muốn bìa hồ sơ màu đen hay màu xanh dương?",
     options: [
@@ -552,7 +552,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_30", group: "p2_choice", core: true, tag: "A or B? (Chọn ngầm qua tính chất)", cueKey: "choice",
-    firstWords: "Would you like...",
+    firstWords: "Would you like ... window or aisle?",
     question: "Would you like a window seat or an aisle seat?",
     questionVi: "Bạn muốn ghế cạnh cửa sổ hay ghế cạnh lối đi?",
     options: [
@@ -565,7 +565,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_31", group: "p2_choice", core: true, tag: "A or B? (Neither)", cueKey: "choice",
-    firstWords: "Are you paying...",
+    firstWords: "Are you paying ... cash or credit card?",
     question: "Are you paying by cash or by credit card?",
     questionVi: "Bạn thanh toán bằng tiền mặt hay thẻ tín dụng?",
     options: [
@@ -578,7 +578,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_32", group: "p2_choice", core: true, tag: "A or B? (Chọn thẳng 1 bên)", cueKey: "choice",
-    firstWords: "Did you email...",
+    firstWords: "Did you email ... or send it by courier?",
     question: "Did you email the contract or send it by courier?",
     questionVi: "Bạn đã gửi hợp đồng qua email hay gửi chuyển phát nhanh?",
     options: [
@@ -591,7 +591,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_33", group: "p2_choice", core: true, tag: "A or B? (Both)", cueKey: "choice",
-    firstWords: "Should I order...",
+    firstWords: "Should I order ... coffee or tea?",
     question: "Should I order more coffee or tea for the break room?",
     questionVi: "Tôi nên đặt thêm cà phê hay trà cho phòng nghỉ?",
     options: [
@@ -604,7 +604,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_34", group: "p2_choice", core: false, tag: "A or B? (Phương án thứ 3)", cueKey: "choice",
-    firstWords: "Should we schedule...",
+    firstWords: "Should we schedule ... nine or ten?",
     question: "Should we schedule the interview for nine or ten?",
     questionVi: "Chúng ta nên xếp lịch phỏng vấn lúc chín giờ hay mười giờ?",
     options: [
@@ -617,7 +617,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_35", group: "p2_choice", core: true, tag: "A or B? (It's up to you)", cueKey: "choice",
-    firstWords: "Do you want to...",
+    firstWords: "Do you want ... now or after the break?",
     question: "Do you want to review the slides now or after the break?",
     questionVi: "Bạn muốn xem lại các trang trình chiếu ngay bây giờ hay sau giờ giải lao?",
     options: [
@@ -630,7 +630,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_36", group: "p2_choice", core: false, tag: "A or B? (Đẩy trách nhiệm)", cueKey: "choice",
-    firstWords: "Is the shipment...",
+    firstWords: "Is the shipment ... by air or by sea?",
     question: "Is the shipment arriving by air or by sea?",
     questionVi: "Lô hàng đến bằng đường hàng không hay đường biển?",
     options: [
@@ -697,7 +697,7 @@ const PART2_QUESTIONS = [
   },
   {
     id: "p2_41", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., isn't it?)", cueKey: "yesno",
-    firstWords: "The music in here...",
+    firstWords: "The music in here ..., isn't it?",
     question: "The music in here is really loud today, isn't it?",
     questionVi: "Nhạc ở đây hôm nay to thật đấy, phải không?",
     options: [

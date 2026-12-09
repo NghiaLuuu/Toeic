@@ -1942,7 +1942,7 @@ window.PART5_DATA = [
     "part": 5,
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "The building manager will not authorize _____ renovations until the annual budget has been finalized.",
     "options": [
       "between",
@@ -1959,7 +1959,7 @@ window.PART5_DATA = [
     "part": 5,
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "_____ parking permits issued to employees at Ellsworth Tower must be renewed at the front desk before the end of the month.",
     "options": [
       "All",
@@ -1976,7 +1976,7 @@ window.PART5_DATA = [
     "part": 5,
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "The finance office has confirmed that _____ receipt over twenty dollars requires a supervisor's signature.",
     "options": [
       "most",
@@ -2166,13 +2166,13 @@ window.PART5_DATA = [
     "theory": "🔑 Chốt nhanh: [ between ] = 2 đối tượng (hay có 'and') ≠ [ among ] = 3+ đối tượng / N số nhiều | [ by ] = hạn chót 1 lần ≠ [ until ] = kéo dài liên tục.\n● Cặp phạm vi bẫy kinh điển:\n  • [ between ] (2 đối tượng / A and B) — VD: between 8 and 11 A.M. / between the two branches.\n  • [ among ] (3+ đối tượng / tập thể số nhiều) — VD: popular among employees / distributed among all five teams.\n● Bộ Giới từ thời gian chuẩn ETS:\n  • [ by ] + mốc (hạn chót 1 lần — submit, finish, register) — VD: submit by 5 P.M. on Friday.\n  • [ until ] + mốc (kéo dài liên tục — remain open, stay, wait) — VD: remain open until 10 P.M.\n  • [ since ] + mốc / QKĐ (đi với HTHT — VD: since 2020 / since she joined) | [ for ] + khoảng thời gian (VD: for twenty years).\n  • [ within ] + khoảng (trong vòng — VD: within five business days) | [ prior to ] (= before — VD: prior to the inspection).\n  • [ at ] + giờ (VD: at 9 A.M.) | [ on ] + thứ / ngày (VD: on May 12) | [ in ] + tháng / năm / mùa (VD: in June, in 2026).\n● 8 Cặp Giới từ cố định ăn điểm trong 2 giây (450+ siêu hay ra):\n  • [ eligible for ] (VD: eligible for a discount) | [ responsible for ] (VD: responsible for auditing)\n  • [ interested in ] (VD: interested in joining) | [ participate in ] (VD: participate in the survey)\n  • [ familiar with ] (VD: familiar with the policy) | [ comply with ] (VD: comply with safety rules)\n  • [ depend on ] (VD: depend on demand) | [ available for / at ] (VD: available at the front desk).",
     "question": "The service clerk at Halbrook Tool Rental promised to process the deposit refund _____ five business days.",
     "options": [
-      "after",
+      "at",
       "until",
       "over",
       "within"
     ],
     "answer": "within",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3): Theo sau là khoảng thời gian chỉ hạn chót hoàn thành 'five business days' (5 ngày làm việc) đi với 'process the deposit refund'.\n② Loại trừ & Chốt: Loại 'until' (đi với mốc thời gian, không phải khoảng 5 ngày), 'after' (sau khi — ngược nghĩa cam kết xử lý nhanh), 'over' (hơn/vượt quá hoặc trong suốt giai đoạn — không hợp nghĩa hạn chót 'trong vòng 5 ngày'). Chọn 'within'.\n③ Nghĩa cụm: within five business days = trong vòng 5 ngày làm việc.",
+    "explanation": "① Dấu hiệu (Quy tắc 6.3): Theo sau là khoảng thời gian chỉ hạn chót hoàn thành 'five business days' (5 ngày làm việc) đi với 'process the deposit refund'.\n② Loại trừ & Chốt: Loại 'until' (đi với mốc thời gian, không phải khoảng 5 ngày), 'at' (chỉ giờ/địa điểm), 'over' (hơn/vượt quá hoặc trong suốt giai đoạn — không hợp nghĩa hạn chót 'trong vòng 5 ngày'). Chọn 'within'.\n③ Nghĩa cụm: within five business days = trong vòng 5 ngày làm việc.",
     "tier": "450"
   },
   {
@@ -2586,7 +2586,7 @@ window.PART5_DATA = [
   {
     "id": "p5_153",
     "part": 5,
-    "tier": "550+",
+    "tier": "450",
     "group": "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
     "rule": "Quy tắc 2.1 — Đứng trước Tính từ hoặc Phân từ V-ed",
     "theory": "🔑 Chốt nhanh: a / an / the / be / Linking Verb + [ Trạng từ (-ly) ] + Tính từ mô tả / V-ed.\n● Vị trí chuẩn 450+ (khoảng 90% chọn đuôi -ly):\n  • Trước Tính từ mô tả — VD: surprisingly affordable, remarkably successful, fairly straightforward.\n  • Trước Phân từ V-ed — VD: competitively priced lunch boxes, widely recognized authority, newly hired staff.\n⚠️ Biết thêm 550+ — Ngoại lệ Adj + Adj + N:\n  • Nếu tính từ sau chỗ trống là Tính từ thời gian/phân loại (daily, weekly, monthly, annual, local, financial) → coi nó dính liền với N → chọn [ Tính từ ].\n  • VD: a competitive monthly rate (chọn Adj) ≠ a competitively priced rate (chọn Adv trước V-ed).",
@@ -2828,7 +2828,7 @@ window.PART5_DATA = [
     "group": "Nhóm 3: Danh từ (Nouns)",
     "rule": "Quy tắc 3.1 — Sau Mạo từ, Tính từ, Sở hữu hoặc Giới từ (Gồm bẫy Danh từ đuôi -al)",
     "theory": "🔑 Chốt nhanh: [Mở đầu Cụm N] + (Tính từ) + [ Danh từ ] (+ of / in / chốt chặn). Danh từ đếm được số ít KHÔNG bao giờ đứng trơ trọi 1 mình!\n● Đuôi Danh từ chuẩn (kèm từ mẫu):\n  • Vật / Khái niệm: -tion (production), -sion (decision), -ment (agreement), -ance (performance), -ence (conference), -ty/-ity (quality, safety), -ness (awareness), -sis (analysis), -ship (partnership).\n  • Chỉ Người: -er (manager), -or (operator), -ist (specialist), -ant (applicant), -ent (client), -ee (employee).\n⚠️ Bẫy #1 — 5 DANH TỪ đuôi -al (nhìn tưởng Tính từ, ETS ra cực đều):\n  • approval (sự phê duyệt) | proposal (đề xuất) | renewal (gia hạn) | arrival (sự đến) | removal (loại bỏ).\n  • VD: written approval / detailed proposal / automatic renewal / upon arrival / the removal of old cabling.\n⚠️ Bẫy #2 — 4 Danh từ đuôi -ive hay gặp:\n  • representative (a sales representative) | executive (senior executives) | objective (our main objective) | alternative (a viable alternative).\n● Danh từ ghép (N + N): Sau chỗ trống đã có N chính nhưng 4 đáp án không có Tính từ phù hợp → chọn Danh từ phụ.\n  • VD: maintenance schedule, application form, safety regulations.",
-    "question": "Conference attendees are asked to pick up their welcome packets at the front desk upon _____.",
+    "question": "Conference attendees are asked to pick up their welcome packets at the front desk upon their _____.",
     "options": [
       "arrive",
       "arrived",
@@ -2836,7 +2836,7 @@ window.PART5_DATA = [
       "arrival"
     ],
     "answer": "arrival",
-    "explanation": "① Dấu hiệu (Quy tắc 0 + 3.1): Ngay trước chỗ trống là giới từ 'upon' và ngay sau là dấu chấm (.) (không có tân ngữ) → cần Danh từ gốc (tránh V-ing đứng lẻ trước dấu chấm).\n② Loại trừ & Chốt: Bẫy Danh từ đuôi -al! 'arrival' (sự đến) là DANH TỪ (cụm cố định ETS 'upon arrival'). Loại 'arrive' (V), 'arrived' (V-ed), 'arriving' (V-ing).\n③ Nghĩa cụm: upon arrival = ngay khi đến nơi."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -al): Đứng sau tính từ sở hữu 'their' + dấu chấm (.) chốt chặn → bắt buộc chọn Danh từ.\n② Loại trừ & Chốt: 'arrival' (sự đến) là DANH TỪ đuôi '-al', KHÔNG phải tính từ! Loại 'arrive' (V), 'arrived' (V-ed), 'arriving' (V-ing — không đứng sau 'their' trong ngữ cảnh này bằng danh từ gốc 'arrival').\n③ Nghĩa cụm: upon their arrival = ngay khi họ đến nơi."
   },
   {
     "id": "p5_168",
@@ -2900,11 +2900,11 @@ window.PART5_DATA = [
     "options": [
       "equip",
       "equipped",
-      "equipment",
-      "equipments"
+      "equipping",
+      "equipment"
     ],
     "answer": "equipment",
-    "explanation": "① Dấu hiệu (Quy tắc 0 + 3.2): Kẹp giữa 'All diagnostic' ... chốt chặn giới từ 'in' → cần Danh từ chính đứng sau tính từ 'diagnostic'.\n② Loại trừ & Chốt: Bẫy Danh từ không đếm được! 'equipment' KHÔNG BAO GIỜ thêm -s → loại ngay 'equipments', 'equip' (V), 'equipped' (V-ed). Chọn 'equipment'.\n③ Nghĩa cụm: All diagnostic equipment = toàn bộ thiết bị chẩn đoán."
+    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau cụm 'All diagnostic' và trước giới từ 'in' ('in the newly opened clinic must be calibrated') → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'equipment' (thiết bị) là danh từ không đếm được (không dùng a/an, KHÔNG bao giờ thêm -s). Loại 'equip' (V), 'equipped' (V-ed), 'equipping' (V-ing).\n③ Nghĩa cụm: All diagnostic equipment must be calibrated = Toàn bộ thiết bị chẩn đoán phải được hiệu chuẩn."
   },
   {
     "id": "p5_172",
@@ -2916,12 +2916,12 @@ window.PART5_DATA = [
     "question": "Prospective applicants seeking additional _____ about the internship program should visit the human resources portal.",
     "options": [
       "inform",
-      "informative",
-      "information",
-      "informations"
+      "informed",
+      "informing",
+      "information"
     ],
     "answer": "information",
-    "explanation": "① Dấu hiệu (Quy tắc 0 + 3.2): Kẹp giữa ngoại động từ 'seeking' + tính từ 'additional' ... chốt chặn giới từ 'about' → cần Danh từ làm tân ngữ.\n② Loại trừ & Chốt: Bẫy Danh từ không đếm được! 'information' không có dạng số nhiều → loại 'informations', 'inform' (V), 'informative' (Adj). Chọn 'information'.\n③ Nghĩa cụm: seeking additional information = tìm kiếm thêm thông tin."
+    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau tính từ 'additional' và trước giới từ 'about' ('about the internship program') → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'information' (thông tin) là danh từ không đếm được (không dùng a/an, KHÔNG thêm -s). Loại 'inform' (V), 'informed' (V-ed/Adj), 'informing' (V-ing).\n③ Nghĩa cụm: additional information about the internship program = thông tin bổ sung về chương trình thực tập."
   },
   {
     "id": "p5_173",
@@ -3130,7 +3130,7 @@ window.PART5_DATA = [
   {
     "id": "p5_185",
     "part": 5,
-    "tier": "550+",
+    "tier": "450",
     "group": "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
     "rule": "Quy tắc 4.3 — Dạng Động từ (Modal, to-V, Ngoại lệ to & Bẫy Giới từ + V-ing vs Danh từ)",
     "theory": "🔑 Chốt nhanh: Modal + [ V-bare ] | to + [ V-bare ] (trừ 5 cụm ngoại lệ to + N/V-ing) | Giới từ + [ V-ing ] + Tân ngữ ≠ Giới từ + (the) + [ Danh từ gốc ] + Giới từ / Dấu câu.\n● 1. Sau Modal verbs (can, could, will, would, should, must, may) → [ V-bare ] — VD: must submit, will notify, can access.\n● 2. Sau 'to' thông thường (chưa có V-bare phía sau) → [ V-bare ] — VD: required to complete, agreed to confirm.\n  • Lưu ý: nếu sau chỗ trống ĐÃ có V-bare thì điền Trạng từ — VD: to quickly finish (Quy tắc 2.2).\n⚠️ Bẫy #1 — 5 Ngoại lệ vàng 'to' là Giới từ (+ [ Danh từ / V-ing ]):\n  • look forward to (mong đợi — VD: look forward to meeting you)\n  • prior to (trước khi — VD: prior to receiving access)\n  • in addition to (ngoài ra — VD: in addition to updating the site)\n  • due to (do, bởi vì — VD: due to construction)\n  • be dedicated / committed to (cam kết — VD: committed to providing top service)\n⚠️ Bẫy #2 — Sau Giới từ (for, of, in, on, by, after, before, without): V-ing vs Danh từ gốc:\n  • Giới từ + [ V-ing ] + Tân ngữ (N) — VD: responsible for reviewing the contract.\n  • Giới từ + (a/an/the/sở hữu) + [ Danh từ gốc ] + Giới từ khác / Dấu câu — VD: for the review of the contract.\n● 3. 4 Động từ hay ra theo sau bởi [ V-ing ]: consider, recommend, suggest, avoid — VD: consider expanding / recommend booking early / suggest revising the draft / avoid making errors.",
@@ -3164,7 +3164,7 @@ window.PART5_DATA = [
   {
     "id": "p5_187",
     "part": 5,
-    "tier": "550+",
+    "tier": "450",
     "group": "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
     "rule": "Quy tắc 4.3 — Dạng Động từ (Modal, to-V, Ngoại lệ to & Bẫy Giới từ + V-ing vs Danh từ)",
     "theory": "🔑 Chốt nhanh: Modal + [ V-bare ] | to + [ V-bare ] (trừ 5 cụm ngoại lệ to + N/V-ing) | Giới từ + [ V-ing ] + Tân ngữ ≠ Giới từ + (the) + [ Danh từ gốc ] + Giới từ / Dấu câu.\n● 1. Sau Modal verbs (can, could, will, would, should, must, may) → [ V-bare ] — VD: must submit, will notify, can access.\n● 2. Sau 'to' thông thường (chưa có V-bare phía sau) → [ V-bare ] — VD: required to complete, agreed to confirm.\n  • Lưu ý: nếu sau chỗ trống ĐÃ có V-bare thì điền Trạng từ — VD: to quickly finish (Quy tắc 2.2).\n⚠️ Bẫy #1 — 5 Ngoại lệ vàng 'to' là Giới từ (+ [ Danh từ / V-ing ]):\n  • look forward to (mong đợi — VD: look forward to meeting you)\n  • prior to (trước khi — VD: prior to receiving access)\n  • in addition to (ngoài ra — VD: in addition to updating the site)\n  • due to (do, bởi vì — VD: due to construction)\n  • be dedicated / committed to (cam kết — VD: committed to providing top service)\n⚠️ Bẫy #2 — Sau Giới từ (for, of, in, on, by, after, before, without): V-ing vs Danh từ gốc:\n  • Giới từ + [ V-ing ] + Tân ngữ (N) — VD: responsible for reviewing the contract.\n  • Giới từ + (a/an/the/sở hữu) + [ Danh từ gốc ] + Giới từ khác / Dấu câu — VD: for the review of the contract.\n● 3. 4 Động từ hay ra theo sau bởi [ V-ing ]: consider, recommend, suggest, avoid — VD: consider expanding / recommend booking early / suggest revising the draft / avoid making errors.",
@@ -3422,7 +3422,7 @@ window.PART5_DATA = [
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "Because demand in the southern suburbs exceeded projections, the bakery plans to open _____ location next spring.",
     "options": [
       "another",
@@ -3439,7 +3439,7 @@ window.PART5_DATA = [
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "Before finalizing the annual budget, the chief financial officer met with managers from _____ departments.",
     "options": [
       "another",
@@ -3456,7 +3456,7 @@ window.PART5_DATA = [
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "Some seminar participants have requested printed handbooks, while _____ have chosen to download the digital version.",
     "options": [
       "another",
@@ -3473,7 +3473,7 @@ window.PART5_DATA = [
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "_____ of the senior engineers on the bridge project is scheduled to present the safety findings on Friday.",
     "options": [
       "All",
@@ -3487,7 +3487,7 @@ window.PART5_DATA = [
   {
     "id": "p5_206",
     "part": 5,
-    "tier": "550+",
+    "tier": "450",
     "group": "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
     "rule": "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
     "theory": "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n  • Biết thêm: Điều kiện [ if / unless ] (+ S+V — VD: unless he confirms) ≠ [ without / in case of ] (+ N — VD: in case of rain) | Mục đích [ so that ] (+ S+V — VD: so that staff can rest) ≠ [ in order to ] (+ V-bare — VD: in order to save time).\n⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n  • VD chuẩn: Sales rose, but costs also grew (chọn Liên từ 'but', LOẠI 'however') ≠ Sales rose. However, costs also grew (sau dấu chấm mới dùng 'However').",
@@ -3504,7 +3504,7 @@ window.PART5_DATA = [
   {
     "id": "p5_207",
     "part": 5,
-    "tier": "550+",
+    "tier": "450",
     "group": "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
     "rule": "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
     "theory": "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n  • Biết thêm: Điều kiện [ if / unless ] (+ S+V — VD: unless he confirms) ≠ [ without / in case of ] (+ N — VD: in case of rain) | Mục đích [ so that ] (+ S+V — VD: so that staff can rest) ≠ [ in order to ] (+ V-bare — VD: in order to save time).\n⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n  • VD chuẩn: Sales rose, but costs also grew (chọn Liên từ 'but', LOẠI 'however') ≠ Sales rose. However, costs also grew (sau dấu chấm mới dùng 'However').",
@@ -3762,7 +3762,7 @@ window.PART5_DATA = [
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "_____ of the newly hired interns completed their orientation modules ahead of the Friday deadline.",
     "options": [
       "Most",
@@ -3787,7 +3787,8 @@ window.PART5_DATA = [
       "automation"
     ],
     "answer": "automatic",
-    "explanation": "① Dấu hiệu (Quy tắc 1.1): Kẹp giữa mạo từ 'an' và cụm danh từ 'payment reminder' → cần Tính từ bổ nghĩa.\n② Loại trừ & Chốt: Nhận diện đuôi tính từ '-ic' → chọn 'automatic'. Loại 'automate' (V), 'automatically' (Adv), 'automation' (N).\n③ Nghĩa cụm: an automatic payment reminder = lời nhắc thanh toán tự động."
+    "explanation": "① Dấu hiệu (Quy tắc 1.1): Kẹp giữa mạo từ 'an' và cụm danh từ 'payment reminder' → cần Tính từ bổ nghĩa.\n② Loại trừ & Chốt: Nhận diện đuôi tính từ '-ic' → chọn 'automatic'. Loại 'automate' (V), 'automatically' (Adv), 'automation' (N).\n③ Nghĩa cụm: an automatic payment reminder = lời nhắc thanh toán tự động.",
+    "part": 5
   },
   {
     "id": "p5_224",
@@ -3800,17 +3801,18 @@ window.PART5_DATA = [
       "wire",
       "wiring",
       "wireless",
-      "wiredly"
+      "wires"
     ],
     "answer": "wireless",
-    "explanation": "① Dấu hiệu (Quy tắc 1.1): Đứng trước cụm danh từ 'Internet access' → cần Tính từ gốc.\n② Loại trừ & Chốt: Nhận diện đuôi tính từ '-less' (không có) → chọn 'wireless' (không dây). Loại 'wire' (N/V), 'wiring' (N hệ thống dây), 'wiredly' (Adv không thông dụng).\n③ Nghĩa cụm: high-speed wireless Internet access = kết nối Internet không dây tốc độ cao."
+    "explanation": "① Dấu hiệu (Quy tắc 1.1): Đứng trước cụm danh từ 'Internet access' → cần Tính từ gốc.\n② Loại trừ & Chốt: Nhận diện đuôi tính từ '-less' (không có) → chọn 'wireless' (không dây). Loại 'wire' (N/V), 'wiring' (N hệ thống dây), 'wires' (N số nhiều/V-s).\n③ Nghĩa cụm: high-speed wireless Internet access = kết nối Internet không dây tốc độ cao.",
+    "part": 5
   },
   {
     "id": "p5_225",
     "tier": "450",
     "group": "Nhóm 1: Tính từ (Adjectives) & So sánh",
-    "rule": "Quy tắc 1.1 — Đứng trước Danh từ là Tính từ (Gồm bẫy -ed vs -ing, -ly & -al)",
-    "theory": "🔑 Chốt nhanh: [Mở đầu Cụm N] + (Trạng từ) + [ Tính từ ] + Danh từ. Có cả Tính từ gốc & Phân từ → LUÔN chọn Tính từ gốc!\n● Đuôi Tính từ chuẩn 450+:\n  • -ive (productive, innovative, competitive) | -al (seasonal, financial, confidential)\n  • -able / -ible (profitable, reliable, eligible) | -ous (spacious, various, numerous)\n  • -ic (specific, automatic) | -ful / -less (successful, wireless, seamless)\n  • -ant / -ent (significant, efficient) | -ary / -ory (temporary, mandatory)\n● Ưu tiên Tính từ gốc: Thấy cả Tính từ gốc (-ive, -al, -able, -ful, -ous) và Phân từ (-ed, -ing) → chọn Tính từ gốc.\n  • VD: chọn attractive / innovative / competitive (loại attracting / innovated / competing).\n⚠️ Bẫy #1 — Phân từ -ed vs -ing trước Danh từ (KHÔNG máy móc 'vật = V-ed'):\n  • Chọn [ V-ed ] (Bị tác động / Đã hoàn tất / Cảm xúc người): giấy tờ, sản phẩm, quy định hoặc Người.\n    VD: attached file, updated schedule, limited time, required documents, installed machines, restricted access, satisfied customers, experienced staff.\n  • Chọn [ V-ing ] (Tự diễn ra / Xu hướng / Gây tính chất): sự kiện, số liệu/xu hướng, công ty, công việc.\n    VD: upcoming event, rising costs, growing demand, leading company, existing clients, challenging task.\n⚠️ Bẫy #2 — Tính từ đuôi -ly (đứng trước N là TÍNH TỪ, KHÔNG phải Trạng từ):\n  • timely (in a timely manner), costly (costly repairs), friendly (friendly staff), likely (a likely outcome), daily / weekly / monthly / quarterly (a monthly report).\n⚠️ Bẫy #3 — Danh từ đuôi -al (nhìn tưởng Tính từ): approval, proposal, renewal, arrival, removal — VD: written approval / automatic renewal (xem Quy tắc 3.1).\n● Mẹo loại trừ 450: Tính từ không bao giờ chia số nhiều thêm -s / -es (trừ đuôi tính từ -ous như famous, various và đuôi -less như wireless, seamless).",
+    "rule": "Quy tắc 1.2 — Sau Động từ nối (Linking Verbs) là Tính từ",
+    "theory": "🔑 Chốt nhanh: Linking Verb + (Trạng từ) + [ Tính từ ] (nếu sau chỗ trống chưa có sẵn Adj / V3-ed / V-ing).\n● 8 Động từ nối LÕI 450+ (ra 90% đề thi):\n  • be (am/is/are/was/were/been) — VD: The training has been successful.\n  • become (trở nên) — VD: Mobile banking has become remarkably popular.\n  • remain / stay (vẫn duy trì) — VD: Prices remain competitive / Units stayed operational.\n  • seem / appear (có vẻ / dường như) — VD: Customers seemed pleased / The outlook appears favorable.\n  • prove (chứng tỏ là) — VD: The guide has proven extremely valuable.\n  • 3 Giác quan cơ bản — look (trông: looks spacious), feel (cảm thấy: feel confident), sound (nghe có vẻ: sounds reasonable).\n  • Biết thêm 550+: grow (grew strong), turn (turned profitable), get (gets crowded), smell (smells fresh), taste (tastes delicious).\n⚠️ Bẫy phân biệt 'like' vs 'likely':\n  • 'like' KHÔNG đi với Tính từ! look / seem / sound + [ Tính từ ] ≠ look like / seem like / sound like + [ Danh từ ] — VD: looks solid ≠ looks like a solid plan / sounds like a fair offer.\n  • 'likely' là Tính từ: be likely to + [ V-bare ] — VD: Ridership is likely to increase.\n● 2 Vai trò của to be:\n  • be + [ Tính từ ] + Giới từ / Dấu câu — VD: has been successful in reducing complaints.\n  • be + [ Trạng từ ] + V3-ed / V-ing / Adj — VD: is widely considered / is currently reviewing.",
     "question": "Attendance at Friday's safety orientation is _____ for all newly hired warehouse workers.",
     "options": [
       "mandate",
@@ -3819,7 +3821,8 @@ window.PART5_DATA = [
       "mandatorily"
     ],
     "answer": "mandatory",
-    "explanation": "① Dấu hiệu (Quy tắc 1.2): Đứng ngay sau động từ nối 'is' + giới từ 'for' → cần Tính từ.\n② Loại trừ & Chốt: Nhận diện đuôi tính từ '-ory' → chọn 'mandatory' (bắt buộc). Loại 'mandate' (N/V), 'mandating' (V-ing), 'mandatorily' (Adv).\n③ Nghĩa cụm: is mandatory for all newly hired workers = là bắt buộc đối với mọi nhân viên mới."
+    "explanation": "① Dấu hiệu (Quy tắc 1.2): Đứng ngay sau động từ nối 'is' + giới từ 'for' → cần Tính từ.\n② Loại trừ & Chốt: Nhận diện đuôi tính từ '-ory' → chọn 'mandatory' (bắt buộc). Loại 'mandate' (N/V), 'mandating' (V-ing), 'mandatorily' (Adv).\n③ Nghĩa cụm: is mandatory for all newly hired workers = là bắt buộc đối với mọi nhân viên mới.",
+    "part": 5
   },
   {
     "id": "p5_226",
@@ -3835,7 +3838,8 @@ window.PART5_DATA = [
       "friendliness"
     ],
     "answer": "friendly",
-    "explanation": "① Dấu hiệu (Quy tắc 1.1 — Bẫy tính từ đuôi -ly): Kẹp giữa tính từ sở hữu 'its' và danh từ 'staff' → cần Tính từ.\n② Loại trừ & Chốt: Đừng thấy đuôi '-ly' mà tưởng Trạng từ! 'friendly' là TÍNH TỪ (thân thiện). Loại 3 danh từ 'friend', 'friendship', 'friendliness'.\n③ Nghĩa cụm: its friendly staff = đội ngũ nhân viên thân thiện của khách sạn."
+    "explanation": "① Dấu hiệu (Quy tắc 1.1 — Bẫy tính từ đuôi -ly): Kẹp giữa tính từ sở hữu 'its' và danh từ 'staff' → cần Tính từ.\n② Loại trừ & Chốt: Đừng thấy đuôi '-ly' mà tưởng Trạng từ! 'friendly' là TÍNH TỪ (thân thiện). Loại 3 danh từ 'friend', 'friendship', 'friendliness'.\n③ Nghĩa cụm: its friendly staff = đội ngũ nhân viên thân thiện của khách sạn.",
+    "part": 5
   },
   {
     "id": "p5_227",
@@ -3848,10 +3852,11 @@ window.PART5_DATA = [
       "month",
       "months",
       "monthly",
-      "monthlong"
+      "months'"
     ],
     "answer": "monthly",
-    "explanation": "① Dấu hiệu (Quy tắc 1.1 — Bẫy tính từ đuôi -ly): Kẹp giữa 'a' và cụm danh từ 'expense summary' + dấu hiệu 'each month' → cần Tính từ chỉ tần suất.\n② Loại trừ & Chốt: 'monthly' (hàng tháng) là Tính từ đuôi -ly chuẩn ETS (tương tự daily / weekly / quarterly). Loại 'month', 'months' (N) và 'monthlong' (kéo dài suốt 1 tháng — sai nghĩa).\n③ Nghĩa cụm: a monthly expense summary = bảng tóm tắt chi phí hàng tháng."
+    "explanation": "① Dấu hiệu (Quy tắc 1.1 — Bẫy tính từ đuôi -ly): Kẹp giữa 'a' và cụm danh từ 'expense summary' + dấu hiệu 'each month' → cần Tính từ chỉ tần suất.\n② Loại trừ & Chốt: 'monthly' (hàng tháng) là Tính từ đuôi -ly chuẩn ETS (tương tự daily / weekly / quarterly). Loại 'month', 'months' (N) và \"months'\" (sở hữu cách số nhiều không đi sau 'a').\n③ Nghĩa cụm: a monthly expense summary = bảng tóm tắt chi phí hàng tháng.",
+    "part": 5
   },
   {
     "id": "p5_228",
@@ -3861,13 +3866,14 @@ window.PART5_DATA = [
     "theory": "🔑 Chốt nhanh: make / keep / find / consider / leave + O + [ Tính từ ] (và bị động: be made / be kept / be found / be considered / be left + [ Tính từ ]).\n● Chủ động & Bị động nhóm 5 từ cốt lõi:\n  • Chủ động — VD: make it easier / keep employees informed / find the manual helpful / consider the plan feasible / leave the door unlocked.\n  • Bị động (áp dụng cho CẢ 5 TỪ) — VD: be made accessible / be kept strictly confidential / be found defective / be considered essential / be left unattended.\n● 3 Dạng So sánh ăn điểm nhanh:\n  • So sánh hơn (có 'than' / 2 đối tượng): [ Adj-er ] hoặc [ more + Adj ] (+ than). Nhấn mạnh bằng: much / far / even — VD: far easier, quicker than, more efficient than.\n  • So sánh nhất (3+ đối tượng / in / of / among / to date): the / sở hữu + [ most + Adj / Adj-est ] — VD: its most innovative feature / the fastest route.\n  • So sánh bằng: as + [ Adj / Adv NGUYÊN MẪU ] + as (loại -er, more, most) — VD: as reliable as / as quickly as possible.\n● 5 So sánh bất quy tắc (kèm ví dụ):\n  • good/well → better → best (VD: performs better than last year / the best candidate)\n  • bad → worse → worst (VD: worse delays) | much/many → more → most (VD: more orders)\n  • little → less → least (VD: less time / the least expensive) | far → further → furthest (VD: for further details).",
     "question": "For security reasons, confidential files must never be left _____ on reception desks.",
     "options": [
-      "unattend",
+      "attend",
+      "attendance",
       "unattended",
-      "unattending",
       "inattention"
     ],
     "answer": "unattended",
-    "explanation": "① Dấu hiệu (Quy tắc 1.3): Cấu trúc bị động 'be left + [ Tính từ ]' (cùng nhóm với be made / be kept / be found / be considered + Adj).\n② Loại trừ & Chốt: Chọn tính từ/phân từ bị động 'unattended' (bỏ mặc không người trông coi). Loại 'inattention' (N), 'unattending' (sai dạng), 'unattend' (không chuẩn).\n③ Nghĩa cụm: must never be left unattended = tuyệt đối không được để không người trông coi."
+    "explanation": "① Dấu hiệu (Quy tắc 1.3): Cấu trúc bị động 'be left + [ Tính từ ]' (cùng nhóm với be made / be kept / be found / be considered + Adj).\n② Loại trừ & Chốt: Chọn tính từ/phân từ 'unattended' (bỏ mặc không người trông coi). Loại 'attend' (V nguyên mẫu), 'attendance' (N sự tham dự), 'inattention' (N sự thiếu chú ý).\n③ Nghĩa cụm: must never be left unattended = tuyệt đối không được để không người trông coi.",
+    "part": 5
   },
   {
     "id": "p5_229",
@@ -3883,7 +3889,8 @@ window.PART5_DATA = [
       "height"
     ],
     "answer": "highly",
-    "explanation": "① Dấu hiệu (Quy tắc 2.3 — Bẫy trạng từ đổi nghĩa): Đứng trước phân từ 'recommended' → cần Trạng từ mức độ.\n② Loại trừ & Chốt: Phân biệt 'high' (cao về độ cao) ≠ 'highly' (rất, được đánh giá cao) → cụm tủ ETS: 'highly recommended / highly qualified'. Loại 'high', 'higher', 'height' (N).\n③ Nghĩa cụm: came highly recommended = được tiến cử rất cao."
+    "explanation": "① Dấu hiệu (Quy tắc 2.3 — Bẫy trạng từ đổi nghĩa): Đứng trước phân từ 'recommended' → cần Trạng từ mức độ.\n② Loại trừ & Chốt: Phân biệt 'high' (cao về độ cao) ≠ 'highly' (rất, được đánh giá cao) → cụm tủ ETS: 'highly recommended / highly qualified'. Loại 'high', 'higher', 'height' (N).\n③ Nghĩa cụm: came highly recommended = được tiến cử rất cao.",
+    "part": 5
   },
   {
     "id": "p5_230",
@@ -3899,7 +3906,8 @@ window.PART5_DATA = [
       "awaken"
     ],
     "answer": "awareness",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1): Đứng giữa tính từ 'public' và giới từ 'of' → cần Danh từ.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ '-ness' → chọn 'awareness' (nhận thức). Loại 'aware', 'unaware' (Adj) và 'awaken' (V).\n③ Nghĩa cụm: increased public awareness of = nâng cao nhận thức của công chúng về."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1): Đứng giữa tính từ 'public' và giới từ 'of' → cần Danh từ.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ '-ness' → chọn 'awareness' (nhận thức). Loại 'aware', 'unaware' (Adj) và 'awaken' (V).\n③ Nghĩa cụm: increased public awareness of = nâng cao nhận thức của công chúng về.",
+    "part": 5
   },
   {
     "id": "p5_231",
@@ -3915,7 +3923,8 @@ window.PART5_DATA = [
       "partnering"
     ],
     "answer": "partnership",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1): Kẹp giữa 'a long-term' và giới từ 'with' → cần Danh từ chỉ mối quan hệ hợp tác.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ '-ship' → chọn 'partnership' (quan hệ đối tác). Loại 'partnered' (V-ed), 'partnering' (V-ing) và 'partner' (người/công ty đối tác — không hợp cụm 'a long-term partnership with').\n③ Nghĩa cụm: a long-term partnership with = quan hệ hợp tác lâu dài với."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1): Kẹp giữa 'a long-term' và giới từ 'with' → cần Danh từ chỉ mối quan hệ hợp tác.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ '-ship' → chọn 'partnership' (quan hệ đối tác). Loại 'partnered' (V-ed), 'partnering' (V-ing) và 'partner' (người/công ty đối tác — không hợp cụm 'a long-term partnership with').\n③ Nghĩa cụm: a long-term partnership with = quan hệ hợp tác lâu dài với.",
+    "part": 5
   },
   {
     "id": "p5_232",
@@ -3931,7 +3940,8 @@ window.PART5_DATA = [
       "especially"
     ],
     "answer": "specialist",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1): Sau 'contact an IT' → cần Danh từ chỉ NGƯỜI để liên hệ.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ chỉ người '-ist' → chọn 'specialist' (chuyên viên). Loại 'special' (Adj), 'specialize' (V), 'especially' (Adv).\n③ Nghĩa cụm: contact an IT specialist = liên hệ một chuyên viên CNTT."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1): Sau 'contact an IT' → cần Danh từ chỉ NGƯỜI để liên hệ.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ chỉ người '-ist' → chọn 'specialist' (chuyên viên). Loại 'special' (Adj), 'specialize' (V), 'especially' (Adv).\n③ Nghĩa cụm: contact an IT specialist = liên hệ một chuyên viên CNTT.",
+    "part": 5
   },
   {
     "id": "p5_233",
@@ -3947,7 +3957,8 @@ window.PART5_DATA = [
       "employing"
     ],
     "answer": "employee",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1): Sau 'Every full-time' + động từ 'is entitled to' (được hưởng quyền lợi) → cần Danh từ chỉ NGƯỜI số ít.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ chỉ người '-ee' → chọn 'employee' (nhân viên). Loại 'employment' (việc làm — danh từ vật), 'employ' (V), 'employing' (V-ing).\n③ Nghĩa cụm: Every full-time employee = Mọi nhân viên toàn thời gian."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1): Sau 'Every full-time' + động từ 'is entitled to' (được hưởng quyền lợi) → cần Danh từ chỉ NGƯỜI số ít.\n② Loại trừ & Chốt: Nhận diện đuôi danh từ chỉ người '-ee' → chọn 'employee' (nhân viên). Loại 'employment' (việc làm — danh từ vật), 'employ' (V), 'employing' (V-ing).\n③ Nghĩa cụm: Every full-time employee = Mọi nhân viên toàn thời gian.",
+    "part": 5
   },
   {
     "id": "p5_234",
@@ -3963,7 +3974,8 @@ window.PART5_DATA = [
       "executing"
     ],
     "answer": "executives",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -ive): Sau tính từ 'Senior' + động từ 'will gather' (tụ họp) → cần Danh từ chỉ NGƯỜI số nhiều.\n② Loại trừ & Chốt: 'executive' là DANH TỪ đuôi '-ive' (giám đốc điều hành / lãnh đạo cấp cao), KHÔNG chỉ là tính từ → chọn 'executives'. Loại 'execution' (sự thực thi), 'execute' (V), 'executing' (V-ing).\n③ Nghĩa cụm: Senior executives = Các lãnh đạo cấp cao."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -ive): Sau tính từ 'Senior' + động từ 'will gather' (tụ họp) → cần Danh từ chỉ NGƯỜI số nhiều.\n② Loại trừ & Chốt: 'executive' là DANH TỪ đuôi '-ive' (giám đốc điều hành / lãnh đạo cấp cao), KHÔNG chỉ là tính từ → chọn 'executives'. Loại 'execution' (sự thực thi), 'execute' (V), 'executing' (V-ing).\n③ Nghĩa cụm: Senior executives = Các lãnh đạo cấp cao.",
+    "part": 5
   },
   {
     "id": "p5_235",
@@ -3973,13 +3985,14 @@ window.PART5_DATA = [
     "theory": "🔑 Chốt nhanh: [Mở đầu Cụm N] + (Tính từ) + [ Danh từ ] (+ of / in / chốt chặn). Danh từ đếm được số ít KHÔNG bao giờ đứng trơ trọi 1 mình!\n● Đuôi Danh từ chuẩn (kèm từ mẫu):\n  • Vật / Khái niệm: -tion (production), -sion (decision), -ment (agreement), -ance (performance), -ence (conference), -ty/-ity (quality, safety), -ness (awareness), -sis (analysis), -ship (partnership).\n  • Chỉ Người: -er (manager), -or (operator), -ist (specialist), -ant (applicant), -ent (client), -ee (employee).\n⚠️ Bẫy #1 — 5 DANH TỪ đuôi -al (nhìn tưởng Tính từ, ETS ra cực đều):\n  • approval (sự phê duyệt) | proposal (đề xuất) | renewal (gia hạn) | arrival (sự đến) | removal (loại bỏ).\n  • VD: written approval / detailed proposal / automatic renewal / upon arrival / the removal of old cabling.\n⚠️ Bẫy #2 — 4 Danh từ đuôi -ive hay gặp:\n  • representative (a sales representative) | executive (senior executives) | objective (our main objective) | alternative (a viable alternative).\n● Danh từ ghép (N + N): Sau chỗ trống đã có N chính nhưng 4 đáp án không có Tính từ phù hợp → chọn Danh từ phụ.\n  • VD: maintenance schedule, application form, safety regulations.",
     "question": "Our primary _____ for the third quarter is to reduce delivery times by twenty percent.",
     "options": [
-      "object",
+      "objected",
       "objective",
       "objectively",
       "objection"
     ],
     "answer": "objective",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -ive): Sau 'Our primary' + động từ 'is to reduce...' → cần Danh từ số ít nghĩa là 'mục tiêu'.\n② Loại trừ & Chốt: 'objective' là DANH TỪ đuôi '-ive' nghĩa là 'mục tiêu' (đừng nhầm là tính từ!). Loại 'objectively' (Adv), 'objection' (sự phản đối — sai nghĩa), 'object' (đồ vật/phản đối).\n③ Nghĩa cụm: Our primary objective = Mục tiêu hàng đầu của chúng tôi."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -ive): Sau 'Our primary' + động từ 'is to reduce...' → cần Danh từ số ít mang nghĩa 'mục tiêu'.\n② Loại trừ & Chốt: 'objective' là DANH TỪ đuôi '-ive' nghĩa là 'mục tiêu' (đừng nhầm là tính từ!). Loại 'objected' (V-ed), 'objectively' (Adv), 'objection' (sự phản đối — sai nghĩa).\n③ Nghĩa cụm: Our primary objective = Mục tiêu hàng đầu của chúng tôi.",
+    "part": 5
   },
   {
     "id": "p5_236",
@@ -3989,13 +4002,14 @@ window.PART5_DATA = [
     "theory": "🔑 Chốt nhanh: [Mở đầu Cụm N] + (Tính từ) + [ Danh từ ] (+ of / in / chốt chặn). Danh từ đếm được số ít KHÔNG bao giờ đứng trơ trọi 1 mình!\n● Đuôi Danh từ chuẩn (kèm từ mẫu):\n  • Vật / Khái niệm: -tion (production), -sion (decision), -ment (agreement), -ance (performance), -ence (conference), -ty/-ity (quality, safety), -ness (awareness), -sis (analysis), -ship (partnership).\n  • Chỉ Người: -er (manager), -or (operator), -ist (specialist), -ant (applicant), -ent (client), -ee (employee).\n⚠️ Bẫy #1 — 5 DANH TỪ đuôi -al (nhìn tưởng Tính từ, ETS ra cực đều):\n  • approval (sự phê duyệt) | proposal (đề xuất) | renewal (gia hạn) | arrival (sự đến) | removal (loại bỏ).\n  • VD: written approval / detailed proposal / automatic renewal / upon arrival / the removal of old cabling.\n⚠️ Bẫy #2 — 4 Danh từ đuôi -ive hay gặp:\n  • representative (a sales representative) | executive (senior executives) | objective (our main objective) | alternative (a viable alternative).\n● Danh từ ghép (N + N): Sau chỗ trống đã có N chính nhưng 4 đáp án không có Tính từ phù hợp → chọn Danh từ phụ.\n  • VD: maintenance schedule, application form, safety regulations.",
     "question": "Because the main auditorium is fully booked, the committee chose a practical _____.",
     "options": [
-      "alternate",
+      "alternated",
       "alternately",
       "alternative",
       "alternating"
     ],
     "answer": "alternative",
-    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -ive): Sau 'a practical' + dấu chấm (.) chốt chặn cuối câu → bắt buộc cần Danh từ số ít.\n② Loại trừ & Chốt: 'alternative' là DANH TỪ đuôi '-ive' nghĩa là 'phương án thay thế'. Loại 'alternately' (Adv), 'alternating' (V-ing/Adj), 'alternate' (V/Adj).\n③ Nghĩa cụm: chose a practical alternative = chọn một phương án thay thế thực tế."
+    "explanation": "① Dấu hiệu (Quy tắc 3.1 — Bẫy Danh từ đuôi -ive): Sau 'a practical' + dấu chấm (.) chốt chặn cuối câu → bắt buộc cần Danh từ số ít.\n② Loại trừ & Chốt: 'alternative' là DANH TỪ đuôi '-ive' nghĩa là 'phương án thay thế'. Loại 'alternated' (V-ed), 'alternately' (Adv), 'alternating' (V-ing/Adj).\n③ Nghĩa cụm: chose a practical alternative = chọn một phương án thay thế thực tế.",
+    "part": 5
   },
   {
     "id": "p5_237",
@@ -4006,12 +4020,13 @@ window.PART5_DATA = [
     "question": "All of the new office _____ has already been delivered to the third floor.",
     "options": [
       "furniture",
-      "furnitures",
       "furnish",
+      "furnishing",
       "furnished"
     ],
     "answer": "furniture",
-    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau 'All of the new office' + động từ số ít 'has been delivered' → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'furniture' (đồ nội thất) là danh từ KHÔNG ĐẾM ĐƯỢC → KHÔNG BAO GIỜ thêm -s! Loại ngay 'furnitures', 'furnish' (V), 'furnished' (V-ed/Adj).\n③ Nghĩa cụm: All of the new office furniture = Toàn bộ đồ nội thất văn phòng mới."
+    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau 'All of the new office' + động từ số ít 'has been delivered' → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'furniture' (đồ nội thất) là danh từ KHÔNG ĐẾM ĐƯỢC (đi với động từ số ít 'has', không thêm -s). Loại 'furnish' (V), 'furnishing' (V-ing/1 món trang trí), 'furnished' (V-ed/Adj).\n③ Nghĩa cụm: All of the new office furniture = Toàn bộ đồ nội thất văn phòng mới.",
+    "part": 5
   },
   {
     "id": "p5_238",
@@ -4023,11 +4038,12 @@ window.PART5_DATA = [
     "options": [
       "advise",
       "advice",
-      "advices",
+      "advisory",
       "advising"
     ],
     "answer": "advice",
-    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau tính từ 'valuable' + giới từ 'on' → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'advice' (lời khuyên) là danh từ KHÔNG ĐẾM ĐƯỢC → loại ngay 'advices' (sai ngữ pháp), 'advise' (động từ đuôi -se), 'advising' (V-ing).\n③ Nghĩa cụm: offered valuable advice = đưa ra lời khuyên quý giá."
+    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau tính từ 'valuable' + giới từ 'on' → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'advice' (lời khuyên — đuôi -ce) là danh từ KHÔNG ĐẾM ĐƯỢC (không dùng a/an, không thêm -s). Loại 'advise' (động từ đuôi -se), 'advisory' (Adj tư vấn), 'advising' (V-ing).\n③ Nghĩa cụm: offered valuable advice = đưa ra lời khuyên quý giá.",
+    "part": 5
   },
   {
     "id": "p5_239",
@@ -4038,12 +4054,13 @@ window.PART5_DATA = [
     "question": "Customer _____ from last month's survey will guide our upcoming product updates.",
     "options": [
       "feedback",
-      "feedbacks",
+      "feeds",
       "feed",
       "feeding"
     ],
     "answer": "feedback",
-    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Đứng sau danh từ phụ 'Customer' làm chủ ngữ trước 'from' → cần Danh từ không đếm được.\n② Loại trừ & Chốt: 'feedback' (phản hồi) KHÔNG ĐẾM ĐƯỢC → cấm thêm -s! Loại ngay 'feedbacks', 'feed' (V), 'feeding' (V-ing).\n③ Nghĩa cụm: Customer feedback = Phản hồi của khách hàng."
+    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Đứng sau danh từ phụ 'Customer' làm chủ ngữ trước 'from' → cần Danh từ không đếm được mang nghĩa 'phản hồi'.\n② Loại trừ & Chốt: 'feedback' (phản hồi) là danh từ KHÔNG ĐẾM ĐƯỢC (không thêm -s). Loại 'feed', 'feeds', 'feeding' (cho ăn/cung cấp — sai nghĩa).\n③ Nghĩa cụm: Customer feedback = Phản hồi của khách hàng.",
+    "part": 5
   },
   {
     "id": "p5_240",
@@ -4053,13 +4070,14 @@ window.PART5_DATA = [
     "theory": "🔑 Chốt nhanh: 4 vị trí Danh từ không có a/an/the sát trước + Danh từ KHÔNG ĐẾM ĐƯỢC không dùng a/an, không thêm -s!\n● 4 Vị trí nhận diện nhanh:\n  1. Sau Ngoại động từ cần tân ngữ — VD: express confidence, schedule deliveries, gain experience.\n  2. Sau Lượng từ: every / each + [ N số ít ] (VD: every applicant, each room) | numerous / several / many / all + [ N số nhiều ] (VD: several clients, numerous complaints).\n  3. Đầu mệnh đề làm Chủ ngữ trước V chính — VD: Comfort is a top priority.\n  4. Song song N + and / or + N — VD: speed and reliability / time or money.\n⚠️ 6 Danh từ KHÔNG ĐẾM ĐƯỢC vàng 450+ (LOẠI ngay đuôi -s, động từ chia SỐ ÍT):\n  • information, equipment, furniture, advice, feedback, luggage (lưu ý: 'staff' cũng không thêm -s, nhưng thường chia V số nhiều như 'staff receive').\n  • Biết thêm 550+: merchandise, access, funding, research, software, progress, maintenance.\n  • VD: All equipment is ready (loại equipments) / additional information / valuable advice / customer feedback / office furniture / carry-on luggage.",
     "question": "Hotel guests may store their _____ at the front desk after checking out.",
     "options": [
-      "luggages",
+      "lug",
       "luggage",
       "lugged",
       "lugging"
     ],
     "answer": "luggage",
-    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau tính từ sở hữu 'their' + giới từ 'at' → cần Danh từ.\n② Loại trừ & Chốt: 'luggage' (hành lý) là danh từ KHÔNG ĐẾM ĐƯỢC → tuyệt đối KHÔNG thêm -s (dù đi sau 'their')! Loại 'luggages', 'lugged', 'lugging'.\n③ Nghĩa cụm: store their luggage = gửi hành lý của họ."
+    "explanation": "① Dấu hiệu (Quy tắc 3.2 — Danh từ không đếm được): Sau tính từ sở hữu 'their' + giới từ 'at' → cần Danh từ.\n② Loại trừ & Chốt: 'luggage' (hành lý) là danh từ KHÔNG ĐẾM ĐƯỢC (không thêm -s kể cả sau 'their'). Loại 'lug' (V kéo lê), 'lugged' (V-ed), 'lugging' (V-ing).\n③ Nghĩa cụm: store their luggage = gửi hành lý của họ.",
+    "part": 5
   },
   {
     "id": "p5_241",
@@ -4075,7 +4093,8 @@ window.PART5_DATA = [
       "into"
     ],
     "answer": "for",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy tính từ 'eligible' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định ăn điểm trong 2 giây: 'be eligible for + N' (đủ điều kiện cho cái gì) → chọn ngay 'for'.\n③ Nghĩa cụm: eligible for tuition reimbursement = đủ điều kiện được hoàn trả học phí."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy tính từ 'eligible' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định ăn điểm trong 2 giây: 'be eligible for + N' (đủ điều kiện cho cái gì) → chọn ngay 'for'.\n③ Nghĩa cụm: eligible for tuition reimbursement = đủ điều kiện được hoàn trả học phí.",
+    "part": 5
   },
   {
     "id": "p5_242",
@@ -4091,7 +4110,8 @@ window.PART5_DATA = [
       "by"
     ],
     "answer": "in",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy 'interested' đứng ngay trước chỗ trống + V-ing ('joining').\n② Loại trừ & Chốt: Cụm cố định: 'interested in + N / V-ing' (quan tâm tới việc gì) → chọn ngay 'in'.\n③ Nghĩa cụm: interested in joining = quan tâm đến việc tham gia."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy 'interested' đứng ngay trước chỗ trống + V-ing ('joining').\n② Loại trừ & Chốt: Cụm cố định: 'interested in + N / V-ing' (quan tâm tới việc gì) → chọn ngay 'in'.\n③ Nghĩa cụm: interested in joining = quan tâm đến việc tham gia.",
+    "part": 5
   },
   {
     "id": "p5_243",
@@ -4107,7 +4127,8 @@ window.PART5_DATA = [
       "about"
     ],
     "answer": "in",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy động từ 'participate' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định: 'participate in + sự kiện' (= take part in = tham gia vào) → chọn ngay 'in'.\n③ Nghĩa cụm: participate in the annual leadership forum = tham gia diễn đàn lãnh đạo thường niên."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy động từ 'participate' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định: 'participate in + sự kiện' (= take part in = tham gia vào) → chọn ngay 'in'.\n③ Nghĩa cụm: participate in the annual leadership forum = tham gia diễn đàn lãnh đạo thường niên.",
+    "part": 5
   },
   {
     "id": "p5_244",
@@ -4123,7 +4144,8 @@ window.PART5_DATA = [
       "over"
     ],
     "answer": "with",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy tính từ 'familiar' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định: 'be familiar with + N' (quen thuộc với công cụ/quy trình) → chọn ngay 'with'.\n③ Nghĩa cụm: familiar with cloud-based accounting software = quen thuộc với phần mềm kế toán đám mây."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy tính từ 'familiar' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định: 'be familiar with + N' (quen thuộc với công cụ/quy trình) → chọn ngay 'with'.\n③ Nghĩa cụm: familiar with cloud-based accounting software = quen thuộc với phần mềm kế toán đám mây.",
+    "part": 5
   },
   {
     "id": "p5_245",
@@ -4139,7 +4161,8 @@ window.PART5_DATA = [
       "for"
     ],
     "answer": "with",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy động từ 'comply' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm tủ kinh điển của ETS: 'comply with + quy định' (tuân thủ theo) → chọn ngay 'with'.\n③ Nghĩa cụm: comply with local regulations = tuân thủ các quy định địa phương."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy động từ 'comply' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm tủ kinh điển của ETS: 'comply with + quy định' (tuân thủ theo) → chọn ngay 'with'.\n③ Nghĩa cụm: comply with local regulations = tuân thủ các quy định địa phương.",
+    "part": 5
   },
   {
     "id": "p5_246",
@@ -4155,7 +4178,8 @@ window.PART5_DATA = [
       "on"
     ],
     "answer": "on",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy động từ 'depend' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định: 'depend on + N' (phụ thuộc vào cái gì) → chọn ngay 'on'.\n③ Nghĩa cụm: depend on the results = phụ thuộc vào kết quả."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy động từ 'depend' ngay trước chỗ trống.\n② Loại trừ & Chốt: Cụm cố định: 'depend on + N' (phụ thuộc vào cái gì) → chọn ngay 'on'.\n③ Nghĩa cụm: depend on the results = phụ thuộc vào kết quả.",
+    "part": 5
   },
   {
     "id": "p5_247",
@@ -4171,7 +4195,8 @@ window.PART5_DATA = [
       "at"
     ],
     "answer": "for",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy tính từ 'responsible' ngay trước chỗ trống + V-ing ('scheduling').\n② Loại trừ & Chốt: Cụm cố định ăn điểm trong 2 giây: 'be responsible for + N / V-ing' (chịu trách nhiệm về việc gì) → chọn ngay 'for'.\n③ Nghĩa cụm: responsible for scheduling = chịu trách nhiệm lên lịch."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy tính từ 'responsible' ngay trước chỗ trống + V-ing ('scheduling').\n② Loại trừ & Chốt: Cụm cố định ăn điểm trong 2 giây: 'be responsible for + N / V-ing' (chịu trách nhiệm về việc gì) → chọn ngay 'for'.\n③ Nghĩa cụm: responsible for scheduling = chịu trách nhiệm lên lịch.",
+    "part": 5
   },
   {
     "id": "p5_248",
@@ -4187,7 +4212,8 @@ window.PART5_DATA = [
       "between"
     ],
     "answer": "at",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy 'available' ngay trước chỗ trống + địa điểm cụ thể ('the main reception desk').\n② Loại trừ & Chốt: Cụm cố định: 'available at + địa điểm' (có sẵn tại đâu) hoặc 'available for + mục đích' → chọn ngay 'at'.\n③ Nghĩa cụm: available at the main reception desk = có sẵn tại quầy lễ tân chính."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy 'available' ngay trước chỗ trống + địa điểm cụ thể ('the main reception desk').\n② Loại trừ & Chốt: Cụm cố định: 'available at + địa điểm' (có sẵn tại đâu) hoặc 'available for + mục đích' → chọn ngay 'at'.\n③ Nghĩa cụm: available at the main reception desk = có sẵn tại quầy lễ tân chính.",
+    "part": 5
   },
   {
     "id": "p5_249",
@@ -4203,7 +4229,8 @@ window.PART5_DATA = [
       "hardness"
     ],
     "answer": "hardly",
-    "explanation": "① Dấu hiệu (Quy tắc 2.3 — Bẫy trạng từ đổi nghĩa): Đứng giữa modal 'can' và động từ 'hear' trong ngữ cảnh vừa lắp tấm cách âm (hầu như không nghe tiếng xe).\n② Loại trừ & Chốt: Phân biệt 'hard' (chăm chỉ / cứng) ≠ 'hardly' (hầu như không) → chọn 'hardly'. Loại 'hard' (sai nghĩa), 'harden' (V), 'hardness' (N).\n③ Nghĩa cụm: can hardly hear traffic = hầu như không còn nghe thấy tiếng xe cộ."
+    "explanation": "① Dấu hiệu (Quy tắc 2.3 — Bẫy trạng từ đổi nghĩa): Đứng giữa modal 'can' và động từ 'hear' trong ngữ cảnh vừa lắp tấm cách âm (hầu như không nghe tiếng xe).\n② Loại trừ & Chốt: Phân biệt 'hard' (chăm chỉ / cứng) ≠ 'hardly' (hầu như không) → chọn 'hardly'. Loại 'hard' (sai nghĩa), 'harden' (V), 'hardness' (N).\n③ Nghĩa cụm: can hardly hear traffic = hầu như không còn nghe thấy tiếng xe cộ.",
+    "part": 5
   },
   {
     "id": "p5_250",
@@ -4219,7 +4246,8 @@ window.PART5_DATA = [
       "Later"
     ],
     "answer": "Lately",
-    "explanation": "① Dấu hiệu (Quy tắc 2.3 & 2.4 — Bẫy trạng từ đổi nghĩa): Đứng đầu câu trước dấu phẩy (,) + thì hiện tại hoàn thành 'have increased' → cần Trạng từ mang nghĩa 'gần đây'.\n② Loại trừ & Chốt: Phân biệt 'late' (muộn) ≠ 'lately' (gần đây = recently) → chọn 'Lately'. Loại 'Late', 'Latest' (mới nhất), 'Later' (sau đó).\n③ Nghĩa cụm: Lately, online orders have increased = Gần đây, các đơn hàng trực tuyến đã tăng."
+    "explanation": "① Dấu hiệu (Quy tắc 2.3 & 2.4 — Bẫy trạng từ đổi nghĩa): Đứng đầu câu trước dấu phẩy (,) + thì hiện tại hoàn thành 'have increased' → cần Trạng từ mang nghĩa 'gần đây'.\n② Loại trừ & Chốt: Phân biệt 'late' (muộn) ≠ 'lately' (gần đây = recently) → chọn 'Lately'. Loại 'Late', 'Latest' (mới nhất), 'Later' (sau đó).\n③ Nghĩa cụm: Lately, online orders have increased = Gần đây, các đơn hàng trực tuyến đã tăng.",
+    "part": 5
   },
   {
     "id": "p5_251",
@@ -4235,7 +4263,8 @@ window.PART5_DATA = [
       "has"
     ],
     "answer": "are",
-    "explanation": "① Dấu hiệu (Quy tắc 4.1 — Bẫy #3 S–V): Đầu câu là 'A number of + N số nhiều (engineers)' + dấu hiệu hiện tại tiếp diễn 'currently reviewing'.\n② Loại trừ & Chốt: Phân biệt 'A number of + N nhiều + V SỐ NHIỀU' (= nhiều, một số) ≠ 'The number of + N nhiều + V SỐ ÍT' → chọn 'are'. Loại 'is', 'was' (số ít), 'has' (không đi với V-ing).\n③ Nghĩa cụm: A number of experienced engineers are currently reviewing = Nhiều kỹ sư giàu kinh nghiệm hiện đang xem xét."
+    "explanation": "① Dấu hiệu (Quy tắc 4.1 — Bẫy #3 S–V): Đầu câu là 'A number of + N số nhiều (engineers)' + dấu hiệu hiện tại tiếp diễn 'currently reviewing'.\n② Loại trừ & Chốt: Phân biệt 'A number of + N nhiều + V SỐ NHIỀU' (= nhiều, một số) ≠ 'The number of + N nhiều + V SỐ ÍT' → chọn 'are'. Loại 'is', 'was' (số ít), 'has' (không đi với V-ing).\n③ Nghĩa cụm: A number of experienced engineers are currently reviewing = Nhiều kỹ sư giàu kinh nghiệm hiện đang xem xét.",
+    "part": 5
   },
   {
     "id": "p5_252",
@@ -4251,14 +4280,15 @@ window.PART5_DATA = [
       "themselves"
     ],
     "answer": "they",
-    "explanation": "① Dấu hiệu (Quy tắc 5.1 — Bảng 4 cột Đại từ): Đứng ngay trước động từ chia thì 'requested' ở mệnh đề chính → cần Đại từ CHỦ NGỮ (cột 1) thay cho 'the regional managers' (số nhiều).\n② Loại trừ & Chốt: Chọn đại từ chủ ngữ 'they'. Loại 'them' (tân ngữ), 'their' (tính từ sở hữu cần N sau), 'themselves' (phản thân không làm chủ ngữ).\n③ Nghĩa cụm: they requested several minor revisions = họ đã yêu cầu vài chỉnh sửa nhỏ."
+    "explanation": "① Dấu hiệu (Quy tắc 5.1 — Bảng 4 cột Đại từ): Đứng ngay trước động từ chia thì 'requested' ở mệnh đề chính → cần Đại từ CHỦ NGỮ (cột 1) thay cho 'the regional managers' (số nhiều).\n② Loại trừ & Chốt: Chọn đại từ chủ ngữ 'they'. Loại 'them' (tân ngữ), 'their' (tính từ sở hữu cần N sau), 'themselves' (phản thân không làm chủ ngữ).\n③ Nghĩa cụm: they requested several minor revisions = họ đã yêu cầu vài chỉnh sửa nhỏ.",
+    "part": 5
   },
   {
     "id": "p5_253",
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "Our company operates two distribution centers: one is located downtown, and _____ is near the port.",
     "options": [
       "another",
@@ -4267,14 +4297,15 @@ window.PART5_DATA = [
       "others"
     ],
     "answer": "the other",
-    "explanation": "① Dấu hiệu (Quy tắc 5.4 — Bộ 4 lượng từ): Câu nêu rõ có ĐÚNG 2 trung tâm ('two distribution centers: one..., and _____').\n② Loại trừ & Chốt: Chỉ 'cái còn lại trong 2 cái' → bắt buộc dùng 'the other'. Loại 'another' (1 cái bất kỳ trong nhiều cái), 'other' (cần N phía sau), 'others' (những cái khác — số nhiều, không hợp 'is').\n③ Nghĩa cụm: one is downtown, and the other is near the port = một cái ở trung tâm, cái còn lại ở gần cảng."
+    "explanation": "① Dấu hiệu (Quy tắc 5.4 — Bộ 4 lượng từ): Câu nêu rõ có ĐÚNG 2 trung tâm ('two distribution centers: one..., and _____').\n② Loại trừ & Chốt: Chỉ 'cái còn lại trong 2 cái' → bắt buộc dùng 'the other'. Loại 'another' (1 cái bất kỳ trong nhiều cái), 'other' (cần N phía sau), 'others' (những cái khác — số nhiều, không hợp 'is').\n③ Nghĩa cụm: one is downtown, and the other is near the port = một cái ở trung tâm, cái còn lại ở gần cảng.",
+    "part": 5
   },
   {
     "id": "p5_254",
     "tier": "450",
     "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
-    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
     "question": "One of the newly delivered printers _____ missing a power cable.",
     "options": [
       "is",
@@ -4283,7 +4314,8 @@ window.PART5_DATA = [
       "have"
     ],
     "answer": "is",
-    "explanation": "① Dấu hiệu (Quy tắc 5.4 & 4.1): Cấu trúc bẫy kinh điển 'One of the + Danh từ số nhiều (printers) + [ V ]'.\n② Loại trừ & Chốt: Chủ ngữ thật là 'One' (một chiếc — SỐ ÍT), KHÔNG phải 'printers' → động từ luôn chia SỐ ÍT → chọn 'is'. Loại 'are', 'were', 'have' (đều là số nhiều).\n③ Nghĩa cụm: One of the newly delivered printers is missing = Một trong những máy in mới giao bị thiếu."
+    "explanation": "① Dấu hiệu (Quy tắc 5.4 & 4.1): Cấu trúc bẫy kinh điển 'One of the + Danh từ số nhiều (printers) + [ V ]'.\n② Loại trừ & Chốt: Chủ ngữ thật là 'One' (một chiếc — SỐ ÍT), KHÔNG phải 'printers' → động từ luôn chia SỐ ÍT → chọn 'is'. Loại 'are', 'were', 'have' (đều là số nhiều).\n③ Nghĩa cụm: One of the newly delivered printers is missing = Một trong những máy in mới giao bị thiếu.",
+    "part": 5
   },
   {
     "id": "p5_255",
@@ -4299,7 +4331,8 @@ window.PART5_DATA = [
       "because of"
     ],
     "answer": "while",
-    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Liên từ vs Giới từ): Sau chỗ trống có đầy đủ Mệnh đề S + V ('contractors were repainting...') → bắt buộc chọn LIÊN TỪ.\n② Loại trừ & Chốt: Phân biệt 'while + S + V' (trong khi) ≠ 'during + Cụm N' → chọn 'while'. Loại 3 giới từ 'during', 'despite', 'because of'.\n③ Nghĩa cụm: while contractors were repainting = trong khi các nhà thầu đang sơn lại."
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Liên từ vs Giới từ): Sau chỗ trống có đầy đủ Mệnh đề S + V ('contractors were repainting...') → bắt buộc chọn LIÊN TỪ.\n② Loại trừ & Chốt: Phân biệt 'while + S + V' (trong khi) ≠ 'during + Cụm N' → chọn 'while'. Loại 3 giới từ 'during', 'despite', 'because of'.\n③ Nghĩa cụm: while contractors were repainting = trong khi các nhà thầu đang sơn lại.",
+    "part": 5
   },
   {
     "id": "p5_256",
@@ -4315,7 +4348,8 @@ window.PART5_DATA = [
       "despite"
     ],
     "answer": "unless",
-    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Điều kiện Liên từ vs Giới từ): Sau chỗ trống là mệnh đề S + V ('you confirm your attendance') + nghĩa phủ định 'trừ khi bạn xác nhận'.\n② Loại trừ & Chốt: Chọn liên từ điều kiện 'unless' (= if... not = trừ khi). Loại 3 giới từ 'without', 'in case of', 'despite' (chỉ đi với Cụm N / V-ing).\n③ Nghĩa cụm: unless you confirm your attendance = trừ khi bạn xác nhận tham dự."
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Điều kiện Liên từ vs Giới từ): Sau chỗ trống là mệnh đề S + V ('you confirm your attendance') + nghĩa phủ định 'trừ khi bạn xác nhận'.\n② Loại trừ & Chốt: Chọn liên từ điều kiện 'unless' (= if... not = trừ khi). Loại 3 giới từ 'without', 'in case of', 'despite' (chỉ đi với Cụm N / V-ing).\n③ Nghĩa cụm: unless you confirm your attendance = trừ khi bạn xác nhận tham dự.",
+    "part": 5
   },
   {
     "id": "p5_257",
@@ -4331,7 +4365,8 @@ window.PART5_DATA = [
       "although"
     ],
     "answer": "in order to",
-    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Mục đích): Sau chỗ trống là động từ nguyên mẫu 'prevent' (V-bare, KHÔNG có Chủ ngữ S) → cần cụm chỉ mục đích đi với V-bare.\n② Loại trừ & Chốt: Phân biệt 'in order to + V-bare' ≠ 'so that + S + V' → chọn 'in order to' (để). Loại 'so that', 'because', 'although' (đều cần mệnh đề S + V).\n③ Nghĩa cụm: in order to prevent data loss = để ngăn ngừa mất dữ liệu."
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Mục đích): Sau chỗ trống là động từ nguyên mẫu 'prevent' (V-bare, KHÔNG có Chủ ngữ S) → cần cụm chỉ mục đích đi với V-bare.\n② Loại trừ & Chốt: Phân biệt 'in order to + V-bare' ≠ 'so that + S + V' → chọn 'in order to' (để). Loại 'so that', 'because', 'although' (đều cần mệnh đề S + V).\n③ Nghĩa cụm: in order to prevent data loss = để ngăn ngừa mất dữ liệu.",
+    "part": 5
   },
   {
     "id": "p5_258",
@@ -4347,6 +4382,7 @@ window.PART5_DATA = [
       "within"
     ],
     "answer": "at",
-    "explanation": "① Dấu hiệu (Quy tắc 6.3 — Giới từ thời gian at / on / in): Sau chỗ trống là mốc giờ cụ thể ('nine o'clock').\n② Loại trừ & Chốt: Quy tắc chuẩn: 'at' + giờ (at 9 A.M.), 'on' + thứ/ngày (on May 12), 'in' + tháng/năm/mùa (in June), 'within' + khoảng thời gian → chọn ngay 'at'.\n③ Nghĩa cụm: promptly at nine o'clock = đúng chín giờ."
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — Giới từ thời gian at / on / in): Sau chỗ trống là mốc giờ cụ thể ('nine o'clock').\n② Loại trừ & Chốt: Quy tắc chuẩn: 'at' + giờ (at 9 A.M.), 'on' + thứ/ngày (on May 12), 'in' + tháng/năm/mùa (in June), 'within' + khoảng thời gian → chọn ngay 'at'.\n③ Nghĩa cụm: promptly at nine o'clock = đúng chín giờ.",
+    "part": 5
   }
 ];

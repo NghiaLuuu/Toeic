@@ -2148,7 +2148,7 @@
               🎧 Từ vựng & Luyện nghe TOEIC Part 1 (2 giọng US 🇺🇸 / UK 🇬🇧)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              Mặc định hiện <strong>🔥 Lõi 450+</strong> • Nghe nối âm V3 • Luyện bẫy being vs have been
+              Mặc định hiện <strong>🔥 Lõi 450+</strong> • Nghe nối âm V3 • Luyện bẫy being vs tĩnh
             </div>
           </div>
 
@@ -2209,7 +2209,7 @@
               <button type="button" class="p1-speed-btn" id="p1Spd115" onclick="setP1Speed(1.15)">1.15x</button>
             </div>
             <span style="font-family:var(--font-mono); font-weight:700; color:var(--correct);" id="p1MasteredSummary">
-              ✓ Đã thuộc: 0 / 92
+              ✓ Đã thuộc: 0 / 111
             </span>
           </div>
         </div>
@@ -2438,7 +2438,7 @@
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
             <button type="button" class="btn btn-primary" onclick="startP1QuizSession()">🔄 Xáo trộn làm lượt
               mới</button>
-            <button type="button" class="btn" onclick="setPart1Mode('being')">⚡ Luyện bẫy being vs been</button>
+            <button type="button" class="btn" onclick="setPart1Mode('being')">⚡ Luyện bẫy being vs tĩnh</button>
           </div>
         </div>
       </div>
@@ -3916,7 +3916,7 @@
             const done = document.getElementById('p2CueSummary')?.style.display === 'flex';
             if (done) return;
             const k = e.key.toLowerCase();
-            if (k === 'r') { replayP2Cue('short'); return; }
+            if (k === 'r') { replayP2Cue('full'); return; }
             if (!p2CueAnswered) {
               if (e.key === '1') onSelectP2Cue(0);
               if (e.key === '2') onSelectP2Cue(1);
@@ -4018,7 +4018,7 @@
           const rest = trimmed.slice(1).trim();
           const colonIdx = rest.indexOf(':');
           const vdIdx = rest.indexOf('VD:');
-          if (colonIdx > 0 && colonIdx < 70 && (vdIdx === -1 || colonIdx < vdIdx)) {
+          if (colonIdx > 0 && colonIdx < 90 && (vdIdx === -1 || colonIdx < vdIdx)) {
             const lead = formatInlineTheory(rest.slice(0, colonIdx + 1));
             const tail = formatInlineTheory(rest.slice(colonIdx + 1));
             return `<div class="th-bullet"><span class="th-lead">● ${lead}</span>${tail}</div>`;
@@ -4028,7 +4028,7 @@
         if (/^\s{4,}/.test(line)) {
           return `<div class="th-sub-deep">${formatInlineTheory(trimmed)}</div>`;
         }
-        if (trimmed.includes('|') && trimmed.split('|').length >= 4 && trimmed.startsWith('•')) {
+        if (trimmed.startsWith('•') && /\(S\)\s*\|/.test(trimmed)) {
           return `<div class="th-mono-row">${formatInlineTheory(trimmed.slice(1).trim())}</div>`;
         }
         if (/^\s{2,}/.test(line) || trimmed.startsWith('•') || /^\d+\./.test(trimmed)) {
@@ -4425,7 +4425,10 @@
 
     function testP1ViVoice() {
       stopP1Audio();
-      speakP1Text('Nghĩa là: Được xếp chồng lên nhau. Ví dụ: Một vài thùng các-tông được xếp chồng trên kệ gỗ.', 'VI', p1Speed);
+      if (typeof stopP2Audio === 'function') stopP2Audio();
+      const baseRate = (currentPart === 2) ? p2Speed : p1Speed;
+      const viRate = Math.min(Math.max(baseRate * 1.38, 1.3), 1.6);
+      speakP1Text('Xếp chồng lên nhau. Một vài chiếc hộp đã được xếp chồng lên kệ.', 'VI', viRate);
     }
 
     // Chia nhỏ đoạn dài ≤ 170 ký tự theo dấu câu để Google TTS MP3 không bao giờ bị cắt chữ (giới hạn ~200 ký tự)
@@ -4647,10 +4650,17 @@
     function cleanViForSpeech(str) {
       return String(str || '')
         .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
+        .replace(/\/tʃt\//g, ' chớt ')
+        .replace(/\/([a-z]{1,2})\//gi, ' $1 ')
+        .replace(/(\d+)\+/g, '$1 cộng')
+        .replace(/\s*\+\s*/g, ' cộng ')
         .replace(/≠/g, ', khác với ')
+        .replace(/≈/g, ' gần giống với ')
+        .replace(/=/g, ' nghĩa là ')
+        .replace(/&/g, ' và ')
         .replace(/↔/g, ' và ')
         .replace(/→/g, ', suy ra ')
-        .replace(/—/g, ', ')
+        .replace(/[—–]/g, ', ')
         .replace(/\|/g, '. ')
         .replace(/['"`]/g, ' ')
         .replace(/\s+\/\s+/g, ', hoặc ')
@@ -4804,7 +4814,8 @@
         if (p1StatusFilter === 'unmastered' && p1Mastered.has(item.id)) return false;
         if (p1StatusFilter === 'starred' && !p1Starred.has(item.id)) return false;
         if (q) {
-          const blob = `${item.phrase} ${item.linking} ${item.meaning} ${item.trap} ${item.example} ${item.exampleVi}`.toLowerCase();
+          const pairsBlob = (item.audioPairs || []).map(p => `${p.en} ${p.vi} ${p.ex || ''} ${p.exVi || ''}`).join(' ');
+          const blob = `${item.phrase} ${item.linking} ${item.meaning} ${item.trap} ${item.example} ${item.exampleVi} ${pairsBlob}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
@@ -5209,7 +5220,7 @@
       p1BeingAnswered = false;
       const item = p1BeingPool[p1BeingIdx];
       p1BeingAccent = Math.random() < 0.5 ? 'US' : 'UK';
-      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs been • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${p1BeingAccent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'})`;
+      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${p1BeingAccent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'})`;
 
       const bYes = document.getElementById('btnBeingYes');
       const bNo = document.getElementById('btnBeingNo');
@@ -5227,7 +5238,7 @@
       const item = p1BeingPool[p1BeingIdx];
       if (!item) return;
       p1BeingAccent = accent;
-      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs been • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${accent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'} • ${rate}x)`;
+      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${accent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'} • ${rate}x)`;
       speakP1Text(item.sentence, accent, rate);
     }
 
@@ -5539,10 +5550,10 @@
       const grid = document.getElementById('p2RulesGrid');
       if (!grid || !window.PART2_RULES) return;
       grid.innerHTML = window.PART2_RULES.map(r => `
-        <div class="p1-rule-card is-${r.type}">
+        <div class="p1-rule-card ${r.type}">
           <span class="p1-rule-badge">${escapeHtml(r.badge)}</span>
           <div class="p1-rule-title">${escapeHtml(r.title)}</div>
-          <div class="p1-rule-body">${escapeHtml(r.body)}</div>
+          <div style="color:var(--text-muted);">${escapeHtml(r.body)}</div>
         </div>
       `).join('');
     }
@@ -5569,7 +5580,11 @@
       document.getElementById('p2AccMix')?.classList.toggle('active', acc === 'mix');
       document.getElementById('p2AccUS')?.classList.toggle('active', acc === 'US');
       document.getElementById('p2AccUK')?.classList.toggle('active', acc === 'UK');
-      if (acc !== 'mix') p2CurrentAccent = acc;
+      if (acc !== 'mix') {
+        p2CurrentAccent = acc;
+        const badge = document.getElementById('p2AccentBadge');
+        if (badge) badge.textContent = acc === 'US' ? '🇺🇸 Giọng Mỹ (US)' : '🇬🇧 Giọng Anh (UK)';
+      }
     }
 
     function setP2Speed(spd) {
@@ -5938,7 +5953,7 @@
       document.getElementById('btnP2CueNext').textContent = (p2CueIdx === p2CuePool.length - 1) ? 'Xem kết quả 🏁' : 'Câu tiếp theo ▶';
 
       if (currentPart === 2 && p2Mode === 'cue') {
-        replayP2Cue('short');
+        replayP2Cue('full');
       }
     }
 
@@ -5947,7 +5962,8 @@
       if (!q) return;
       stopP2Audio();
       const acc = (p2AccentPref === 'mix') ? (Math.random() < 0.5 ? 'US' : 'UK') : p2AccentPref;
-      if (kind === 'short') {
+      const isTagQ = /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't)\s+\w+\?$/i.test(q.question);
+      if (kind === 'short' && q.cueKey !== 'choice' && !isTagQ) {
         speakP1Text(q.firstWords.replace(/\.\.\.$/, ''), acc, p2Speed);
       } else if (kind === 'slow') {
         speakP1Text(q.question, acc, 0.78);
@@ -6149,7 +6165,7 @@
       }
     }
 
-    function buildP2PassiveSteps(q, displayNum) {
+    function buildP2PassiveSteps(q, displayNum, styleOverride = p2PasStyle) {
       const best = q.options.find(o => o.key === q.answer);
       const useUK = document.getElementById('chkP2PasUK')?.checked;
       const readTip = document.getElementById('chkP2PasTip')?.checked;
@@ -6161,7 +6177,7 @@
       const viRate = Math.min(Math.max(p2Speed * 1.38, 1.3), 1.6);
       const ansAcc = useUK ? 'UK' : 'US';
 
-      if (p2PasStyle === 'quick') {
+      if (styleOverride === 'quick') {
         let viAnsText = `Trả lời: ${cleanViForSpeech(best.vi)}.`;
         if (readTip && q.tip) viAnsText += ` Mẹo nhớ: ${cleanViForSpeech(q.tip)}.`;
         return [
@@ -6216,18 +6232,25 @@
       const idx = list.findIndex(x => x.id === id);
       const q = idx >= 0 ? list[idx] : (window.PART2_QUESTIONS || []).find(x => x.id === id);
       if (!q) return;
-      const prevStyle = p2PasStyle;
-      p2PasStyle = 'podcast';
       stopP2Audio();
-      p2PasStyle = prevStyle;
       p2PassiveActive = true;
       const token = p2RunToken;
+      const btn = document.getElementById('btnP2PassivePlay');
+      if (btn) {
+        btn.textContent = '⏹ Dừng nghe thụ động Part 2';
+        btn.classList.remove('btn-primary');
+      }
       highlightP2PassiveCard(q.id);
+      p2PassiveSkipFn = () => {
+        if (!p2PassiveActive || token !== p2RunToken) return;
+        if (idx >= 0 && idx + 1 < list.length) {
+          playP2SinglePodcast(list[idx + 1].id);
+        } else {
+          stopP2Audio();
+        }
+      };
 
-      const savedStyle = p2PasStyle;
-      p2PasStyle = 'podcast';
-      const steps = buildP2PassiveSteps(q, idx >= 0 ? idx + 1 : 1);
-      p2PasStyle = savedStyle;
+      const steps = buildP2PassiveSteps(q, idx >= 0 ? idx + 1 : 1, 'podcast');
 
       let sIdx = 0;
       function runStep() {
@@ -6391,7 +6414,7 @@
               <tr>
                 <td><button type="button" class="p1-mini-btn" style="color:var(--accent); font-weight:800;" onclick="speakP2Snippet('${p.word}', 'US')">🔊 ${escapeHtml(p.word)}</button></td>
                 <td>${escapeHtml(p.m1)}</td>
-                <td style="color:#fcd34d;">${escapeHtml(p.m2)}</td>
+                <td class="p2-trap-pill">${escapeHtml(p.m2)}</td>
               </tr>
             `).join('')}
           </tbody>

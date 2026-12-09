@@ -295,7 +295,7 @@ const groupTheories = {
       "● Bộ 4 từ dễ nhầm nhất:\n" +
       "  • [ another ] + N đếm được số ít — VD: open another location.\n" +
       "  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n" +
-      "  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n" +
+      "  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n" +
       "  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n" +
       "● Số ít vs Số nhiều & Phủ định:\n" +
       "  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n" +

@@ -5,7 +5,7 @@ const groupTheoriesP6 = {
     rule: "Quy tắc 4.1 — Chia thì theo mạch đoạn văn & Soi dòng Date:",
     theory:
       "🔑 Chốt nhanh: Dấu hiệu thời gian Part 6 thường ẩn ở câu trước/sau hoặc trên dòng Date: đầu thư!\n" +
-      "● Mẹo 1 — Soi dòng Date: (Email / Memo / Notice) trong 3 giây:\n" +
+      "● Mẹo 1 — Soi dòng 'Date' (Email / Memo / Notice) trong 3 giây:\n" +
       "  • Ngày sự kiện trong bài TRƯỚC dòng Date: → đã xảy ra → chọn [ Quá khứ đơn ] (V2/ed hoặc was/were + V3).\n" +
       "    VD: Date: May 14 ... On May 8 → approved / was received.\n" +
       "  • Ngày sự kiện trong bài SAU dòng Date: → sắp diễn ra → chọn [ Tương lai ] (will + V hoặc will be + V3).\n" +
@@ -46,7 +46,7 @@ const groupTheoriesP6 = {
       "  • ĐẦU BÀI → ưu tiên câu nêu lý do viết thư (VD: I am writing to..., We are pleased to announce...).\n" +
       "  • CUỐI BÀI → ưu tiên câu kêu gọi hành động hoặc cảm ơn (VD: Contact us if..., Thank you for your patience...).\n" +
       "● Bước 4 — Bắt cặp Từ đồng nghĩa / Từ bao hàm:\n" +
-      "  • VD: laptops & scanners → this equipment | delay / storm → this inconvenience | discount → this special offer | cloud platform → the new system.\n" +
+      "  • VD: laptops & scanners → this equipment; delay / storm → this inconvenience; discount → this special offer; cloud platform → the new system.\n" +
       "● Bước 5 — Loại trừ bằng Thì (Tense): Đoạn đang thông báo kế hoạch Tương lai → loại ngay đáp án kể Quá khứ đã xong — VD: bài thông báo 'will reopen next week' → loại 'The grand opening was a success'."
   },
   p6_8_1: {
@@ -54,7 +54,7 @@ const groupTheoriesP6 = {
     rule: "Quy tắc 8.1 — Soi tiêu đề Subject: & Từ khóa lặp cho câu Từ vựng cùng từ loại",
     theory:
       "🔑 Chốt nhanh: 4 đáp án CÙNG TỪ LOẠI → soi dòng Subject: / Re: đầu thư + bắt 2–3 từ khóa lặp để khoanh đúng trường nghĩa!\n" +
-      "● Bước 1 — Soi dòng Subject: / Re: (tóm tắt chủ đề toàn bài trong 4–6 chữ) — VD: Subject: Overdue Invoice → ưu tiên từ thanh toán (remit / balance / payment).\n" +
+      "● Bước 1 — Soi dòng 'Subject' / 'Re': (tóm tắt chủ đề toàn bài trong 4–6 chữ) — VD: Subject: Overdue Invoice → ưu tiên từ thanh toán (remit / balance / payment).\n" +
       "● Bước 2 — Bắt từ khóa lặp theo 6 Chủ đề kinh điển ETS:\n" +
       "  1. Hóa đơn / Thanh toán (invoice, payment, balance, billing) → [ remit ], [ overdue ], [ receipt ], [ refund ], [ statement ] — VD: remit payment promptly.\n" +
       "  2. Giao hàng / Kho vận (shipment, warehouse, courier, parcel) → [ destination ], [ dispatch ], [ delay ], [ fragile ], [ transit ] — VD: damaged in transit.\n" +
