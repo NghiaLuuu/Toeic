@@ -1,0 +1,24 @@
+# Secret keys & credentials (KHÔNG BAO GIỜ push lên GitHub)
+github_key
+*.key
+*.pem
+.env
+.env.*
+
+# Personal study source documents (giữ lại trên máy cá nhân)
+*.pdf
+*.xlsx
+*.xls
+*.docx
+
+# Dependencies & temp/dev artifacts (index.html & server.js chạy độc lập không cần node_modules)
+node_modules/
+scratch/
+dump_*.txt
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

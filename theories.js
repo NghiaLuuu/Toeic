@@ -1,0 +1,350 @@
+const groupTheories = {
+  g_triage: {
+    group: "⚡ Chiến thuật 3 giây & Mẹo lụi 450+ (Đọc trước khi làm bài)",
+    rule: "Quy tắc vàng 450+ — Nhìn 4 đáp án trước khi đọc đề",
+    theory:
+      "🔑 Chốt nhanh: Luôn nhìn 4 ĐÁP ÁN trước! Cùng gốc từ khác đuôi (Word Family — chiếm ~40% Part 5) → KHÔNG dịch câu, chỉ kẹp 2 từ trước & 2 từ sau chỗ trống!\n" +
+      "● Bước 1 — Phân loại câu trong 2 giây:\n" +
+      "  • 4 đáp án cùng gốc từ (VD: produce / product / productive / productively) → áp dụng công thức kẹp từ loại (Nhóm 0–3), chốt trong 5–10 giây.\n" +
+      "  • 4 đáp án chia động từ / đại từ / giới từ → nhìn dấu hiệu thì, chủ ngữ, sau chỗ trống có tân ngữ không (Nhóm 4–6).\n" +
+      "  • 4 đáp án từ vựng KHÁC NGHĨA hẳn → quá 15 giây không biết nghĩa → lụi nhanh & chuyển câu, không đốt giờ vào câu 700+!\n" +
+      "● 5 Công thức ăn chắc điểm trong 3 giây (thuộc nằm lòng):\n" +
+      "  1. Đầu câu [ ___ ], S + V → chọn [ Trạng từ -ly ].\n" +
+      "  2. Please / Đầu câu [ ___ ] + Tân ngữ (không có S) → chọn [ V-bare ].\n" +
+      "  3. the [ ___ ] of → chọn [ Danh từ gốc ].\n" +
+      "  4. to be + [ ___ ] + Giới từ / Dấu câu → chọn [ V3/ed ].\n" +
+      "  5. Danh từ + [ whose ] + Danh từ không mạo từ."
+  },
+  g0: {
+    group: "Nhóm 0: Mẹo kẹp ranh giới Cụm danh từ (Dùng chung Nhóm 1 & Nhóm 3)",
+    rule: "Quy tắc 0 — Mẹo kẹp ranh giới Cụm danh từ",
+    theory:
+      "🔑 Chốt nhanh: [Mở đầu bên trái] + (Adv / Adj / N phụ) + [Từ cuối = Danh từ chính] + [Chốt chặn bên phải].\n" +
+      "● 6 Nhóm MỞ ĐẦU bên trái (học trước nhóm cốt lõi 450+):\n" +
+      "  1. Mạo từ: a, an, the — VD: the annual budget.\n" +
+      "  2. Sở hữu: my, your, his, her, its, our, their & sở hữu cách 's — VD: the company's headquarters.\n" +
+      "  3. Từ chỉ định: this, that, these, those — VD: these quarterly reports.\n" +
+      "  4. Lượng từ & Số đếm: many, some, any, several, each, every, no, all, most, another, other, two, three — VD: several qualified applicants.\n" +
+      "  5. Giới từ cốt lõi: for, in, on, at, of, with, to, by, from, during — VD: upon arrival.\n" +
+      "  6. 'there + be' hoặc Ngoại động từ hay ra: require, provide, offer, receive, complete, announce, develop, submit — VD: require managerial approval.\n" +
+      "● 5 Nhóm CHỐT CHẶN bên phải:\n" +
+      "  1. Giới từ (for, to, in, of, on, at, with, by, from).\n" +
+      "  2. Dấu câu (. , ; : ! ?).\n" +
+      "  3. Liên từ (and, or, but, so, because, although, while, if, before, after, that).\n" +
+      "  4. Đại từ quan hệ (who, whom, which, that, whose, where, when).\n" +
+      "  5. Động từ chính, Trợ động từ & Modal (is, are, was, were, will, can, must, should, has, have, had; hoặc V chia thì).\n" +
+      "● Ví dụ kẹp thực chiến:\n" +
+      "  • [The company's] annual financial [report] [will be] distributed → N chính = 'report'.\n" +
+      "  • We need [several] experienced [technicians] [for] the project → N chính = 'technicians'."
+  },
+  g1_1: {
+    group: "Nhóm 1: Tính từ (Adjectives) & So sánh",
+    rule: "Quy tắc 1.1 — Đứng trước Danh từ là Tính từ (Gồm bẫy -ed vs -ing, -ly & -al)",
+    theory:
+      "🔑 Chốt nhanh: [Mở đầu Cụm N] + (Trạng từ) + [ Tính từ ] + Danh từ. Có cả Tính từ gốc & Phân từ → LUÔN chọn Tính từ gốc!\n" +
+      "● Đuôi Tính từ chuẩn 450+:\n" +
+      "  • -ive (productive, innovative, competitive) | -al (seasonal, financial, confidential)\n" +
+      "  • -able / -ible (profitable, reliable, eligible) | -ous (spacious, various, numerous)\n" +
+      "  • -ic (specific, automatic) | -ful / -less (successful, wireless, seamless)\n" +
+      "  • -ant / -ent (significant, efficient) | -ary / -ory (temporary, mandatory)\n" +
+      "● Ưu tiên Tính từ gốc: Thấy cả Tính từ gốc (-ive, -al, -able, -ful, -ous) và Phân từ (-ed, -ing) → chọn Tính từ gốc.\n" +
+      "  • VD: chọn attractive / innovative / competitive (loại attracting / innovated / competing).\n" +
+      "⚠️ Bẫy #1 — Phân từ -ed vs -ing trước Danh từ (KHÔNG máy móc 'vật = V-ed'):\n" +
+      "  • Chọn [ V-ed ] (Bị tác động / Đã hoàn tất / Cảm xúc người): giấy tờ, sản phẩm, quy định hoặc Người.\n" +
+      "    VD: attached file, updated schedule, limited time, required documents, installed machines, restricted access, satisfied customers, experienced staff.\n" +
+      "  • Chọn [ V-ing ] (Tự diễn ra / Xu hướng / Gây tính chất): sự kiện, số liệu/xu hướng, công ty, công việc.\n" +
+      "    VD: upcoming event, rising costs, growing demand, leading company, existing clients, challenging task.\n" +
+      "⚠️ Bẫy #2 — Tính từ đuôi -ly (đứng trước N là TÍNH TỪ, KHÔNG phải Trạng từ):\n" +
+      "  • timely (in a timely manner), costly (costly repairs), friendly, likely, daily / weekly / monthly / quarterly.\n" +
+      "⚠️ Bẫy #3 — Danh từ đuôi -al (nhìn tưởng Tính từ): approval, proposal, renewal, arrival, removal (xem Quy tắc 3.1).\n" +
+      "● Mẹo loại trừ 450: Tính từ không bao giờ chia số nhiều thêm -s / -es (trừ đuôi tính từ -ous như famous, various và đuôi -less như wireless, seamless)."
+  },
+  g1_2: {
+    group: "Nhóm 1: Tính từ (Adjectives) & So sánh",
+    rule: "Quy tắc 1.2 — Sau Động từ nối (Linking Verbs) là Tính từ",
+    theory:
+      "🔑 Chốt nhanh: Linking Verb + (Trạng từ) + [ Tính từ ] (nếu sau chỗ trống chưa có sẵn Adj / V3-ed / V-ing).\n" +
+      "● 8 Động từ nối LÕI 450+ (ra 90% đề thi):\n" +
+      "  • be (am/is/are/was/were/been) — VD: The training has been successful.\n" +
+      "  • become (trở nên) — VD: Mobile banking has become remarkably popular.\n" +
+      "  • remain / stay (vẫn duy trì) — VD: Prices remain competitive / Units stayed operational.\n" +
+      "  • seem / appear (có vẻ / dường như) — VD: Customers seemed pleased / The outlook appears favorable.\n" +
+      "  • prove (chứng tỏ là) — VD: The guide has proven extremely valuable.\n" +
+      "  • 3 Giác quan cơ bản — look (trông: looks spacious), feel (cảm thấy: feel confident), sound (nghe có vẻ: sounds reasonable).\n" +
+      "  • Biết thêm 550+: grow (grew strong), turn (turned profitable), get (gets crowded), smell, taste.\n" +
+      "⚠️ Bẫy phân biệt 'like' vs 'likely':\n" +
+      "  • 'like' KHÔNG đi với Tính từ! look / seem / sound + [ Tính từ ] ≠ look like / seem like + [ Danh từ ] (looks like a solid plan).\n" +
+      "  • 'likely' là Tính từ: be likely to + [ V-bare ] — VD: Ridership is likely to increase.\n" +
+      "● 2 Vai trò của to be:\n" +
+      "  • be + [ Tính từ ] + Giới từ / Dấu câu — VD: has been successful in reducing complaints.\n" +
+      "  • be + [ Trạng từ ] + V3-ed / V-ing / Adj — VD: is widely considered / is currently reviewing."
+  },
+  g1_3: {
+    group: "Nhóm 1: Tính từ (Adjectives) & So sánh",
+    rule: "Quy tắc 1.3 — Cấu trúc make / keep / find / consider + O + Adj & Các dạng So sánh",
+    theory:
+      "🔑 Chốt nhanh: make / keep / find / consider + O + [ Tính từ ] (và bị động: be made / be kept / be found / be considered + [ Tính từ ]).\n" +
+      "● Chủ động & Bị động nhóm 4 từ cốt lõi (kèm leave):\n" +
+      "  • Chủ động: make it easier | keep employees informed | find the manual helpful | consider the plan feasible.\n" +
+      "  • Bị động (áp dụng cho CẢ 4 TỪ): be made accessible | be kept strictly confidential | be found defective | be considered essential.\n" +
+      "● 3 Dạng So sánh ăn điểm nhanh:\n" +
+      "  • So sánh hơn (có 'than' / 2 đối tượng): [ Adj-er ] hoặc [ more + Adj ] (+ than). Nhấn mạnh bằng: much / far / even (VD: far easier, quicker than).\n" +
+      "  • So sánh nhất (3+ đối tượng / in / of / among / to date): the / sở hữu + [ most + Adj / Adj-est ] — VD: its most innovative feature.\n" +
+      "  • So sánh bằng: as + [ Adj / Adv NGUYÊN MẪU ] + as (loại -er, more, most) — VD: as reliable as.\n" +
+      "● 5 So sánh bất quy tắc: good/well → better → best | bad → worse → worst | much/many → more → most | little → less → least | far → further → furthest."
+  },
+  g2_1: {
+    group: "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
+    rule: "Quy tắc 2.1 — Đứng trước Tính từ hoặc Phân từ V-ed",
+    theory:
+      "🔑 Chốt nhanh: a / an / the / be / Linking Verb + [ Trạng từ (-ly) ] + Tính từ mô tả / V-ed.\n" +
+      "● Vị trí chuẩn 450+ (khoảng 90% chọn đuôi -ly):\n" +
+      "  • Trước Tính từ mô tả — VD: surprisingly affordable, remarkably successful, fairly straightforward.\n" +
+      "  • Trước Phân từ V-ed — VD: competitively priced lunch boxes, widely recognized authority, newly hired staff.\n" +
+      "⚠️ Biết thêm 550+ — Ngoại lệ Adj + Adj + N:\n" +
+      "  • Nếu tính từ sau chỗ trống là Tính từ thời gian/phân loại (daily, weekly, monthly, annual, local, financial) → coi nó dính liền với N → chọn [ Tính từ ].\n" +
+      "  • VD: a competitive monthly rate (chọn Adj) ≠ a competitively priced rate (chọn Adv trước V-ed)."
+  },
+  g2_2: {
+    group: "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
+    rule: "Quy tắc 2.2 — Đứng cạnh hoặc xen giữa Động từ (Gồm bẫy to + Adv + V)",
+    theory:
+      "🔑 Chốt nhanh: Kẹp giữa Trợ động từ & Động từ chính → [ Trạng từ (-ly) ]. Sau 'to' ĐÃ CÓ V-bare → điền [ Trạng từ (-ly) ]!\n" +
+      "● 2 Vị trí kẹp Động từ kinh điển:\n" +
+      "  • Trợ động từ / Modal + [ Adv ] + V chính: be / will / can / must / has / have + [ Adv ] + V.\n" +
+      "    VD: was largely financed / will promptly notify / has steadily increased.\n" +
+      "  • Trước Động từ thường: S + [ Adv ] + V thường — VD: strongly recommends / directly oversees.\n" +
+      "⚠️ Bẫy 'to + Adv + V-bare' vs 'to + V-bare' (soi ngay sau chỗ trống):\n" +
+      "  • Sau chỗ trống ĐÃ CÓ V-bare → chọn [ Trạng từ (-ly) ] — VD: to significantly reduce costs / to quickly resolve inquiries.\n" +
+      "  • Sau chỗ trống CHƯA CÓ V-bare (là Tân ngữ / Giới từ / Dấu câu) → chọn [ V-bare ] — VD: to complete the module."
+  },
+  g2_3: {
+    group: "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
+    rule: "Quy tắc 2.3 — Đứng sau Động từ hoặc cuối cụm S + V + O",
+    theory:
+      "🔑 Chốt nhanh: Mệnh đề đã đủ S + V (+ O) hoặc bị động hoàn chỉnh (bỏ chỗ trống câu vẫn đúng ngữ pháp) → chốt [ Trạng từ (-ly) ].\n" +
+      "● 4 Mẫu đuôi mệnh đề hay ra nhất:\n" +
+      "  • S + V nội động + [ Adv ] — VD: The new printers operate reliably / Sales rose sharply.\n" +
+      "  • S + V + O + [ Adv ] — VD: Representatives handle inquiries professionally.\n" +
+      "  • Bị động (be + V3/ed) + [ Adv ] — VD: Every application is evaluated carefully.\n" +
+      "  • Nhờ vả (have / get + O + V3/ed) + [ Adv ] — VD: have your cards printed promptly.\n" +
+      "⚠️ Bẫy Trạng từ bất quy tắc (KHÔNG có -ly hoặc đổi nghĩa khi thêm -ly):\n" +
+      "  • well (trạng từ của good — performs well) | fast (KHÔNG có 'fastly').\n" +
+      "  • hard (chăm chỉ) ≠ hardly (hầu như không) | late (muộn) ≠ lately (gần đây) | high ≠ highly (rất)."
+  },
+  g2_4: {
+    group: "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
+    rule: "Quy tắc 2.4 — Đứng đầu câu, trước dấu phẩy",
+    theory:
+      "🔑 Chốt nhanh: [ Trạng từ (-ly) ], S + V. Thấy chỗ trống ngay đầu câu + dấu phẩy (,) phía sau → chốt ngay đuôi -ly trong 5 giây!\n" +
+      "● 8 Trạng từ đầu câu hay ra nhất 450+:\n" +
+      "  • Recently (gần đây) — VD: Recently, Meridian Logistics expanded its fleet.\n" +
+      "  • Unfortunately (không may là) — VD: Unfortunately, weather forced delays.\n" +
+      "  • Additionally (ngoài ra) — VD: Additionally, staff receive free parking.\n" +
+      "  • Specifically (cụ thể là) — VD: Specifically, the warranty covers parts and labor.\n" +
+      "  • Previously (trước đây) | Currently (hiện tại) | Fortunately (may mắn là) | Typically (thông thường)."
+  },
+  g3_1: {
+    group: "Nhóm 3: Danh từ (Nouns)",
+    rule: "Quy tắc 3.1 — Sau Mạo từ, Tính từ, Sở hữu hoặc Giới từ (Gồm bẫy Danh từ đuôi -al)",
+    theory:
+      "🔑 Chốt nhanh: [Mở đầu Cụm N] + (Tính từ) + [ Danh từ ] (+ of / in / chốt chặn). Danh từ đếm được số ít KHÔNG bao giờ đứng trơ trọi 1 mình!\n" +
+      "● Đuôi Danh từ chuẩn:\n" +
+      "  • Vật / Khái niệm: -tion, -sion, -ment, -ance, -ence, -ty / -ity, -ness, -sis, -ship.\n" +
+      "  • Chỉ Người: -er, -or, -ist, -ant, -ent, -ee (operator, applicant, specialist, employee).\n" +
+      "⚠️ Bẫy #1 — 5 DANH TỪ đuôi -al (nhìn tưởng Tính từ, ETS ra cực đều):\n" +
+      "  • approval (sự phê duyệt) | proposal (đề xuất) | renewal (gia hạn) | arrival (sự đến) | removal (loại bỏ).\n" +
+      "  • VD: written approval / detailed proposal / automatic renewal / upon arrival / the removal of old cabling.\n" +
+      "⚠️ Bẫy #2 — Danh từ đuôi -ive hay gặp: representative (đại diện), executive (giám đốc), objective (mục tiêu), alternative.\n" +
+      "● Danh từ ghép (N + N): Sau chỗ trống đã có N chính nhưng 4 đáp án không có Tính từ phù hợp → chọn Danh từ phụ.\n" +
+      "  • VD: maintenance schedule, application form, safety regulations."
+  },
+  g3_2: {
+    group: "Nhóm 3: Danh từ (Nouns)",
+    rule: "Quy tắc 3.2 — Sau Ngoại động từ, Lượng từ, Làm chủ ngữ, Song song & Danh từ không đếm được",
+    theory:
+      "🔑 Chốt nhanh: 4 vị trí Danh từ không có a/an/the sát trước + Danh từ KHÔNG ĐẾM ĐƯỢC không dùng a/an, không thêm -s!\n" +
+      "● 4 Vị trí nhận diện nhanh:\n" +
+      "  1. Sau Ngoại động từ cần tân ngữ — VD: express confidence, schedule deliveries, gain experience.\n" +
+      "  2. Sau Lượng từ: every / each + [ N số ít ] | numerous / several / many / all + [ N số nhiều ].\n" +
+      "  3. Đầu mệnh đề làm Chủ ngữ trước V chính — VD: Comfort is a top priority.\n" +
+      "  4. Song song N + and / or + N — VD: speed and reliability.\n" +
+      "⚠️ 6 Danh từ KHÔNG ĐẾM ĐƯỢC vàng 450+ (LOẠI ngay đuôi -s, động từ chia SỐ ÍT):\n" +
+      "  • information, equipment, furniture, advice, feedback, luggage (lưu ý: 'staff' cũng không thêm -s, nhưng thường chia V số nhiều như 'staff receive').\n" +
+      "  • Biết thêm 550+: merchandise, access, funding, research, software, progress, maintenance.\n" +
+      "  • VD: All diagnostic equipment is ready (loại equipments) / additional information (loại informations)."
+  },
+  g4_1: {
+    group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
+    rule: "Quy tắc 4.1 — Chia thì cơ bản, Hiện tại tiếp diễn & Hòa hợp S - V",
+    theory:
+      "🔑 Chốt nhanh: Bắt từ khóa thời gian để chốt Thì; sau before/after/once/when/if KHÔNG dùng 'will'; đầu câu là V-ing → V luôn chia SỐ ÍT!\n" +
+      "● 6 Thì cốt lõi 450+:\n" +
+      "  1. Hiện tại đơn (V-s/es | V-bare): every day/week, regularly, usually, annually — VD: posts updates weekly.\n" +
+      "  2. Hiện tại tiếp diễn (am/is/are + V-ing): currently, now, at the moment, right now — VD: Currently, the group is developing...\n" +
+      "  3. Quá khứ đơn (V2/ed): yesterday, last week/Saturday, ago, this morning, in 2022 — VD: hosted a seminar last month.\n" +
+      "  4. Tương lai đơn (will + V-bare): tomorrow, next week/month, soon, upcoming — VD: will update next week.\n" +
+      "  5. Mệnh đề thời gian / điều kiện (before, after, once, when, until, if): KHÔNG dùng 'will' → chia Hiện tại đơn — VD: Once the shipment arrives.\n" +
+      "  6. Hiện tại hoàn thành (has/have + V3/ed): since + mốc/QKĐ, for + khoảng, over/in the past, recently, already — VD: has inspected since Monday.\n" +
+      "  • Biết thêm 550+ (QKHT): By the time + QKĐ → [ had + V3/ed ] — VD: By the time he arrived, crews had replaced it.\n" +
+      "⚠️ 3 Bẫy Hòa hợp S–V cực hay ra:\n" +
+      "  • Bẫy #1 (Giới từ chen giữa): N1 + of / in / at / with + N2 + [ V ] → chia theo N1 — VD: The list of technicians is posted.\n" +
+      "  • Bẫy #2 (V-ing làm chủ ngữ): V-ing + (N số nhiều) + [ V SỐ ÍT ] — VD: Attending these workshops is mandatory.\n" +
+      "  • Bẫy #3: The number of + N nhiều + [ V SỐ ÍT ] ≠ A number of + N nhiều + [ V SỐ NHIỀU ]."
+  },
+  g4_2: {
+    group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
+    rule: "Quy tắc 4.2 — Sau to be: Thể Bị động (V3/ed) vs Chủ động tiếp diễn (V-ing)",
+    theory:
+      "🔑 Chốt nhanh: Sau to be PHẢI soi phía sau chỗ trống — CÓ Tân ngữ → [ V-ing ] | KHÔNG có Tân ngữ (là Giới từ / Trạng từ / Dấu câu) → [ V3/ed ]!\n" +
+      "● Đối chiếu 2 vế sau to be:\n" +
+      "  1. Chủ động tiếp diễn: to be + [ V-ing ] + Tân ngữ (Cụm danh từ).\n" +
+      "     • VD: is reviewing the revised contract / will be hosting a seminar / are expanding their sections.\n" +
+      "  2. Thể Bị động: to be + [ V3/ed ] + Giới từ (by, in, to, at, for, on) / Trạng từ / Dấu câu.\n" +
+      "     • VD: is reviewed by the committee / are reflected in the totals / will be shipped promptly.\n" +
+      "● Mẹo phụ: Chủ ngữ là đồ vật / báo cáo / quy định + sau chỗ trống không có tân ngữ → ưu tiên Bị động.\n" +
+      "⚠️ Biết thêm 550+ — 6 Nội động từ KHÔNG chia bị động (grow, rise, arrive, happen, occur, expire):\n" +
+      "  • VD: Interest has grown steadily (LOẠI has been grown) / The voucher expires on May 31."
+  },
+  g4_3: {
+    group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
+    rule: "Quy tắc 4.3 — Dạng Động từ (Modal, to-V, Ngoại lệ to & Bẫy Giới từ + V-ing vs Danh từ)",
+    theory:
+      "🔑 Chốt nhanh: Modal + [ V-bare ] | to + [ V-bare ] (trừ 5 cụm ngoại lệ to + N/V-ing) | Giới từ + [ V-ing ] + Tân ngữ ≠ Giới từ + (the) + [ Danh từ gốc ] + Giới từ / Dấu câu.\n" +
+      "● 1. Sau Modal verbs (can, could, will, would, should, must, may) → [ V-bare ].\n" +
+      "● 2. Sau 'to' thông thường (chưa có V-bare phía sau) → [ V-bare ] — VD: required to complete, agreed to confirm.\n" +
+      "  • Lưu ý: nếu sau chỗ trống ĐÃ có V-bare thì điền Trạng từ (to quickly finish — Quy tắc 2.2).\n" +
+      "⚠️ Bẫy #1 — 5 Ngoại lệ vàng 'to' là Giới từ (+ [ Danh từ / V-ing ]):\n" +
+      "  • look forward to (mong đợi — look forward to meeting you)\n" +
+      "  • prior to (trước khi — prior to receiving access)\n" +
+      "  • in addition to (ngoài ra — in addition to updating the site)\n" +
+      "  • due to (do, bởi vì — due to construction)\n" +
+      "  • be dedicated / committed to (cam kết — committed to providing)\n" +
+      "⚠️ Bẫy #2 — Sau Giới từ (for, of, in, on, by, after, before, without): V-ing vs Danh từ gốc:\n" +
+      "  • Giới từ + [ V-ing ] + Tân ngữ (N) — VD: responsible for reviewing the contract.\n" +
+      "  • Giới từ + (a/an/the/sở hữu) + [ Danh từ gốc ] + Giới từ khác / Dấu câu — VD: for the review of the contract.\n" +
+      "● 3. 4 Động từ hay ra theo sau bởi [ V-ing ]: consider, recommend, suggest, avoid — VD: considering expanding the café."
+  },
+  g4_4: {
+    group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
+    rule: "Quy tắc 4.4 — Câu mệnh lệnh (Imperatives)",
+    theory:
+      "🔑 Chốt nhanh: Đầu câu (hoặc sau Please / Do not / Never / Always), không có Chủ ngữ, sau là Tân ngữ → chốt ngay [ V-bare ] trong 5 giây!\n" +
+      "● Công thức khẳng định & phủ định:\n" +
+      "  • [ V-bare ] + Tân ngữ / Trạng từ — VD: Complete the enclosed card / Contact our support desk.\n" +
+      "  • Please / Always + [ V-bare ] — VD: Please submit your signed receipts by Thursday.\n" +
+      "  • Do not / Never + [ V-bare ] — VD: Do not leave personal bags near exits.\n" +
+      "● Mẹo loại trừ: Loại ngay V-s, V-ed, V-ing, to-V, Danh từ."
+  },
+  g5_1: {
+    group: "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    rule: "Quy tắc 5.1 — Bảng 4 cột Đại từ (Chủ ngữ, Tân ngữ, Tính từ sở hữu & Đại từ sở hữu)",
+    theory:
+      "🔑 Chốt nhanh: Trước N → [ Tính từ sở hữu ] | Sau V / Giới từ → [ Tân ngữ ] | Đứng 1 mình thay 'sở hữu + N' → [ Đại từ sở hữu ].\n" +
+      "● Bảng chuẩn 4 cột (7 ngôi):\n" +
+      "  • I (S)    | me (O)   | my (+ N)    | mine (1 mình)\n" +
+      "  • you (S)  | you (O)  | your (+ N)  | yours (1 mình)\n" +
+      "  • he (S)   | him (O)  | his (+ N)   | his (1 mình)\n" +
+      "  • she (S)  | her (O)  | her (+ N)   | hers (1 mình)\n" +
+      "  • it (S)   | it (O)   | its (+ N)   | — (tên công ty số ít dùng 'its')\n" +
+      "  • we (S)   | us (O)   | our (+ N)   | ours (1 mình)\n" +
+      "  • they (S) | them (O) | their (+ N) | theirs (1 mình)\n" +
+      "● Ví dụ thực chiến: his schedule (+ N) | contact us (sau V) | That desk is hers (= her desk)."
+  },
+  g5_2: {
+    group: "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    rule: "Quy tắc 5.2 — Đại từ phản thân (-self / -selves)",
+    theory:
+      "🔑 Chốt nhanh: Khớp đúng ngôi với Chủ ngữ — I → myself | you → yourself / yourselves | he → himself | she → herself | it → itself | we → ourselves | they → themselves.\n" +
+      "● 3 Vị trí hay ra nhất:\n" +
+      "  1. Sau 'by' (= tự mình làm / on one's own) — VD: assembled the display by themselves.\n" +
+      "  2. Ngay sau Chủ ngữ hoặc cuối câu để nhấn mạnh — VD: The director herself approved the budget.\n" +
+      "  3. Sau ngoại động từ có tân ngữ trùng chủ ngữ — VD: promote yourselves / acquaint herself with."
+  },
+  g5_3: {
+    group: "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    rule: "Quy tắc 5.3 — Đại từ & Trạng từ quan hệ (who, which, that, whose, where)",
+    theory:
+      "🔑 Chốt nhanh: Người + [ who ] + V | Vật + [ which ] + V | [ whose ] + N không mạo từ | Nơi chốn + [ where ] + S + V đầy đủ.\n" +
+      "● 5 Từ quan hệ cốt lõi 450+:\n" +
+      "  • [ who ] + V (chỉ người làm chủ ngữ) — VD: staff members who attend the session.\n" +
+      "  • [ which ] + V (vật / nơi chốn thiếu chủ ngữ) — VD: the branch which employs 50 people.\n" +
+      "  • [ whose ] + Danh từ không có a/an/the (lụi 5 giây!) — VD: employees whose badges have expired.\n" +
+      "  • [ where ] + Mệnh đề ĐẦY ĐỦ (S + V, sau danh từ nơi chốn) — VD: the branch where she works.\n" +
+      "  • Biết thêm 550+: Giới từ + [ whom ] (with whom we consulted) | [ when ] + S + V (thời gian).\n" +
+      "⚠️ Bẫy CẤM tuyệt đối của 'that':\n" +
+      "  • KHÔNG chọn 'that' sau dấu phẩy (,) → thấy dấu phẩy chọn [ which ] (vật) hoặc [ who ] (người).\n" +
+      "  • KHÔNG chọn 'that' ngay sau Giới từ (dùng in which / with whom)."
+  },
+  g5_4: {
+    group: "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    rule: "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
+    theory:
+      "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n" +
+      "● Bộ 4 từ dễ nhầm nhất:\n" +
+      "  • [ another ] + N đếm được số ít — VD: open another location.\n" +
+      "  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n" +
+      "  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n" +
+      "  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n" +
+      "● Số ít vs Số nhiều & Phủ định:\n" +
+      "  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n" +
+      "  • [ Each / Every ] + N số ít + V ÍT | [ One of the ] + N số nhiều + V ÍT.\n" +
+      "  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU.\n" +
+      "⚠️ Bẫy 'Most' vs 'Almost':\n" +
+      "  • [ Most ] + N (Most employees) hoặc [ Most of the ] + N (Most of the interns).\n" +
+      "  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' (phải là Almost all of the interns)."
+  },
+  g6_1: {
+    group: "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    rule: "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
+    theory:
+      "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n" +
+      "● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n" +
+      "  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n" +
+      "  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n" +
+      "  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n" +
+      "  • Biết thêm: Điều kiện (if, unless + S+V ≠ without, in case of + N) | Mục đích (so that + S+V ≠ in order to + V-bare).\n" +
+      "⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n" +
+      "  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n" +
+      "  • Thấy cấu trúc 'S1 + V1, [ ___ ] S2 + V2' → LOẠI NGAY however, therefore, meanwhile, otherwise → chọn Liên từ [ but / so / although / because / whereas ]."
+  },
+  g6_2: {
+    group: "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    rule: "Quy tắc 6.2 — Cặp từ nối tương quan & Giới từ thời gian + V-ing",
+    theory:
+      "🔑 Chốt nhanh: Thấy 1 vế chốt ngay vế còn lại — either...or | neither...nor | both...and | not only...but also | whether...or.\n" +
+      "● 5 Cặp từ nối tương quan cứng:\n" +
+      "  • [ either ... or ... ] (hoặc... hoặc...) — VD: either online or at the kiosk.\n" +
+      "  • [ neither ... nor ... ] (không... cũng không...) — VD: neither Monday nor Tuesday.\n" +
+      "  • [ both ... and ... ] (cả... và...) — VD: Both full-time and part-time staff.\n" +
+      "  • [ not only ... but also ... ] (không những... mà còn...) — VD: not only faster but also compatible.\n" +
+      "  • [ whether ... or ... ] (liệu... hay...) — VD: inform us whether you attend in person or remotely.\n" +
+      "● Rút gọn cùng chủ ngữ: before / after / upon / without / by + [ V-ing ] — VD: before leaving the office / after reviewing the draft."
+  },
+  g6_3: {
+    group: "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    rule: "Quy tắc 6.3 — Giới từ thời gian, between vs among & 8 Cụm giới từ vàng 450+",
+    theory:
+      "🔑 Chốt nhanh: [ between ] = 2 đối tượng (hay có 'and') ≠ [ among ] = 3+ đối tượng / N số nhiều | [ by ] = hạn chót 1 lần ≠ [ until ] = kéo dài liên tục.\n" +
+      "● Cặp phạm vi bẫy kinh điển:\n" +
+      "  • [ between ] (2 đối tượng / A and B) — VD: between 8 and 11 A.M. / between the two branches.\n" +
+      "  • [ among ] (3+ đối tượng / tập thể số nhiều) — VD: popular among employees / distributed among all five teams.\n" +
+      "● Bộ Giới từ thời gian chuẩn ETS:\n" +
+      "  • [ by ] + mốc (hạn chót 1 lần — submit, finish, register) — VD: submit by 5 P.M. on Friday.\n" +
+      "  • [ until ] + mốc (kéo dài liên tục — remain open, stay, wait) — VD: remain open until 10 P.M.\n" +
+      "  • [ since ] + mốc / QKĐ (đi với HTHT) | [ for ] + khoảng thời gian (for twenty years).\n" +
+      "  • [ within ] + khoảng (trong vòng — within five business days) | [ prior to ] (= before — prior to the inspection).\n" +
+      "  • [ at ] + giờ (at 9 A.M.) | [ on ] + thứ / ngày (on May 12) | [ in ] + tháng / năm / mùa (in June, in 2026).\n" +
+      "● 8 Cặp Giới từ cố định ăn điểm trong 2 giây (450+ siêu hay ra):\n" +
+      "  • [ eligible for ] (đủ điều kiện cho) | [ responsible for ] (chịu trách nhiệm về)\n" +
+      "  • [ interested in ] (quan tâm tới) | [ participate in ] (tham gia vào)\n" +
+      "  • [ familiar with ] (quen thuộc với) | [ comply with ] (tuân thủ theo)\n" +
+      "  • [ depend on ] (phụ thuộc vào) | [ available for / at ] (có sẵn cho / tại)."
+  }
+};
+
+if (typeof module !== 'undefined') module.exports = { groupTheories };
+if (typeof window !== 'undefined') {
+  window.THEORIES_CORE = groupTheories;
+  window.THEORIES_P5 = groupTheories;
+}
