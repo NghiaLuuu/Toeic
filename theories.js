@@ -1,19 +1,28 @@
 const groupTheories = {
   g_triage: {
-    group: "⚡ Chiến thuật 3 giây & Mẹo lụi 450+ (Đọc trước khi làm bài)",
-    rule: "Quy tắc vàng 450+ — Nhìn 4 đáp án trước khi đọc đề",
+    group: "⚡ 5 Phép thử cốt lõi & Chiến thuật 3 giây (Đọc kỹ bảng này trước khi làm bài!)",
+    rule: "Quy tắc vàng 450+ — 5 Phép thử nhận diện nhanh (Giải 85% Part 5 không cần dịch)",
     theory:
-      "🔑 Chốt nhanh: Luôn nhìn 4 ĐÁP ÁN trước! Cùng gốc từ khác đuôi (Word Family — chiếm ~40% Part 5) → KHÔNG dịch câu, chỉ kẹp 2 từ trước & 2 từ sau chỗ trống!\n" +
-      "● Bước 1 — Phân loại câu trong 2 giây:\n" +
-      "  • 4 đáp án cùng gốc từ (VD: produce / product / productive / productively) → áp dụng công thức kẹp từ loại (Nhóm 0–3), chốt trong 5–10 giây.\n" +
-      "  • 4 đáp án chia động từ / đại từ / giới từ → nhìn dấu hiệu thì, chủ ngữ, sau chỗ trống có tân ngữ không (Nhóm 4–6).\n" +
-      "  • 4 đáp án từ vựng KHÁC NGHĨA hẳn → quá 15 giây không biết nghĩa → lụi nhanh & chuyển câu, không đốt giờ vào câu 700+!\n" +
-      "● 5 Công thức ăn chắc điểm trong 3 giây (thuộc nằm lòng):\n" +
-      "  1. Đầu câu [ ___ ], S + V → chọn [ Trạng từ -ly ] — VD: Recently, sales rose sharply.\n" +
-      "  2. Please / Đầu câu [ ___ ] + Tân ngữ (không có S) → chọn [ V-bare ] — VD: Please submit the signed form.\n" +
-      "  3. the [ ___ ] of → chọn [ Danh từ gốc ] — VD: the completion of the project.\n" +
-      "  4. to be + [ ___ ] + Giới từ / Dấu câu → chọn [ V3/ed ] — VD: is reviewed by the manager.\n" +
-      "  5. Danh từ + [ whose ] + Danh từ không mạo từ — VD: staff whose badges have expired."
+      "🔑 Chốt nhanh: Luôn nhìn 4 ĐÁP ÁN trước! Cùng gốc từ khác đuôi (Word Family) hoặc chia Động từ → KHÔNG dịch câu, dùng đúng 5 Phép thử nhận diện dưới đây là ra trong 5–10 giây!\n" +
+      "● Phép thử 1 — Phân biệt DANH TỪ vs TRẠNG TỪ (chống sai liên tục):\n" +
+      "  • CHE chỗ trống lại: bỏ đi thấy câu bị CỤT → [ Danh từ ] (VD: submit their [ requests ] through) | bỏ đi câu ĐÃ ĐỦ S+V+O → [ Trạng từ -ly ] (VD: submit their checkout requests [ directly ] through).\n" +
+      "  • Soi đuôi -s ngay trước chỗ trống: ĐÃ có V chính + trước chỗ trống là N số nhiều đuôi -s (requests, inquiries, reports — trừ 3 phòng ban: sales, operations, human resources) → Cụm N đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]!\n" +
+      "● Phép thử 2 — Giải 80% câu ĐỘNG TỪ (Luật sắt: 1 mệnh đề = 1 V chia thì):\n" +
+      "  • CHƯA có V chính → bắt buộc chọn [ Động từ CHIA THÌ ] (V-s, V-ed, will V, has V3), gạch ngay 'to V' & 'V-ing' đứng trơ 1 mình.\n" +
+      "  • ĐÃ có V chính rồi (không có từ nối and / because / which...) → GẠCH SẠCH mọi V chia thì! Rồi soi sau chỗ trống: CÓ Tân ngữ (không có 'of') → ưu tiên [ to + V-bare ] (chỉ mục đích — VD: will contact each supplier [ to confirm ] the shipments) hoặc [ V-ing ] | KHÔNG có Tân ngữ (Giới từ / Dấu câu) → [ V3/ed ].\n" +
+      "● Phép thử 3 — Phân biệt TÍNH TỪ vs TRẠNG TỪ (nhìn ngay từ ĐỨNG SAU chỗ trống):\n" +
+      "  • Sau chỗ trống là Danh từ → [ Tính từ ] (VD: an [ annual ] budget) | Sau là Tính từ / V-ed / V chính → [ Trạng từ -ly ] (VD: [ surprisingly ] affordable / was [ largely ] financed).\n" +
+      "● Phép thử 4 — Sau 'to be' chọn [ V-ing ] hay [ V3/ed ]:\n" +
+      "  • Sau CÓ Tân ngữ (Cụm N) → [ V-ing ] (VD: is [ reviewing ] the report) | Sau là Giới từ / Trạng từ / Dấu câu → [ V3/ed ] (VD: is [ reviewed ] by HR).\n" +
+      "● Phép thử 5 — Liên từ vs Giới từ & Bẫy dấu phẩy:\n" +
+      "  • Sau có S + V → [ Liên từ ] (because / although / while) | Chỉ có Cụm N / V-ing → [ Giới từ ] (due to / despite / during).\n" +
+      "  • Thấy 'S+V, [ ___ ] S+V' (nối bằng 1 dấu phẩy) → GẠCH NGAY however / therefore / meanwhile / otherwise → chọn [ but / so / although / because ].\n" +
+      "● 5 Công thức ăn điểm 3 giây (gặp là khoanh ngay):\n" +
+      "  1. Đầu câu [ ___ ], S + V → [ Trạng từ -ly ] — VD: Recently, sales rose sharply.\n" +
+      "  2. Please / Đầu câu [ ___ ] + Tân ngữ (không có S) → [ V-bare ] — VD: Please submit the signed form.\n" +
+      "  3. the [ ___ ] of → [ Danh từ gốc ] — VD: the completion of the project.\n" +
+      "  4. Danh từ + [ whose ] + Danh từ không mạo từ — VD: staff whose badges have expired.\n" +
+      "  5. 4 đáp án từ vựng KHÁC NGHĨA hẳn → quá 15 giây không biết nghĩa → lụi nhanh & chuyển câu!"
   },
   g0: {
     group: "Nhóm 0: Mẹo kẹp ranh giới Cụm danh từ (Dùng chung Nhóm 1 & Nhóm 3)",
@@ -35,7 +44,10 @@ const groupTheories = {
       "  5. Động từ chính, Trợ động từ & Modal (is, are, was, were, will, can, must, should, has, have, had; hoặc V chia thì) — VD: our new [policy] [will] take effect.\n" +
       "● Ví dụ kẹp thực chiến:\n" +
       "  • [The company's] annual financial [report] [will be] distributed → N chính = 'report'.\n" +
-      "  • We need [several] experienced [technicians] [for] the project → N chính = 'technicians'."
+      "  • We need [several] experienced [technicians] [for] the project → N chính = 'technicians'.\n" +
+      "⚠️ Bẫy kẹp quá tay (hay lộn Danh từ vs Trạng từ):\n" +
+      "  • Đừng chỉ thấy mở đầu bên trái + chốt chặn bên phải là chọn Danh từ! Hãy CHE chỗ trống đi: nếu câu đã ĐỦ S + V + O → chọn [ Trạng từ -ly ] — VD: submit their checkout requests [ directly ] through the app (bỏ đi câu vẫn đủ).\n" +
+      "  • Mẹo soi đuôi -s: Danh từ phụ (N+N) hiếm khi số nhiều (trừ 3 phòng ban: sales, operations, human resources). Thấy ĐÃ CÓ V chính + N đuôi -s ngay trước chỗ trống → Cụm N đã kết thúc → gạch Danh từ, chốt [ Trạng từ -ly ]!"
   },
   g1_1: {
     group: "Nhóm 1: Tính từ (Adjectives) & So sánh",
@@ -131,6 +143,9 @@ const groupTheories = {
       "  • S + V + O + [ Adv ] — VD: Representatives handle inquiries professionally.\n" +
       "  • Bị động (be + V3/ed) + [ Adv ] — VD: Every application is evaluated carefully.\n" +
       "  • Nhờ vả (have / get + O + V3/ed) + [ Adv ] — VD: have your cards printed promptly.\n" +
+      "⚠️ 2 Phép thử 2 giây chống lộn Danh từ vs Trạng từ:\n" +
+      "  • Test 1 (Che chỗ trống): Bỏ chỗ trống đi thấy câu CỤT → [ Danh từ ] (VD: submit their [ requests ] through) | Bỏ đi câu ĐÃ ĐỦ S+V+O → [ Trạng từ -ly ] (VD: submit their checkout requests [ directly ] through).\n" +
+      "  • Test 2 (Soi đuôi -s trước chỗ trống): ĐÃ có V chính + trước chỗ trống là N số nhiều đuôi -s (requests, inquiries, reports — trừ 3 từ sales / operations / human resources) → Cụm N đã đóng sổ → gạch Danh từ, chọn [ Trạng từ -ly ]! (Nếu CHƯA có V chính → điền Động từ chính.)\n" +
       "⚠️ Bẫy Trạng từ bất quy tắc (KHÔNG có -ly hoặc đổi nghĩa khi thêm -ly):\n" +
       "  • well (trạng từ của good — VD: performs well) | fast (KHÔNG có 'fastly' — VD: runs fast).\n" +
       "  • hard (chăm chỉ — VD: work hard) ≠ hardly (hầu như không — VD: hardly ever misses a deadline).\n" +
@@ -187,7 +202,10 @@ const groupTheories = {
     group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
     rule: "Quy tắc 4.1 — Chia thì cơ bản, Hiện tại tiếp diễn & Hòa hợp S - V",
     theory:
-      "🔑 Chốt nhanh: Bắt từ khóa thời gian để chốt Thì; sau before/after/once/when/if KHÔNG dùng 'will'; đầu câu là V-ing → V luôn chia SỐ ÍT!\n" +
+      "🔑 Chốt nhanh: Luật 1 mệnh đề = 1 V chia thì! Bắt từ khóa thời gian để chốt Thì; sau before/after/once/when/if KHÔNG dùng 'will'; đầu câu là V-ing → V luôn chia SỐ ÍT!\n" +
+      "● Bước 0 (Bắt buộc trước mọi câu Động từ) — Đếm xem câu ĐÃ CÓ V chính chưa:\n" +
+      "  • CHƯA có V chính → bắt buộc chọn [ Động từ CHIA THÌ ] (V-s, V-ed, will V, has V3) — gạch ngay 'to V' và 'V-ing' đứng trơ 1 mình — VD: The manager [ reviewed ] the draft.\n" +
+      "  • ĐÃ có V chính rồi (và không có từ nối and / because / although / who / which...) → GẠCH SẠCH mọi V chia thì! Chọn dạng không chia thì (xem Quy tắc 4.3) — VD: will contact each supplier [ to confirm ] the shipments.\n" +
       "● 6 Thì cốt lõi 450+:\n" +
       "  1. Hiện tại đơn (V-s/es | V-bare): every day/week, regularly, usually, annually — VD: posts updates weekly.\n" +
       "  2. Hiện tại tiếp diễn (am/is/are + V-ing): currently, now, at the moment, right now — VD: Currently, the group is developing a new app.\n" +
@@ -232,7 +250,11 @@ const groupTheories = {
       "⚠️ Bẫy #2 — Sau Giới từ (for, of, in, on, by, after, before, without): V-ing vs Danh từ gốc:\n" +
       "  • Giới từ + [ V-ing ] + Tân ngữ (N) — VD: responsible for reviewing the contract.\n" +
       "  • Giới từ + (a/an/the/sở hữu) + [ Danh từ gốc ] + Giới từ khác / Dấu câu — VD: for the review of the contract.\n" +
-      "● 3. 4 Động từ hay ra theo sau bởi [ V-ing ]: consider, recommend, suggest, avoid — VD: consider expanding / recommend booking early / suggest revising the draft / avoid making errors."
+      "● 3. 4 Động từ hay ra theo sau bởi [ V-ing ]: consider, recommend, suggest, avoid — VD: consider expanding / recommend booking early / suggest revising the draft / avoid making errors.\n" +
+      "⚠️ Bẫy #3 — Câu ĐÃ CÓ V chính rồi (Luật 1 câu = 1 V chia thì — KHÔNG có từ nối):\n" +
+      "  • GẠCH NGAY mọi đáp án chia thì (V-s, V-ed, had V3, will V)! Rồi soi ngay SAU chỗ trống:\n" +
+      "  • Sau có Tân ngữ (Cụm N, không có 'of') → ưu tiên [ to + V-bare ] (chỉ mục đích: để làm gì) hoặc [ V-ing ] (chủ động) — VD: will contact each supplier [ to confirm ] the delayed shipments (loại 'confirms', 'had confirmed' vì đã có 'will contact', loại N 'confirmation' vì sau không có 'of').\n" +
+      "  • Sau là Giới từ / Dấu câu (không có Tân ngữ) → chọn [ V3/ed ] (rút gọn bị động) — VD: the report [ submitted ] by Ms. Park."
   },
   g4_4: {
     group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",

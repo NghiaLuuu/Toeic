@@ -4238,15 +4238,16 @@
           const quickLine = lines[0] || '';
           const restText = lines.slice(1).join('\n');
           const hasRest = restText.trim().length > 0;
+          const openCard = autoOpen || (!q && activeTheoryTab === 'core' && cardSeq === 1);
           contentHtml += `
             <div class="theory-box" style="margin-bottom: 10px; padding: 14px 16px;">
               <div class="th-acc-header" onclick="${hasRest ? `toggleTheoryAccordion(${cardSeq})` : ''}">
                 <div class="theory-heading" style="margin-bottom:0; font-size:0.95rem; font-weight:800; color:var(--accent);">${escapeHtml(item.rule)}</div>
-                ${hasRest ? `<span class="th-acc-chevron" id="thAccChev_${cardSeq}">${autoOpen ? '▾ Thu gọn' : '▸ Chi tiết'}</span>` : ''}
+                ${hasRest ? `<span class="th-acc-chevron" id="thAccChev_${cardSeq}">${openCard ? '▾ Thu gọn' : '▸ Chi tiết'}</span>` : ''}
               </div>
               <div class="theory-body" style="margin-top:8px;">
                 ${formatTheoryHtml(quickLine)}
-                ${hasRest ? `<div id="thAccBody_${cardSeq}" style="display:${autoOpen ? 'flex' : 'none'}; flex-direction:column; gap:6px;">${formatTheoryHtml(restText)}</div>` : ''}
+                ${hasRest ? `<div id="thAccBody_${cardSeq}" style="display:${openCard ? 'flex' : 'none'}; flex-direction:column; gap:6px;">${formatTheoryHtml(restText)}</div>` : ''}
               </div>
             </div>
           `;
