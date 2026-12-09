@@ -376,8 +376,161 @@ const groupTheories = {
   }
 };
 
-if (typeof module !== 'undefined') module.exports = { groupTheories };
+const PART5_QUICK_MAP = [
+  // --- NHÓM A: TỪ LOẠI (DANH TỪ / TÍNH TỪ / TRẠNG TỪ) — 10 MẪU ---
+  {
+    id: "qm_1", cat: "wordform",
+    before: "Đầu câu (trống)",
+    after: "Dấu phẩy (,) + S + V",
+    fill: "Trạng từ (-ly)",
+    why: "Bổ nghĩa cho cả câu phía sau — gặp là khoanh trong 3 giây!",
+    example: "Recently, Meridian Logistics expanded its fleet."
+  },
+  {
+    id: "qm_2", cat: "wordform",
+    before: "a / an / the / sở hữu (my, its, their, 's) / Giới từ",
+    after: "Giới từ / Dấu câu / V chính (CHE chỗ trống → câu bị CỤT!)",
+    fill: "Danh từ (N)",
+    why: "Chỗ trống là từ cuối Cụm danh từ; bỏ đi câu bị cụt vô nghĩa (submit their ___ through → cụt).",
+    example: "assessed the reliability of the courier."
+  },
+  {
+    id: "qm_3", cat: "wordform",
+    before: "a / an / the / sở hữu / Lượng từ",
+    after: "Danh từ (chưa có Tính từ bổ nghĩa)",
+    fill: "Tính từ (Adj)",
+    why: "Tính từ đứng ngay trước Danh từ để bổ nghĩa (ưu tiên Tính từ gốc hơn V-ed/V-ing; nhớ bẫy Adj đuôi -ly như timely, friendly, monthly).",
+    example: "considered its most innovative feature."
+  },
+  {
+    id: "qm_4", cat: "wordform",
+    before: "a / an / the / be / Linking Verb",
+    after: "Tính từ mô tả / Phân từ V-ed",
+    fill: "Trạng từ (-ly)",
+    why: "Trạng từ đứng trước để tăng mức độ/bổ nghĩa cho Tính từ hoặc V-ed phía sau.",
+    example: "a surprisingly compact exterior / competitively priced lunch boxes."
+  },
+  {
+    id: "qm_5", cat: "wordform",
+    before: "Câu ĐÃ ĐỦ S + V + O (nhất là ngay trước có N đuôi -s như requests, inquiries, reports)",
+    after: "Giới từ / Dấu câu (CHE chỗ trống → câu ĐÃ ĐỦ 100%!)",
+    fill: "Trạng từ (-ly)",
+    why: "Cụm danh từ đã kết thúc ở từ có -s (N phụ ghép hiếm khi số nhiều, trừ 3 phòng ban: sales / operations / human resources). Bỏ chỗ trống câu vẫn đúng → chỉ còn Trạng từ!",
+    example: "can submit their checkout requests directly through the app."
+  },
+  {
+    id: "qm_6", cat: "wordform",
+    before: "Trợ động từ / Modal (be, will, can, must, has, have)",
+    after: "Động từ chính (V-bare / V-ed / V-ing)",
+    fill: "Trạng từ (-ly)",
+    why: "Kẹp chính giữa Trợ động từ và Động từ chính luôn là Trạng từ!",
+    example: "was extensively revised / will promptly notify."
+  },
+  {
+    id: "qm_7", cat: "wordform",
+    before: "Chủ ngữ (S)",
+    after: "Động từ thường (V chia thì)",
+    fill: "Trạng từ (-ly)",
+    why: "Câu đã có sẵn Động từ chính ngay phía sau → điền Trạng từ đứng trước để bổ nghĩa cách thức.",
+    example: "Norwood Office Supplies efficiently processes online orders."
+  },
+  {
+    id: "qm_8", cat: "wordform",
+    before: "Linking Verb (be, become, remain, stay, seem, appear, prove, look, feel, sound)",
+    after: "Giới từ / Dấu câu (CHƯA có sẵn Adj / V3 / V-ing)",
+    fill: "Tính từ (Adj)",
+    why: "Sau Động từ nối mô tả tính chất Chủ ngữ → bắt buộc chọn Tính từ (KHÔNG chọn Trạng từ!).",
+    example: "The renovation timeline sounds reasonable / seemed pleased by..."
+  },
+  {
+    id: "qm_9", cat: "wordform",
+    before: "make / keep / find / consider / leave + Tân ngữ (hoặc bị động be made/kept/found/considered/left)",
+    after: "Giới từ / Dấu câu / to-V",
+    fill: "Tính từ (Adj)",
+    why: "Cấu trúc cố định bộ 5 động từ + O + Adj (làm cho / giữ cho / thấy / xem là / để ở trạng thái...).",
+    example: "keep all stakeholders informed / must never be left unattended."
+  },
+  {
+    id: "qm_10", cat: "wordform",
+    before: "Ngoại động từ (require, offer, gain, complete) / Lượng từ (every, several, all) / and",
+    after: "Giới từ / Dấu câu / V chính (CHE chỗ trống → câu CỤT)",
+    fill: "Danh từ (N)",
+    why: "Ngoại động từ cần Tân ngữ, lượng từ cần Danh từ (chú ý 6 N không đếm được KHÔNG thêm -s: information, equipment, furniture, advice, feedback, luggage).",
+    example: "expressed confidence / All office furniture has been delivered."
+  },
+
+  // --- NHÓM B: ĐỘNG TỪ (V CHIA THÌ / V-BARE / TO-V / V-ING / V3-ED) — 6 MẪU ---
+  {
+    id: "qm_11", cat: "verb",
+    before: "Đầu câu / Please / Always / Do not / Never (KHÔNG có Chủ ngữ S)",
+    after: "Tân ngữ (Cụm danh từ)",
+    fill: "V-bare (Nguyên mẫu)",
+    why: "Câu mệnh lệnh yêu cầu/hướng dẫn — gạch ngay V-s, V-ed, V-ing, to-V, Danh từ!",
+    example: "Please submit your signed receipts / Complete the enclosed card."
+  },
+  {
+    id: "qm_12", cat: "verb",
+    before: "Chủ ngữ (S) — câu CHƯA có Động từ chính",
+    after: "Tân ngữ / Giới từ / Trạng từ",
+    fill: "Động từ CHIA THÌ",
+    why: "Luật sắt 1 câu = 1 V chia thì! Chưa có V chính → gạch ngay 'to V' và 'V-ing' đứng trơ 1 mình; chốt thì theo từ khóa thời gian (và nhớ sau once/before/if KHÔNG dùng 'will').",
+    example: "Mr. Osei posts a daily report / One of the printers is missing."
+  },
+  {
+    id: "qm_13", cat: "verb",
+    before: "Câu ĐÃ CÓ V chính rồi (KHÔNG có từ nối and / because / which...)",
+    after: "Tân ngữ (Cụm N, không có 'of') vs Giới từ / Dấu câu",
+    fill: "to + V-bare (có O) | V3/ed (không O)",
+    why: "1 câu cấm 2 V chia thì → GẠCH SẠCH mọi V chia thì (V-s, V-ed, had V3, will V)! Sau có Tân ngữ (không có 'of' nên gạch Danh từ) → chọn 'to V' (để làm gì) hoặc V-ing; sau là Giới từ/Dấu câu → chọn V3/ed.",
+    example: "will contact each supplier to confirm the delayed shipments."
+  },
+  {
+    id: "qm_14", cat: "verb",
+    before: "Modal (can, will, must, should) hoặc 'to' thường",
+    after: "CHƯA có V-bare (là Tân ngữ/Giới từ) vs ĐÃ CÓ V-bare",
+    fill: "V-bare (chưa có V) | Adv -ly (đã có V)",
+    why: "Modal + V-bare; 'to' + V-bare (nhưng nếu sau 'to' ĐÃ CÓ V-bare thì kẹp Adv vào giữa: 'to significantly reduce'). Nhớ 5 ngoại lệ 'to + N/V-ing': look forward to, prior to, in addition to, due to, committed to.",
+    example: "allows managers to schedule... ≠ to significantly reduce costs."
+  },
+  {
+    id: "qm_15", cat: "verb",
+    before: "to be (am / is / are / was / were / will be / must be)",
+    after: "CÓ Tân ngữ (Cụm N) vs Giới từ / Trạng từ / Dấu câu",
+    fill: "V-ing (có O) | V3/ed (không O)",
+    why: "Sau 'to be' bắt buộc soi bên phải: CÓ Tân ngữ = Chủ động tiếp diễn (V-ing); KHÔNG có Tân ngữ = Thể Bị động (V3/ed)!",
+    example: "is reviewing the revised contract ≠ is reviewed by the committee."
+  },
+  {
+    id: "qm_16", cat: "verb",
+    before: "Giới từ (for, of, in, on, by, after, before, without, upon)",
+    after: "CÓ Tân ngữ (N) vs Giới từ khác (of...) / Dấu câu",
+    fill: "V-ing (có O) | Danh từ gốc (không O)",
+    why: "Giới từ đi được với cả V-ing lẫn Danh từ: V-ing kéo thẳng Tân ngữ; Danh từ gốc không kéo Tân ngữ mà chặn bằng giới từ khác ('of').",
+    example: "responsible for reviewing the contract ≠ for the review of the contract."
+  },
+
+  // --- NHÓM C: ĐẠI TỪ QUAN HỆ, LIÊN TỪ & GIỚI TỪ — 2 MẪU ---
+  {
+    id: "qm_17", cat: "connector",
+    before: "Danh từ (Người / Vật / Nơi chốn) — có thể có dấu phẩy (,)",
+    after: "V (thiếu S) | N trơ không mạo từ | Mệnh đề S + V đầy đủ",
+    fill: "who / which | whose | where",
+    why: "Thiếu chủ ngữ → who (người) / which (vật); sau là N không có a/an/the → whose; nơi chốn + S+V đầy đủ → where. CẤM chọn 'that' sau dấu phẩy (,) hoặc sau Giới từ!",
+    example: "staff who attend... / employees whose badges expired / the branch where she works."
+  },
+  {
+    id: "qm_18", cat: "connector",
+    before: "Đầu câu hoặc Giữa 2 vế câu (chú ý dấu phẩy , hay dấu chấm .)",
+    after: "Mệnh đề S + V vs Cụm Danh từ / V-ing",
+    fill: "Liên từ (+ S+V) | Giới từ (+ N)",
+    why: "Có S+V chọn Liên từ (because, although, while, unless); chỉ có Cụm N chọn Giới từ (due to, despite, during). Thấy 'S+V, [___] S+V' → GẠCH NGAY however / therefore / meanwhile / otherwise!",
+    example: "because it rained ≠ due to high winds | Sales rose, but costs also grew."
+  }
+];
+
+if (typeof module !== 'undefined') module.exports = { groupTheories, PART5_QUICK_MAP };
 if (typeof window !== 'undefined') {
   window.THEORIES_CORE = groupTheories;
   window.THEORIES_P5 = groupTheories;
+  window.PART5_QUICK_MAP = PART5_QUICK_MAP;
 }

@@ -4072,16 +4072,18 @@
       }
     }
 
-    // Theory Handbook Modal (Cheat Sheet gọn: Accordion mặc định + Tìm xuyên 2 tab + Nhảy nhóm chuẩn)
-    let activeTheoryTab = 'core';
+    // Theory Handbook Modal (3 tab: Tra nhanh TRƯỚC ___ SAU + Ngữ pháp lõi + Đặc sản Part 6)
+    let activeTheoryTab = 'quickmap';
     let theorySearchQuery = '';
     let theoryExpandAll = false;
+    let quickMapFilter = 'all';
 
     function openTheoryModal(tab) {
       const modal = document.getElementById('theoryModal');
-      activeTheoryTab = tab || (currentPart === 6 ? 'p6' : 'core');
+      activeTheoryTab = tab || (currentPart === 6 ? 'p6' : 'quickmap');
       theorySearchQuery = '';
       theoryExpandAll = false;
+      quickMapFilter = 'all';
       renderTheoryModalContent();
       modal.classList.add('active');
     }
@@ -4090,6 +4092,12 @@
       activeTheoryTab = tab;
       theorySearchQuery = '';
       theoryExpandAll = false;
+      quickMapFilter = 'all';
+      renderTheoryModalContent();
+    }
+
+    function setQuickMapFilter(cat) {
+      quickMapFilter = cat;
       renderTheoryModalContent();
     }
 
@@ -4144,42 +4152,59 @@
       const body = document.getElementById('theoryModalContent');
       document.getElementById('theoryModalHeading').textContent = 'Sổ tay lý thuyết TOEIC 450+';
 
-      const source = (activeTheoryTab === 'core')
-        ? (window.THEORIES_CORE || window.THEORIES_P5 || {})
-        : (window.THEORIES_P6_SPECIAL || window.THEORIES_P6 || {});
-      const rulesList = Object.values(source);
-
-      const grouped = new Map();
-      rulesList.forEach(item => {
-        if (!grouped.has(item.group)) grouped.set(item.group, []);
-        grouped.get(item.group).push(item);
-      });
-
-      const groupNames = Array.from(grouped.keys());
-      const jumpPillsHtml = groupNames.map((g, idx) => {
-        return `<button type="button" class="theory-jump-pill" onclick="jumpToTheoryGroup(${idx})">${escapeHtml(getTheoryShortPill(g))}</button>`;
-      }).join('');
+      let jumpPillsHtml = '';
+      if (activeTheoryTab === 'quickmap') {
+        const qmAll = window.PART5_QUICK_MAP || [];
+        const cntWf = qmAll.filter(x => x.cat === 'wordform').length;
+        const cntVb = qmAll.filter(x => x.cat === 'verb').length;
+        const cntCn = qmAll.filter(x => x.cat === 'connector').length;
+        jumpPillsHtml = `
+          <button type="button" class="p1-pill ${quickMapFilter === 'all' ? 'active' : ''}" onclick="setQuickMapFilter('all')">Tất cả (${qmAll.length} mẫu)</button>
+          <button type="button" class="p1-pill ${quickMapFilter === 'wordform' ? 'active' : ''}" onclick="setQuickMapFilter('wordform')">🏷️ Từ loại: N / Adj / Adv (${cntWf})</button>
+          <button type="button" class="p1-pill ${quickMapFilter === 'verb' ? 'active' : ''}" onclick="setQuickMapFilter('verb')">⚙️ Động từ: V / to-V / V-ing / V3 (${cntVb})</button>
+          <button type="button" class="p1-pill ${quickMapFilter === 'connector' ? 'active' : ''}" onclick="setQuickMapFilter('connector')">🔗 Quan hệ & Liên từ (${cntCn})</button>
+        `;
+      } else {
+        const source = (activeTheoryTab === 'core')
+          ? (window.THEORIES_CORE || window.THEORIES_P5 || {})
+          : (window.THEORIES_P6_SPECIAL || window.THEORIES_P6 || {});
+        const rulesList = Object.values(source);
+        const grouped = new Map();
+        rulesList.forEach(item => {
+          if (!grouped.has(item.group)) grouped.set(item.group, []);
+          grouped.get(item.group).push(item);
+        });
+        const groupNames = Array.from(grouped.keys());
+        jumpPillsHtml = groupNames.map((g, idx) => {
+          return `<button type="button" class="theory-jump-pill" onclick="jumpToTheoryGroup(${idx})">${escapeHtml(getTheoryShortPill(g))}</button>`;
+        }).join('');
+      }
 
       body.innerHTML = `
         <div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn ${activeTheoryTab === 'quickmap' ? 'btn-primary' : ''}" onclick="switchTheoryTab('quickmap')">
+                🎯 Tra nhanh: TRƯỚC ___ SAU (18 mẫu)
+              </button>
               <button type="button" class="btn ${activeTheoryTab === 'core' ? 'btn-primary' : ''}" onclick="switchTheoryTab('core')">
-                📘 Ngữ pháp lõi (Part 5 & 6)
+                📘 Ngữ pháp lõi (22 quy tắc)
               </button>
               <button type="button" class="btn ${activeTheoryTab === 'p6' ? 'btn-primary' : ''}" onclick="switchTheoryTab('p6')">
                 📗 Đặc sản Part 6 (4 mục)
               </button>
             </div>
-            <button type="button" class="btn" id="btnTheoryExpandAll" onclick="toggleTheoryExpandAll()" style="font-size:0.8rem; padding:6px 11px;">
-              ${theoryExpandAll ? '📁 Thu gọn tất cả' : '📂 Mở rộng tất cả'}
-            </button>
+            ${activeTheoryTab !== 'quickmap' ? `
+              <button type="button" class="btn" id="btnTheoryExpandAll" onclick="toggleTheoryExpandAll()" style="font-size:0.8rem; padding:6px 11px;">
+                ${theoryExpandAll ? '📁 Thu gọn tất cả' : '📂 Mở rộng tất cả'}
+              </button>
+            ` : ''}
           </div>
           <div class="theory-search-wrap">
             <input type="text" class="theory-search-input" id="theorySearchInput"
               value="${escapeHtml(theorySearchQuery)}"
               oninput="onTheorySearchInput(this.value)"
-              placeholder="🔍 Tìm xuyên cả 2 tab (VD: linking, -al, however, between, where, Date, eligible...)" />
+              placeholder="${activeTheoryTab === 'quickmap' ? '🔍 Tìm theo từ đứng trước / sau chỗ trống (VD: to be, requests, đuôi -s, linking, dấu phẩy, whose...)' : '🔍 Tìm xuyên cả 2 tab (VD: linking, -al, however, between, where, Date, eligible...)'}" />
           </div>
           <div class="theory-jump-bar">${jumpPillsHtml}</div>
           <div id="theoryCardsContainer"></div>
@@ -4194,6 +4219,53 @@
       if (!container) return;
 
       const q = theorySearchQuery.trim().toLowerCase();
+
+      // Tab 1: Bảng tra ngược 18 mẫu TRƯỚC ___ SAU → ĐIỀN GÌ & VÌ SAO
+      if (activeTheoryTab === 'quickmap') {
+        const allRows = window.PART5_QUICK_MAP || [];
+        const rows = allRows.filter(r => {
+          if (quickMapFilter !== 'all' && r.cat !== quickMapFilter) return false;
+          if (!q) return true;
+          return `${r.before} ${r.after} ${r.fill} ${r.why} ${r.example}`.toLowerCase().includes(q);
+        });
+        if (rows.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">Không tìm thấy mẫu khớp với "${escapeHtml(theorySearchQuery)}".</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px; padding:8px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
+            ⚡ <strong>Cách dùng bảng này:</strong> Gặp câu Word Family hoặc Động từ ở Part 5/6 → đừng dịch cả câu, chỉ nhìn <strong>TRƯỚC ___</strong> và <strong>SAU ___</strong> rồi đối chiếu ngay cột <strong>ĐIỀN GÌ</strong>!
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="p2-formula-table">
+              <thead>
+                <tr>
+                  <th style="width:4%;">#</th>
+                  <th style="width:23%;">⬅️ TRƯỚC chỗ trống</th>
+                  <th style="width:23%;">➡️ SAU chỗ trống</th>
+                  <th style="width:16%;">✅ ĐIỀN GÌ</th>
+                  <th style="width:34%;">💡 VÌ SAO? & Ví dụ thực chiến</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, idx) => `
+                  <tr>
+                    <td style="font-family:var(--font-mono); color:var(--text-muted); font-weight:700;">${idx + 1}</td>
+                    <td style="font-weight:700; color:var(--text-main);">${escapeHtml(r.before)}</td>
+                    <td style="font-weight:700; color:var(--text-main);">${escapeHtml(r.after)}</td>
+                    <td><span class="th-chip" style="display:inline-block; line-height:1.35;">${escapeHtml(r.fill)}</span></td>
+                    <td>
+                      <div style="color:var(--text-muted); margin-bottom:4px;">${escapeHtml(r.why)}</div>
+                      <div style="color:var(--correct); font-style:italic; font-weight:600;">VD: ${escapeHtml(r.example)}</div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
       // Khi đang tìm kiếm → tìm xuyên CẢ 2 tab (Ngữ pháp lõi + Đặc sản Part 6) để không bao giờ báo 0 kết quả oan!
       let rulesList;
       if (q) {
