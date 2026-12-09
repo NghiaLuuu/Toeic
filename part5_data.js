@@ -4188,5 +4188,165 @@ window.PART5_DATA = [
     ],
     "answer": "at",
     "explanation": "① Dấu hiệu (Quy tắc 6.3 — 8 cặp giới từ vàng 450+): Thấy 'available' ngay trước chỗ trống + địa điểm cụ thể ('the main reception desk').\n② Loại trừ & Chốt: Cụm cố định: 'available at + địa điểm' (có sẵn tại đâu) hoặc 'available for + mục đích' → chọn ngay 'at'.\n③ Nghĩa cụm: available at the main reception desk = có sẵn tại quầy lễ tân chính."
+  },
+  {
+    "id": "p5_249",
+    "tier": "450",
+    "group": "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
+    "rule": "Quy tắc 2.3 — Đứng sau Động từ hoặc cuối cụm S + V + O",
+    "theory": "🔑 Chốt nhanh: Mệnh đề đã đủ S + V (+ O) hoặc bị động hoàn chỉnh (bỏ chỗ trống câu vẫn đúng ngữ pháp) → chốt [ Trạng từ (-ly) ].\n● 4 Mẫu đuôi mệnh đề hay ra nhất:\n  • S + V nội động + [ Adv ] — VD: The new printers operate reliably / Sales rose sharply.\n  • S + V + O + [ Adv ] — VD: Representatives handle inquiries professionally.\n  • Bị động (be + V3/ed) + [ Adv ] — VD: Every application is evaluated carefully.\n  • Nhờ vả (have / get + O + V3/ed) + [ Adv ] — VD: have your cards printed promptly.\n⚠️ Bẫy Trạng từ bất quy tắc (KHÔNG có -ly hoặc đổi nghĩa khi thêm -ly):\n  • well (trạng từ của good — VD: performs well) | fast (KHÔNG có 'fastly' — VD: runs fast).\n  • hard (chăm chỉ — VD: work hard) ≠ hardly (hầu như không — VD: hardly ever misses a deadline).\n  • late (muộn — VD: arrived late) ≠ lately (gần đây — VD: Lately, orders have increased).\n  • high (cao — VD: aim high) ≠ highly (rất, đánh giá cao — VD: highly recommended / highly qualified).",
+    "question": "Since installing the new noise-canceling panels, employees can _____ hear traffic from the street below.",
+    "options": [
+      "hard",
+      "hardly",
+      "harden",
+      "hardness"
+    ],
+    "answer": "hardly",
+    "explanation": "① Dấu hiệu (Quy tắc 2.3 — Bẫy trạng từ đổi nghĩa): Đứng giữa modal 'can' và động từ 'hear' trong ngữ cảnh vừa lắp tấm cách âm (hầu như không nghe tiếng xe).\n② Loại trừ & Chốt: Phân biệt 'hard' (chăm chỉ / cứng) ≠ 'hardly' (hầu như không) → chọn 'hardly'. Loại 'hard' (sai nghĩa), 'harden' (V), 'hardness' (N).\n③ Nghĩa cụm: can hardly hear traffic = hầu như không còn nghe thấy tiếng xe cộ."
+  },
+  {
+    "id": "p5_250",
+    "tier": "450",
+    "group": "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
+    "rule": "Quy tắc 2.3 — Đứng sau Động từ hoặc cuối cụm S + V + O",
+    "theory": "🔑 Chốt nhanh: Mệnh đề đã đủ S + V (+ O) hoặc bị động hoàn chỉnh (bỏ chỗ trống câu vẫn đúng ngữ pháp) → chốt [ Trạng từ (-ly) ].\n● 4 Mẫu đuôi mệnh đề hay ra nhất:\n  • S + V nội động + [ Adv ] — VD: The new printers operate reliably / Sales rose sharply.\n  • S + V + O + [ Adv ] — VD: Representatives handle inquiries professionally.\n  • Bị động (be + V3/ed) + [ Adv ] — VD: Every application is evaluated carefully.\n  • Nhờ vả (have / get + O + V3/ed) + [ Adv ] — VD: have your cards printed promptly.\n⚠️ Bẫy Trạng từ bất quy tắc (KHÔNG có -ly hoặc đổi nghĩa khi thêm -ly):\n  • well (trạng từ của good — VD: performs well) | fast (KHÔNG có 'fastly' — VD: runs fast).\n  • hard (chăm chỉ — VD: work hard) ≠ hardly (hầu như không — VD: hardly ever misses a deadline).\n  • late (muộn — VD: arrived late) ≠ lately (gần đây — VD: Lately, orders have increased).\n  • high (cao — VD: aim high) ≠ highly (rất, đánh giá cao — VD: highly recommended / highly qualified).",
+    "question": "_____, online orders from overseas customers have increased by nearly thirty percent.",
+    "options": [
+      "Late",
+      "Lately",
+      "Latest",
+      "Later"
+    ],
+    "answer": "Lately",
+    "explanation": "① Dấu hiệu (Quy tắc 2.3 & 2.4 — Bẫy trạng từ đổi nghĩa): Đứng đầu câu trước dấu phẩy (,) + thì hiện tại hoàn thành 'have increased' → cần Trạng từ mang nghĩa 'gần đây'.\n② Loại trừ & Chốt: Phân biệt 'late' (muộn) ≠ 'lately' (gần đây = recently) → chọn 'Lately'. Loại 'Late', 'Latest' (mới nhất), 'Later' (sau đó).\n③ Nghĩa cụm: Lately, online orders have increased = Gần đây, các đơn hàng trực tuyến đã tăng."
+  },
+  {
+    "id": "p5_251",
+    "tier": "450",
+    "group": "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
+    "rule": "Quy tắc 4.1 — Chia thì cơ bản, Hiện tại tiếp diễn & Hòa hợp S - V",
+    "theory": "🔑 Chốt nhanh: Bắt từ khóa thời gian để chốt Thì; sau before/after/once/when/if KHÔNG dùng 'will'; đầu câu là V-ing → V luôn chia SỐ ÍT!\n● 6 Thì cốt lõi 450+:\n  1. Hiện tại đơn (V-s/es | V-bare): every day/week, regularly, usually, annually — VD: posts updates weekly.\n  2. Hiện tại tiếp diễn (am/is/are + V-ing): currently, now, at the moment, right now — VD: Currently, the group is developing a new app.\n  3. Quá khứ đơn (V2/ed): yesterday, last week/Saturday, ago, this morning, in 2022 — VD: hosted a seminar last month.\n  4. Tương lai đơn (will + V-bare): tomorrow, next week/month, soon, upcoming — VD: will update next week.\n  5. Mệnh đề thời gian / điều kiện (before, after, once, when, until, if): KHÔNG dùng 'will' → chia Hiện tại đơn — VD: Once the shipment arrives / If the budget allows / before the contract expires.\n  6. Hiện tại hoàn thành (has/have + V3/ed): since + mốc/QKĐ, for + khoảng, over/in the past, recently, already — VD: has inspected the site since Monday.\n  • Biết thêm 550+ (QKHT): By the time + QKĐ → [ had + V3/ed ] — VD: By the time he arrived, crews had replaced it.\n⚠️ 3 Bẫy Hòa hợp S–V cực hay ra:\n  • Bẫy #1 (Giới từ chen giữa): N1 + of / in / at / with + N2 + [ V ] → chia theo N1 — VD: The list of technicians is posted.\n  • Bẫy #2 (V-ing làm chủ ngữ): V-ing + (N số nhiều) + [ V SỐ ÍT ] — VD: Attending these workshops is mandatory.\n  • Bẫy #3: The number of + N nhiều + [ V SỐ ÍT ] ≠ A number of + N nhiều + [ V SỐ NHIỀU ] — VD: The number of applicants IS rising ≠ A number of applicants ARE waiting.",
+    "question": "A number of experienced engineers _____ currently reviewing the bridge blueprints.",
+    "options": [
+      "is",
+      "are",
+      "was",
+      "has"
+    ],
+    "answer": "are",
+    "explanation": "① Dấu hiệu (Quy tắc 4.1 — Bẫy #3 S–V): Đầu câu là 'A number of + N số nhiều (engineers)' + dấu hiệu hiện tại tiếp diễn 'currently reviewing'.\n② Loại trừ & Chốt: Phân biệt 'A number of + N nhiều + V SỐ NHIỀU' (= nhiều, một số) ≠ 'The number of + N nhiều + V SỐ ÍT' → chọn 'are'. Loại 'is', 'was' (số ít), 'has' (không đi với V-ing).\n③ Nghĩa cụm: A number of experienced engineers are currently reviewing = Nhiều kỹ sư giàu kinh nghiệm hiện đang xem xét."
+  },
+  {
+    "id": "p5_252",
+    "tier": "450",
+    "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    "rule": "Quy tắc 5.1 — Bảng 4 cột Đại từ (Chủ ngữ, Tân ngữ, Tính từ sở hữu & Đại từ sở hữu)",
+    "theory": "🔑 Chốt nhanh: Trước V → [ Chủ ngữ ] | Sau V / Giới từ → [ Tân ngữ ] | Trước N → [ Tính từ sở hữu ] | Đứng 1 mình thay 'sở hữu + N' → [ Đại từ sở hữu ].\n● Bảng chuẩn 4 cột (7 ngôi):\n  • I (S)    | me (O)   | my (+ N)    | mine (1 mình)\n  • you (S)  | you (O)  | your (+ N)  | yours (1 mình)\n  • he (S)   | him (O)  | his (+ N)   | his (1 mình)\n  • she (S)  | her (O)  | her (+ N)   | hers (1 mình)\n  • it (S)   | it (O)   | its (+ N)   | — (tên công ty số ít dùng 'its')\n  • we (S)   | us (O)   | our (+ N)   | ours (1 mình)\n  • they (S) | them (O) | their (+ N) | theirs (1 mình)\n● Ví dụ thực chiến cả 4 cột:\n  • Chủ ngữ — VD: They announced a merger | Tân ngữ — VD: contact us / sent it to him.\n  • Tính từ sở hữu (+ N) — VD: his schedule / Apex Corp. expanded its branch | Đại từ sở hữu (1 mình) — VD: That desk is hers (= her desk) / My laptop is older than yours.",
+    "question": "Although the regional managers reviewed the draft budget, _____ requested several minor revisions.",
+    "options": [
+      "them",
+      "their",
+      "they",
+      "themselves"
+    ],
+    "answer": "they",
+    "explanation": "① Dấu hiệu (Quy tắc 5.1 — Bảng 4 cột Đại từ): Đứng ngay trước động từ chia thì 'requested' ở mệnh đề chính → cần Đại từ CHỦ NGỮ (cột 1) thay cho 'the regional managers' (số nhiều).\n② Loại trừ & Chốt: Chọn đại từ chủ ngữ 'they'. Loại 'them' (tân ngữ), 'their' (tính từ sở hữu cần N sau), 'themselves' (phản thân không làm chủ ngữ).\n③ Nghĩa cụm: they requested several minor revisions = họ đã yêu cầu vài chỉnh sửa nhỏ."
+  },
+  {
+    "id": "p5_253",
+    "tier": "450",
+    "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "question": "Our company operates two distribution centers: one is located downtown, and _____ is near the port.",
+    "options": [
+      "another",
+      "other",
+      "the other",
+      "others"
+    ],
+    "answer": "the other",
+    "explanation": "① Dấu hiệu (Quy tắc 5.4 — Bộ 4 lượng từ): Câu nêu rõ có ĐÚNG 2 trung tâm ('two distribution centers: one..., and _____').\n② Loại trừ & Chốt: Chỉ 'cái còn lại trong 2 cái' → bắt buộc dùng 'the other'. Loại 'another' (1 cái bất kỳ trong nhiều cái), 'other' (cần N phía sau), 'others' (những cái khác — số nhiều, không hợp 'is').\n③ Nghĩa cụm: one is downtown, and the other is near the port = một cái ở trung tâm, cái còn lại ở gần cảng."
+  },
+  {
+    "id": "p5_254",
+    "tier": "450",
+    "group": "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
+    "rule": "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
+    "theory": "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n● Bộ 4 từ dễ nhầm nhất:\n  • [ another ] + N đếm được số ít — VD: open another location.\n  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n  • [ the other ] + N (cái còn lại trong 2 cái) — VD: One office is downtown; the other office is near the airport.\n  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n● Số ít vs Số nhiều & Phủ định:\n  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n⚠️ Bẫy 'Most' vs 'Almost':\n  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room.",
+    "question": "One of the newly delivered printers _____ missing a power cable.",
+    "options": [
+      "is",
+      "are",
+      "were",
+      "have"
+    ],
+    "answer": "is",
+    "explanation": "① Dấu hiệu (Quy tắc 5.4 & 4.1): Cấu trúc bẫy kinh điển 'One of the + Danh từ số nhiều (printers) + [ V ]'.\n② Loại trừ & Chốt: Chủ ngữ thật là 'One' (một chiếc — SỐ ÍT), KHÔNG phải 'printers' → động từ luôn chia SỐ ÍT → chọn 'is'. Loại 'are', 'were', 'have' (đều là số nhiều).\n③ Nghĩa cụm: One of the newly delivered printers is missing = Một trong những máy in mới giao bị thiếu."
+  },
+  {
+    "id": "p5_255",
+    "tier": "450",
+    "group": "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    "rule": "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
+    "theory": "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n  • Biết thêm: Điều kiện [ if / unless ] (+ S+V — VD: unless he confirms) ≠ [ without / in case of ] (+ N — VD: in case of rain) | Mục đích [ so that ] (+ S+V — VD: so that staff can rest) ≠ [ in order to ] (+ V-bare — VD: in order to save time).\n⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n  • VD chuẩn: Sales rose, but costs also grew (chọn Liên từ 'but', LOẠI 'however') ≠ Sales rose. However, costs also grew (sau dấu chấm mới dùng 'However').",
+    "question": "The reception area remained open _____ contractors were repainting the upstairs hallway.",
+    "options": [
+      "during",
+      "while",
+      "despite",
+      "because of"
+    ],
+    "answer": "while",
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Liên từ vs Giới từ): Sau chỗ trống có đầy đủ Mệnh đề S + V ('contractors were repainting...') → bắt buộc chọn LIÊN TỪ.\n② Loại trừ & Chốt: Phân biệt 'while + S + V' (trong khi) ≠ 'during + Cụm N' → chọn 'while'. Loại 3 giới từ 'during', 'despite', 'because of'.\n③ Nghĩa cụm: while contractors were repainting = trong khi các nhà thầu đang sơn lại."
+  },
+  {
+    "id": "p5_256",
+    "tier": "450",
+    "group": "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    "rule": "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
+    "theory": "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n  • Biết thêm: Điều kiện [ if / unless ] (+ S+V — VD: unless he confirms) ≠ [ without / in case of ] (+ N — VD: in case of rain) | Mục đích [ so that ] (+ S+V — VD: so that staff can rest) ≠ [ in order to ] (+ V-bare — VD: in order to save time).\n⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n  • VD chuẩn: Sales rose, but costs also grew (chọn Liên từ 'but', LOẠI 'however') ≠ Sales rose. However, costs also grew (sau dấu chấm mới dùng 'However').",
+    "question": "Your conference badge will not be printed _____ you confirm your attendance by Friday.",
+    "options": [
+      "unless",
+      "without",
+      "in case of",
+      "despite"
+    ],
+    "answer": "unless",
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Điều kiện Liên từ vs Giới từ): Sau chỗ trống là mệnh đề S + V ('you confirm your attendance') + nghĩa phủ định 'trừ khi bạn xác nhận'.\n② Loại trừ & Chốt: Chọn liên từ điều kiện 'unless' (= if... not = trừ khi). Loại 3 giới từ 'without', 'in case of', 'despite' (chỉ đi với Cụm N / V-ing).\n③ Nghĩa cụm: unless you confirm your attendance = trừ khi bạn xác nhận tham dự."
+  },
+  {
+    "id": "p5_257",
+    "tier": "450",
+    "group": "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    "rule": "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
+    "theory": "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n  • Biết thêm: Điều kiện [ if / unless ] (+ S+V — VD: unless he confirms) ≠ [ without / in case of ] (+ N — VD: in case of rain) | Mục đích [ so that ] (+ S+V — VD: so that staff can rest) ≠ [ in order to ] (+ V-bare — VD: in order to save time).\n⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n  • VD chuẩn: Sales rose, but costs also grew (chọn Liên từ 'but', LOẠI 'however') ≠ Sales rose. However, costs also grew (sau dấu chấm mới dùng 'However').",
+    "question": "Please save all open spreadsheets _____ prevent data loss during the overnight update.",
+    "options": [
+      "so that",
+      "in order to",
+      "because",
+      "although"
+    ],
+    "answer": "in order to",
+    "explanation": "① Dấu hiệu (Quy tắc 6.1 — Mục đích): Sau chỗ trống là động từ nguyên mẫu 'prevent' (V-bare, KHÔNG có Chủ ngữ S) → cần cụm chỉ mục đích đi với V-bare.\n② Loại trừ & Chốt: Phân biệt 'in order to + V-bare' ≠ 'so that + S + V' → chọn 'in order to' (để). Loại 'so that', 'because', 'although' (đều cần mệnh đề S + V).\n③ Nghĩa cụm: in order to prevent data loss = để ngăn ngừa mất dữ liệu."
+  },
+  {
+    "id": "p5_258",
+    "tier": "450",
+    "group": "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
+    "rule": "Quy tắc 6.3 — Giới từ thời gian, between vs among & 8 Cụm giới từ vàng 450+",
+    "theory": "🔑 Chốt nhanh: [ between ] = 2 đối tượng (hay có 'and') ≠ [ among ] = 3+ đối tượng / N số nhiều | [ by ] = hạn chót 1 lần ≠ [ until ] = kéo dài liên tục.\n● Cặp phạm vi bẫy kinh điển:\n  • [ between ] (2 đối tượng / A and B) — VD: between 8 and 11 A.M. / between the two branches.\n  • [ among ] (3+ đối tượng / tập thể số nhiều) — VD: popular among employees / distributed among all five teams.\n● Bộ Giới từ thời gian chuẩn ETS:\n  • [ by ] + mốc (hạn chót 1 lần — submit, finish, register) — VD: submit by 5 P.M. on Friday.\n  • [ until ] + mốc (kéo dài liên tục — remain open, stay, wait) — VD: remain open until 10 P.M.\n  • [ since ] + mốc / QKĐ (đi với HTHT — VD: since 2020 / since she joined) | [ for ] + khoảng thời gian (VD: for twenty years).\n  • [ within ] + khoảng (trong vòng — VD: within five business days) | [ prior to ] (= before — VD: prior to the inspection).\n  • [ at ] + giờ (VD: at 9 A.M.) | [ on ] + thứ / ngày (VD: on May 12) | [ in ] + tháng / năm / mùa (VD: in June, in 2026).\n● 8 Cặp Giới từ cố định ăn điểm trong 2 giây (450+ siêu hay ra):\n  • [ eligible for ] (VD: eligible for a discount) | [ responsible for ] (VD: responsible for auditing)\n  • [ interested in ] (VD: interested in joining) | [ participate in ] (VD: participate in the survey)\n  • [ familiar with ] (VD: familiar with the policy) | [ comply with ] (VD: comply with safety rules)\n  • [ depend on ] (VD: depend on demand) | [ available for / at ] (VD: available at the front desk).",
+    "question": "The keynote address will begin promptly _____ nine o'clock in the main ballroom.",
+    "options": [
+      "in",
+      "on",
+      "at",
+      "within"
+    ],
+    "answer": "at",
+    "explanation": "① Dấu hiệu (Quy tắc 6.3 — Giới từ thời gian at / on / in): Sau chỗ trống là mốc giờ cụ thể ('nine o'clock').\n② Loại trừ & Chốt: Quy tắc chuẩn: 'at' + giờ (at 9 A.M.), 'on' + thứ/ngày (on May 12), 'in' + tháng/năm/mùa (in June), 'within' + khoảng thời gian → chọn ngay 'at'.\n③ Nghĩa cụm: promptly at nine o'clock = đúng chín giờ."
   }
 ];
