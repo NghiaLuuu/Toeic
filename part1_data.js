@@ -31,10 +31,10 @@ const PART1_GROUPS = [
   { id: "p1_actions", name: "Nhóm 2: Người tác động lên đồ vật", short: "2. Tác động đồ vật" },
   { id: "p1_posture", name: "Nhóm 3: Tư thế, Di chuyển & Giao tiếp", short: "3. Tư thế & Giao tiếp" },
   { id: "p1_nouns",   name: "Nhóm 4: Danh từ đồ vật & Đuôi -ing hay bẫy", short: "4. Danh từ bối cảnh" },
-  { id: "p1_preps",   name: "Nhóm 5: 15 Giới từ & Cụm vị trí chốt hạ", short: "5. Giới từ vị trí" }
+  { id: "p1_preps",   name: "Nhóm 5: 20 Giới từ & Cụm vị trí chốt hạ", short: "5. Giới từ vị trí" }
 ];
 
-// Mini-drill 16 câu luyện tai phân biệt Bẫy BEING (❌) vs Trạng thái TĨNH (✅ gồm cả V-ing tĩnh tả vật!)
+// Mini-drill 28 câu luyện tai phân biệt Bẫy BEING (❌ 14 câu) vs Trạng thái TĨNH (✅ 14 câu, gồm cả V-ing tĩnh tả vật!)
 const PART1_BEING_DRILL = [
   {
     id: "bd_1", isBeing: true,
@@ -147,6 +147,90 @@ const PART1_BEING_DRILL = [
     vi: "Một vài chiếc xe đạp được xếp thành hàng dọc theo bức tường.",
     highlight: "are lined up",
     note: "'are + V3' (không có being) mô tả trạng thái đồ vật đứng yên theo hàng → CHỌN nếu khớp tranh!"
+  },
+  {
+    id: "bd_17", isBeing: true,
+    sentence: "A drawer is being opened.",
+    vi: "Một ngăn kéo đang được mở ra.",
+    highlight: "is being opened",
+    note: "Bẫy kinh điển! Có 'being opened' → phải thấy tay người đang kéo mở ngăn kéo. Bàn làm việc vắng người → LOẠI NGAY!"
+  },
+  {
+    id: "bd_18", isBeing: true,
+    sentence: "Shopping carts are being pushed through a store.",
+    vi: "Những chiếc xe đẩy hàng đang được đẩy xuyên qua cửa hàng.",
+    highlight: "are being pushed",
+    note: "Nghe thấy 'are being pushed' = đang có người đẩy xe. Nếu xe đẩy xếp yên không người → LOẠI NGAY!"
+  },
+  {
+    id: "bd_19", isBeing: true,
+    sentence: "A curtain is being drawn across a window.",
+    vi: "Một tấm rèm đang được kéo che ngang cửa sổ.",
+    highlight: "is being drawn",
+    note: "Bẫy kép! 'draw a curtain' = kéo rèm, cộng thêm 'being drawn' bắt buộc phải có người đang kéo rèm → tranh phòng trống LOẠI!"
+  },
+  {
+    id: "bd_20", isBeing: true,
+    sentence: "A rug is being rolled up.",
+    vi: "Một tấm thảm đang được cuộn tròn lại.",
+    highlight: "is being rolled up",
+    note: "Có 'being rolled up' → phải thấy người đang cúi cuộn thảm. Nếu thảm trải yên hoặc cuộn sẵn không ai đụng → LOẠI!"
+  },
+  {
+    id: "bd_21", isBeing: true,
+    sentence: "A van is being loaded.",
+    vi: "Một chiếc xe van đang được chất hàng lên.",
+    highlight: "is being loaded",
+    note: "So sánh với 'have been loaded': Có chữ 'being' → bắt buộc phải có người đang bê đồ chất lên xe. Không có người → LOẠI!"
+  },
+  {
+    id: "bd_22", isBeing: false,
+    sentence: "Some boxes have been loaded onto a cart.",
+    vi: "Một số chiếc hộp đã được chất lên xe đẩy.",
+    highlight: "have been loaded",
+    note: "'have been loaded' (không có being) tả hộp ĐÃ chất sẵn nằm yên trên xe đẩy → CHỌN được cho tranh không có người!"
+  },
+  {
+    id: "bd_23", isBeing: false,
+    sentence: "Umbrellas have been opened over the tables.",
+    vi: "Những chiếc ô đã được mở phía trên các chiếc bàn.",
+    highlight: "have been opened",
+    note: "Đối trọng với 'is being opened': 'have been opened' tả những chiếc ô ĐÃ bung mở sẵn nằm yên → tỉ lệ đúng rất cao!"
+  },
+  {
+    id: "bd_24", isBeing: false,
+    sentence: "Some binders have been left open.",
+    vi: "Một số bìa hồ sơ đã được để mở sẵn.",
+    highlight: "have been left open",
+    note: "Cụm tủ ETS 'have been left open' tả đồ vật đang để mở yên trên bàn, không cần có người → hợp lệ cho tranh full vật!"
+  },
+  {
+    id: "bd_25", isBeing: false,
+    sentence: "Some armchairs are facing a window.",
+    vi: "Một số ghế bành đang quay mặt hướng ra cửa sổ.",
+    highlight: "are facing",
+    note: "⚠️ ĐỪNG GẠCH NHẦM '-ing'! Không có 'being' — 'are facing' tả hướng quay tĩnh của ghế/tòa nhà → CHỌN được cho tranh vắng người!"
+  },
+  {
+    id: "bd_26", isBeing: false,
+    sentence: "A sign is leaning against a wall.",
+    vi: "Một tấm biển báo đang dựa sát vào tường.",
+    highlight: "is leaning against",
+    note: "⚠️ KHÔNG gạch '-ing' này! 'is leaning against' tả vật đang dựng dựa yên vào tường (không có being) → hợp lệ 100% ở tranh không người!"
+  },
+  {
+    id: "bd_27", isBeing: true,
+    sentence: "Some bushes are being trimmed.",
+    vi: "Một số bụi cây đang được cắt tỉa.",
+    highlight: "are being trimmed",
+    note: "Nghe 'being trimmed' = đang có thợ cầm kéo tỉa cây. Tranh công viên vắng bóng người → LOẠI NGAY!"
+  },
+  {
+    id: "bd_28", isBeing: false,
+    sentence: "Some trees are shading the benches.",
+    vi: "Một số tán cây đang che bóng mát cho các băng ghế.",
+    highlight: "are shading",
+    note: "⚠️ ĐỪNG GẠCH NHẦM '-ing'! 'are shading' tả trạng thái tĩnh tán cây đổ bóng che ghế (không có being) → hoàn toàn hợp lệ ở tranh phong cảnh!"
   }
 ];
 
@@ -369,7 +453,7 @@ const PART1_VOCAB = [
     speakWord: "lying on, lying around",
     audioPairs: [{"en":"lying on","vi":"Đang nằm trên bề mặt","ex":"There are some books lying on a table.","exVi":"Có một vài cuốn sách đang nằm trên bàn."},{"en":"lying around","vi":"Nằm rải rác xung quanh","ex":"Some papers are lying around the desk.","exVi":"Một vài tờ giấy đang nằm rải rác quanh bàn."}],
     linking: "lai-ing-on / lai-ing ơ-rao",
-    meaning: "Nằm trên bề mặt, nằm rải rác",
+    meaning: "Nằm ngang trên mặt, nằm vương vãi",
     trap: "Phân biệt 'lying' (đang nằm) ≠ 'lining' (xếp hàng dọc) — nghe kỹ âm /n/!",
     example: "There are some books lying on a table.",
     exampleVi: "Có một vài cuốn sách đang nằm trên bàn."
@@ -421,7 +505,7 @@ const PART1_VOCAB = [
     speakWord: "sitting on, resting on",
     audioPairs: [{"en":"sitting on","vi":"Đồ vật đang đặt nằm yên trên","ex":"A laptop is sitting on a desk.","exVi":"Một chiếc laptop đang đặt nằm yên trên bàn làm việc."},{"en":"resting on","vi":"Đang tựa nằm yên trên","ex":"A mug is resting on a counter.","exVi":"Một chiếc cốc đang đặt nằm yên trên quầy."}],
     linking: "sít-ting-on / rét-sting-on",
-    meaning: "Đồ vật đặt nằm yên trên bề mặt",
+    meaning: "Đồ vật đặt đứng yên, tựa yên trên mặt",
     trap: "BẪY '-ing' FULL VẬT! 'sitting' KHÔNG chỉ dùng cho người — đồ vật nằm yên trên bàn vẫn dùng 'is sitting on' (KHÔNG được gạch!).",
     example: "A laptop is sitting on a desk.",
     exampleVi: "Một chiếc laptop đang đặt nằm yên trên bàn làm việc."
@@ -443,9 +527,70 @@ const PART1_VOCAB = [
     audioPairs: [{"en":"stretching across","vi":"Kéo dài ngang qua","ex":"There's a bridge stretching across a river.","exVi":"Có một cây cầu bắc dài ngang qua con sông."},{"en":"leading to","vi":"Dẫn lối tới đâu đó","ex":"There's a staircase leading to the second floor.","exVi":"Có một cầu thang dẫn lên tầng hai."}],
     linking: "strét-ching ơ-crót / li-đing-tu",
     meaning: "Kéo dài ngang qua, dẫn lối tới",
-    trap: "V-ing tả cảnh tĩnh (cầu bắc qua sông, cầu thang/lối đi dẫn tới tòa nhà) — hoàn toàn đúng ở tranh không có người!",
+    trap: "V-ing tả cảnh tĩnh (cầu bắc qua sông, lối đi dẫn tới tòa nhà; đôi khi dùng động từ 'spans' — A bridge spans the water) — hoàn toàn đúng ở tranh không có người!",
     example: "There's a bridge stretching across a river.",
     exampleVi: "Có một cây cầu bắc dài ngang qua con sông."
+  },
+  {
+    id: "v1_29", group: "p1_objects", core: true,
+    phrase: "spread out (on)",
+    speakWord: "spread out on",
+    linking: "spre-đao-ton",
+    meaning: "Được bày trải rộng trên bề mặt",
+    trap: "Bẫy trực tiếp với 'stacked' (xếp chồng cao) vs 'spread out' (trải phẳng rộng trên bàn/thảm). Dạng chủ động: 'spreading a blanket' (đang trải chăn).",
+    example: "Some books are spread out on a table.",
+    exampleVi: "Một số cuốn sách được bày trải ra trên bàn."
+  },
+  {
+    id: "v1_30", group: "p1_objects", core: true,
+    phrase: "left open / have been opened",
+    speakWord: "left open, have been opened",
+    audioPairs: [{"en":"left open","vi":"Được để mở sẵn","ex":"Some binders have been left open.","exVi":"Một số bìa hồ sơ đã được để mở sẵn."},{"en":"have been opened","vi":"Đã được bung mở sẵn","ex":"Umbrellas have been opened over the tables.","exVi":"Những chiếc ô đã được mở phía trên các chiếc bàn."}],
+    linking: "lép-tâu-pừn / hép-bin âu-pừn-đờ",
+    meaning: "Được để mở, hoặc đã bung mở sẵn",
+    trap: "'left' ở đây là phân từ của 'leave' (để lại/để nguyên), KHÔNG phải 'bên trái'! Rất hay đi với 'has/have been left open' (cửa/tủ/bìa hồ sơ mở sẵn).",
+    example: "Some binders have been left open.",
+    exampleVi: "Một số bìa hồ sơ đã được để mở sẵn."
+  },
+  {
+    id: "v1_31", group: "p1_objects", core: true,
+    phrase: "crowded with",
+    speakWord: "crowded with",
+    linking: "crao-địt-uýt",
+    meaning: "Đông nghịt người",
+    trap: "Trạng thái đông đúc ở lối đi, quảng trường, bến tàu — đối lập trực tiếp với 'empty / unoccupied'.",
+    example: "A walkway is crowded with people.",
+    exampleVi: "Một lối đi bộ đang đông nghịt người."
+  },
+  {
+    id: "v1_32", group: "p1_objects", core: false,
+    phrase: "illuminated (by)",
+    speakWord: "illuminated by",
+    linking: "i-lu-mi-nây-tịt bai",
+    meaning: "Được chiếu sáng bởi đèn",
+    trap: "Từ tủ ETS đồng nghĩa 'lit by' tả phòng/khu vực có đèn sáng. Bắt âm nhấn 'i-LU-mi-nây-tịt'!",
+    example: "A seating area is illuminated by lamps.",
+    exampleVi: "Một khu vực chỗ ngồi được chiếu sáng bởi những chiếc đèn."
+  },
+  {
+    id: "v1_33", group: "p1_objects", core: false,
+    phrase: "shading",
+    speakWord: "shading",
+    linking: "sây-đing",
+    meaning: "Đang che bóng mát",
+    trap: "V-ing trạng thái tĩnh hợp lệ ở tranh KHÔNG có người (tán cây che bóng ghế) — đừng thấy đuôi '-ing' mà loại nhầm!",
+    example: "Some trees are shading the benches.",
+    exampleVi: "Một số cái cây đang che bóng mát cho các băng ghế."
+  },
+  {
+    id: "v1_34", group: "p1_objects", core: false,
+    phrase: "drawn (across)",
+    speakWord: "drawn across",
+    linking: "đro-nơ-crót",
+    meaning: "Rèm được kéo che ngang cửa sổ",
+    trap: "Bẫy đa nghĩa kinh điển: 'draw a curtain' = KÉO RÈM, không phải vẽ tranh! Tranh vắng người chỉ chọn 'has been drawn' (loại 'is being drawn').",
+    example: "A curtain has been drawn across a window.",
+    exampleVi: "Một tấm rèm đã được kéo che ngang cửa sổ."
   },
 
   // ==================== NHÓM 2: NGƯỜI TÁC ĐỘNG LÊN ĐỒ VẬT (A man / A woman / He's / She's / They're / One of the... / is being V3) ====================
@@ -521,13 +666,14 @@ const PART1_VOCAB = [
   },
   {
     id: "v2_8", group: "p1_actions", core: true,
-    phrase: "handing (to)",
-    speakWord: "handing to",
-    linking: "hen-đing-tu",
-    meaning: "Đang đưa tận tay cho người khác",
-    trap: "Tranh phải có ít nhất 2 người đang trao – nhận đồ vật.",
-    example: "A woman is handing a paper to a man.",
-    exampleVi: "Một người phụ nữ đang đưa tờ giấy tận tay cho người đàn ông."
+    phrase: "handing (to) / handing out",
+    speakWord: "handing to, handing out",
+    audioPairs: [{"en":"handing to","vi":"Đang đưa tận tay cho ai","ex":"A woman is handing a paper to a man.","exVi":"Một người phụ nữ đang đưa tờ giấy tận tay cho người đàn ông."},{"en":"handing out","vi":"Đang phát giấy tờ, tài liệu","ex":"A woman is handing out some papers.","exVi":"Một người phụ nữ đang phát một số tờ giấy."}],
+    linking: "hen-đing-tu / hen-đing-ao",
+    meaning: "Đang đưa tận tay, hoặc phát tài liệu",
+    trap: "Phân biệt: 'handing to' (trao 1–1) và 'handing out' (phát giấy tờ cho nhiều người trong phòng họp/lớp học).",
+    example: "A woman is handing out some papers.",
+    exampleVi: "Một người phụ nữ đang phát một số tờ giấy."
   },
   {
     id: "v2_9", group: "p1_actions", core: true,
@@ -596,7 +742,7 @@ const PART1_VOCAB = [
     phrase: "adjusting",
     speakWord: "adjusting",
     linking: "ơ-chắt-sting",
-    meaning: "Đang điều chỉnh thiết bị",
+    meaning: "Đang điều chỉnh, căn chỉnh",
     trap: "Từ 'vua' của Part 1! Tay chạm vào kính/micro/nút vặn/đồ vật để căn chỉnh → rất hay đúng.",
     example: "The man is adjusting his glasses.",
     exampleVi: "Người đàn ông đang chỉnh lại cặp kính của mình."
@@ -656,14 +802,14 @@ const PART1_VOCAB = [
   },
   {
     id: "v2_21", group: "p1_actions", core: true,
-    phrase: "filling (up / out)",
-    speakWord: "filling up, filling out",
-    audioPairs: [{"en":"filling up","vi":"Đang đổ đầy, rót đầy","ex":"A man is filling up a water bottle.","exVi":"Một người đàn ông đang rót đầy chai nước."},{"en":"filling out","vi":"Đang điền vào đơn","ex":"The woman is filling out a form.","exVi":"Người phụ nữ đang điền vào một mẫu đơn."}],
-    linking: "fiu-ling-ắp / fiu-ling-ao",
-    meaning: "Đang đổ đầy, hoặc điền đơn",
-    trap: "'filling a glass / can' (người đang đổ vào) ≠ 'filled with' (vật đã đầy sẵn); 'filling out a form' = điền đơn.",
-    example: "A man is filling up a water bottle.",
-    exampleVi: "Một người đàn ông đang rót đầy chai nước."
+    phrase: "filling (up / out / with)",
+    speakWord: "filling up, filling out, filling with",
+    audioPairs: [{"en":"filling up","vi":"Đang đổ đầy, rót đầy","ex":"A man is filling up a water bottle.","exVi":"Một người đàn ông đang rót đầy chai nước."},{"en":"filling out","vi":"Đang điền vào đơn","ex":"The woman is filling out a form.","exVi":"Người phụ nữ đang điền vào một mẫu đơn."},{"en":"filling with","vi":"Đang bỏ đầy đồ vào túi","ex":"A customer is filling a bag with groceries.","exVi":"Một khách hàng đang bỏ hàng tạp hóa vào túi."}],
+    linking: "fiu-ling-ắp / fiu-ling-ao / fiu-ling-uýt",
+    meaning: "Đang đổ đầy, bỏ đồ vào, hoặc điền đơn",
+    trap: "Bẫy đồng âm với 'filing' (lưu hồ sơ)! 'filling a bag with groceries' = đang bỏ đồ vào túi; 'filled with' = vật đã đầy sẵn.",
+    example: "A customer is filling a bag with groceries.",
+    exampleVi: "Một khách hàng đang bỏ hàng tạp hóa vào túi."
   },
   {
     id: "v2_22", group: "p1_actions", core: false,
@@ -692,7 +838,7 @@ const PART1_VOCAB = [
     speakWord: "folding, unfolding",
     audioPairs: [{"en":"folding","vi":"Đang gấp gọn","ex":"A woman is folding some clothes.","exVi":"Một người phụ nữ đang gấp một ít quần áo."},{"en":"unfolding","vi":"Đang mở ra","ex":"He's unfolding a large map on a table.","exVi":"Anh ấy đang mở rộng một tấm bản đồ lớn trên bàn."}],
     linking: "fâu-l-đing / ăn-fâu-l-đing",
-    meaning: "Đang gấp gọn, hoặc mở ra",
+    meaning: "Đang gấp gọn, hoặc mở trải ra",
     trap: "Phân biệt 'folding' (người đang gấp) vs 'folded' (đồ đã gấp gọn nằm yên).",
     example: "A woman is folding some clothes.",
     exampleVi: "Một người phụ nữ đang gấp một ít quần áo."
@@ -730,18 +876,162 @@ const PART1_VOCAB = [
     example: "A woman is serving food at a table.",
     exampleVi: "Một người phụ nữ đang phục vụ đồ ăn tại bàn."
   },
+  {
+    id: "v2_28", group: "p1_actions", core: true,
+    phrase: "washing",
+    speakWord: "washing",
+    linking: "wó-shing",
+    meaning: "Đang rửa bát đĩa, cửa sổ",
+    trap: "Cực dễ nghe nhầm với 'watching' (đang xem)! Thấy bồn rửa/nước/lau rửa kính → 'washing' (rất hay là đáp án đúng).",
+    example: "She's washing some dishes.",
+    exampleVi: "Cô ấy đang rửa một ít bát đĩa."
+  },
+  {
+    id: "v2_29", group: "p1_actions", core: true,
+    phrase: "cutting up / slicing",
+    speakWord: "cutting up, slicing",
+    audioPairs: [{"en":"cutting up","vi":"Đang cắt nhỏ rau củ","ex":"He's cutting up some vegetables.","exVi":"Anh ấy đang cắt một ít rau củ."},{"en":"slicing","vi":"Đang thái lát thực phẩm","ex":"He's slicing bread on a cutting board.","exVi":"Anh ấy đang cắt bánh mì trên thớt."}],
+    linking: "cắt-ting-ắp / slai-sing",
+    meaning: "Đang cắt, thái thực phẩm",
+    trap: "Phải thấy dao và thớt ('cutting board') đang cắt đồ ăn; hay bị gài bẫy chung với 'wiping down a counter'.",
+    example: "He's cutting up some vegetables.",
+    exampleVi: "Anh ấy đang cắt một ít rau củ."
+  },
+  {
+    id: "v2_30", group: "p1_actions", core: true,
+    phrase: "vacuuming",
+    speakWord: "vacuuming",
+    linking: "vác-kiu-ming",
+    meaning: "Đang hút bụi thảm",
+    trap: "Mảnh ghép thứ 4 của bộ dọn dẹp: wiping (lau khăn) ≠ sweeping (quét chổi) ≠ mopping (lau sàn) ≠ vacuuming (máy hút bụi).",
+    example: "He's vacuuming a carpet.",
+    exampleVi: "Anh ấy đang hút bụi một tấm thảm."
+  },
+  {
+    id: "v2_31", group: "p1_actions", core: true,
+    phrase: "painting",
+    speakWord: "painting",
+    linking: "pên-ting",
+    meaning: "Đang sơn tường, lan can",
+    trap: "Phân biệt: động từ 'is/are painting' (phải thấy người cầm cọ/con lăn sơn tường hoặc lan can) ≠ danh từ 'a painting' (bức tranh treo tường).",
+    example: "The men are painting a wall.",
+    exampleVi: "Những người đàn ông đang sơn một bức tường."
+  },
+  {
+    id: "v2_32", group: "p1_actions", core: true,
+    phrase: "tying",
+    speakWord: "tying",
+    linking: "tai-ing",
+    meaning: "Đang buộc dây",
+    trap: "Dễ nghe nhầm 'typing' (đánh máy — có âm /p/) hoặc 'trying' (thử đồ — có âm /r/). Hay gặp 'tying a shoe' hoặc 'tied up at a dock'.",
+    example: "The woman is tying her shoe.",
+    exampleVi: "Người phụ nữ đang buộc dây giày."
+  },
+  {
+    id: "v2_33", group: "p1_actions", core: true,
+    phrase: "turning on / turning off",
+    speakWord: "turning on, turning off",
+    audioPairs: [{"en":"turning on","vi":"Đang bật đèn, thiết bị","ex":"The woman is turning on a lamp.","exVi":"Người phụ nữ đang bật một chiếc đèn."},{"en":"turning off","vi":"Đang tắt thiết bị","ex":"He's turning off a computer monitor.","exVi":"Anh ấy đang tắt màn hình máy tính."}],
+    linking: "tơ-ning-on / tơ-ning-of",
+    meaning: "Đang bật, hoặc tắt thiết bị",
+    trap: "Bẫy kinh điển tranh văn phòng: đèn đang sáng sẵn nhưng tay KHÔNG chạm công tắc → LOẠI 'turning on'!",
+    example: "The woman is turning on a lamp.",
+    exampleVi: "Người phụ nữ đang bật một chiếc đèn."
+  },
+  {
+    id: "v2_34", group: "p1_actions", core: true,
+    phrase: "playing (an instrument)",
+    speakWord: "playing instruments",
+    linking: "plây-ing in-strơ-mừnts",
+    meaning: "Đang chơi nhạc cụ",
+    trap: "Câu siêu dễ ăn điểm 450+ cho tranh ban nhạc! ETS thích dùng từ bao hàm 'musicians' + 'instruments' thay cho tên từng nhạc cụ.",
+    example: "Some musicians are playing instruments.",
+    exampleVi: "Một số nhạc công đang chơi nhạc cụ."
+  },
+  {
+    id: "v2_35", group: "p1_actions", core: false,
+    phrase: "scanning / counting",
+    speakWord: "scanning, counting",
+    audioPairs: [{"en":"scanning","vi":"Đang quét mã hàng","ex":"A cashier is scanning an item.","exVi":"Một thu ngân đang quét mã một món hàng."},{"en":"counting","vi":"Đang đếm tiền, đếm đồ","ex":"A cashier is counting some money.","exVi":"Một thu ngân đang đếm một ít tiền."}],
+    linking: "ske-ning / caon-ting",
+    meaning: "Đang quét mã, hoặc đếm tiền",
+    trap: "Cặp bẫy bối cảnh quầy thu ngân ('cashier'): soi kỹ tay đang quét mã ('scanning') hay đếm tiền ('counting').",
+    example: "A cashier is scanning an item.",
+    exampleVi: "Một thu ngân đang quét mã một món hàng."
+  },
+  {
+    id: "v2_36", group: "p1_actions", core: false,
+    phrase: "filing",
+    speakWord: "filing",
+    linking: "fai-ling",
+    meaning: "Đang sắp xếp, lưu tài liệu vào tủ",
+    trap: "Bẫy đồng âm kinh điển với 'filling' ('fiu-ling')! 'filing documents' = cất/lưu tài liệu vào tủ hồ sơ; 'filling out' = cầm bút điền đơn.",
+    example: "He's filing some documents.",
+    exampleVi: "Anh ấy đang sắp xếp lưu một số tài liệu."
+  },
+  {
+    id: "v2_37", group: "p1_actions", core: false,
+    phrase: "installing",
+    speakWord: "installing",
+    linking: "in-sto-ling",
+    meaning: "Đang lắp đặt mới",
+    trap: "Lắp đặt mới cửa/mái hiên/thiết bị — khác 'fixing / repairing' (sửa đồ hỏng). Hay ra bẫy 'is being installed' ở tranh không có thợ.",
+    example: "He's installing a door.",
+    exampleVi: "Anh ấy đang lắp đặt một cánh cửa."
+  },
+  {
+    id: "v2_38", group: "p1_actions", core: false,
+    phrase: "lowering / raising",
+    speakWord: "lowering, raising",
+    audioPairs: [{"en":"lowering","vi":"Đang hạ xuống","ex":"Some blinds are being lowered.","exVi":"Một số tấm rèm sáo đang được hạ xuống."},{"en":"raising","vi":"Đang kéo lên, nâng lên","ex":"A man is raising a window shade.","exVi":"Một người đàn ông đang kéo tấm che cửa sổ lên."}],
+    linking: "lâu-ơ-ring / rây-zing",
+    meaning: "Đang hạ xuống, hoặc kéo lên",
+    trap: "Hay ra dạng bị động 'are being lowered' khi có người cầm dây kéo rèm sáo hoặc màn chiếu.",
+    example: "Some blinds are being lowered.",
+    exampleVi: "Một số tấm rèm sáo đang được hạ xuống."
+  },
+  {
+    id: "v2_39", group: "p1_actions", core: false,
+    phrase: "wrapping",
+    speakWord: "wrapping",
+    linking: "ráp-ping",
+    meaning: "Đang quấn, gói hàng",
+    trap: "Chữ 'w' câm hoàn toàn ('ráp-ping'), dễ nghe nhầm thành 'dropping'! Hay gặp ở tranh kho hàng ('wrapping a pallet / box').",
+    example: "A worker is wrapping a pallet.",
+    exampleVi: "Một công nhân đang quấn màng bọc một tấm pallet."
+  },
+  {
+    id: "v2_40", group: "p1_actions", core: false,
+    phrase: "weighing",
+    speakWord: "weighing",
+    linking: "uây-ing",
+    meaning: "Đang cân hàng hóa",
+    trap: "Âm 'gh' câm hoàn toàn — đọc là 'uây-ing', cực dễ nhầm 'waiting' (chờ) hoặc 'waving' (vẫy tay)! Phải thấy cái cân mới chọn.",
+    example: "Some produce is being weighed.",
+    exampleVi: "Một số nông sản đang được cân."
+  },
+  {
+    id: "v2_41", group: "p1_actions", core: false,
+    phrase: "shelving",
+    speakWord: "shelving",
+    linking: "seo-ving",
+    meaning: "Đang xếp đồ lên kệ",
+    trap: "Danh từ 'shelf' chuyển thành động từ 'shelving' (xếp sách/hàng lên kệ) — rất dễ nghe nhầm âm với 'serving'!",
+    example: "He's shelving a book on a rack.",
+    exampleVi: "Anh ấy đang xếp một cuốn sách lên giá."
+  },
 
   // ==================== NHÓM 3: TƯ THẾ, DI CHUYỂN & GIAO TIẾP (They're / Some people / The men / The women / A man / A woman) ====================
   {
     id: "v3_1", group: "p1_posture", core: true,
     phrase: "seated / sitting (at)",
     speakWord: "seated, sitting at",
-    audioPairs: [{"en":"seated","vi":"Đang ngồi","ex":"They're seated around a table.","exVi":"Họ đang ngồi xung quanh một chiếc bàn."},{"en":"sitting at","vi":"Đang ngồi tại bàn","ex":"A man is sitting at a desk.","exVi":"Một người đàn ông đang ngồi tại bàn làm việc."}],
+    audioPairs: [{"en":"seated","vi":"Đang ngồi","ex":"They're seated across from one another.","exVi":"Họ đang ngồi đối diện nhau."},{"en":"sitting at","vi":"Đang ngồi tại bàn","ex":"A man is sitting at a desk.","exVi":"Một người đàn ông đang ngồi tại bàn làm việc."}],
     linking: "si-tịt / sít-ting-át",
     meaning: "Đang ngồi",
-    trap: "Lưu ý cực quan trọng: 'is/are seated' = ĐANG NGỒI (trạng thái chủ động, KHÔNG phải bị động!).",
-    example: "They're seated around a table.",
-    exampleVi: "Họ đang ngồi xung quanh một chiếc bàn."
+    trap: "'is/are seated' = ĐANG NGỒI (không phải bị động!). Bẫy ETS: 'sitting down' (động tác đang hạ người ngồi xuống) ≠ 'seated / sitting' (ngồi yên sẵn).",
+    example: "They're seated across from one another.",
+    exampleVi: "Họ đang ngồi đối diện nhau."
   },
   {
     id: "v3_2", group: "p1_posture", core: true,
@@ -876,7 +1166,7 @@ const PART1_VOCAB = [
     audioPairs: [{"en":"looking at","vi":"Đang nhìn vào","ex":"They're looking at a painting on the wall.","exVi":"Họ đang nhìn một bức tranh trên tường."},{"en":"gazing at","vi":"Đang nhìn chăm chú vào","ex":"A woman is gazing at a display in a window.","exVi":"Một người phụ nữ đang nhìn chăm chú vào tủ trưng bày."}],
     linking: "lúc-king-át / gây-zing-át",
     meaning: "Đang nhìn chăm chú vào",
-    trap: "Chỉ cần hướng mắt người nhìn thẳng vào vật — không cần chạm tay.",
+    trap: "Chỉ cần hướng mắt người nhìn thẳng vào vật (đồng nghĩa hay gặp: 'viewing some paintings') — không cần chạm tay.",
     example: "They're looking at a painting on the wall.",
     exampleVi: "Họ đang nhìn một bức tranh trên tường."
   },
@@ -885,7 +1175,7 @@ const PART1_VOCAB = [
     phrase: "peering into",
     speakWord: "peering into",
     linking: "pia-ring in-tu",
-    meaning: "Ghé sát mắt nhìn sâu vào trong",
+    meaning: "Ghé sát mắt săm soi vào trong",
     trap: "Hay ra ở mức 550+: thấy người cúi sát mắt nhìn vào bên trong → chọn 'peering into'.",
     example: "A woman is peering into a display case.",
     exampleVi: "Một người phụ nữ đang ghé mắt nhìn vào bên trong tủ trưng bày."
@@ -944,11 +1234,12 @@ const PART1_VOCAB = [
   },
   {
     id: "v3_21", group: "p1_posture", core: true,
-    phrase: "talking on the phone",
-    speakWord: "talking on the phone",
-    linking: "to-king-on đơ fôn",
-    meaning: "Đang nói chuyện điện thoại",
-    trap: "Hay bẫy với 'holding a phone' (chỉ cầm nhìn màn hình chứ không áp tai nói chuyện).",
+    phrase: "talking on / answering a phone",
+    speakWord: "talking on the phone, answering a telephone",
+    audioPairs: [{"en":"talking on the phone","vi":"Đang nói chuyện điện thoại","ex":"A woman is talking on the phone at a desk.","exVi":"Một người phụ nữ đang nói chuyện điện thoại tại bàn."},{"en":"answering a telephone","vi":"Đang nghe máy điện thoại","ex":"A woman is answering a telephone.","exVi":"Một người phụ nữ đang nhấc máy nghe điện thoại."}],
+    linking: "to-king-on đơ fôn / an-sơ-ring ơ te-lơ-fôn",
+    meaning: "Đang nói chuyện, hoặc nghe điện thoại",
+    trap: "Hay bẫy với 'holding a phone' (chỉ cầm nhìn màn hình). 'answering a telephone' xuất hiện lặp lại rất nhiều ở tranh văn phòng/quầy lễ tân!",
     example: "A woman is talking on the phone at a desk.",
     exampleVi: "Một người phụ nữ đang nói chuyện điện thoại tại bàn."
   },
@@ -1003,6 +1294,47 @@ const PART1_VOCAB = [
     example: "She's waving to someone across the street.",
     exampleVi: "Cô ấy đang vẫy tay chào ai đó từ bên kia đường."
   },
+  {
+    id: "v3_27", group: "p1_posture", core: true,
+    phrase: "shaking hands",
+    speakWord: "shaking hands",
+    linking: "sây-king hen-dz",
+    meaning: "Đang bắt tay nhau",
+    trap: "Bẫy kinh điển khi 2 người mặc vest đứng đối diện nói chuyện! Phải thấy rõ 2 bàn tay đang nắm bắt nhau (hay đi với 'across a counter').",
+    example: "They're shaking hands across a counter.",
+    exampleVi: "Họ đang bắt tay nhau qua một chiếc quầy."
+  },
+  {
+    id: "v3_28", group: "p1_posture", core: true,
+    phrase: "driving",
+    speakWord: "driving",
+    linking: "đrai-ving",
+    meaning: "Đang lái ô tô, xe nâng",
+    trap: "Phân biệt 3 trạng thái xe: 'driving' (lái ô tô/xe tải/xe nâng đang chạy) ≠ 'riding' (xe đạp/xe máy) ≠ 'parked' (xe đỗ yên).",
+    example: "A worker is driving a forklift.",
+    exampleVi: "Một công nhân đang lái xe nâng."
+  },
+  {
+    id: "v3_29", group: "p1_posture", core: true,
+    phrase: "passing",
+    speakWord: "passing",
+    linking: "pát-sing",
+    meaning: "Đang đi ngang qua",
+    trap: "Trong Part 1, 'passing + địa điểm' = đang bước lướt ngang qua gian hàng/tòa nhà (khác 'entering' = bước vào bên trong).",
+    example: "Some shoppers are passing a stall.",
+    exampleVi: "Một số người mua sắm đang đi ngang qua một quầy hàng."
+  },
+  {
+    id: "v3_30", group: "p1_posture", core: true,
+    phrase: "looking out / looking into",
+    speakWord: "looking out, looking into",
+    audioPairs: [{"en":"looking out","vi":"Đang nhìn ra bên ngoài","ex":"They're looking out a window.","exVi":"Họ đang nhìn ra ngoài cửa sổ."},{"en":"looking into","vi":"Đang nhìn vào bên trong","ex":"He's looking into a microscope.","exVi":"Anh ấy đang nhìn vào kính hiển vi."}],
+    linking: "lúc-king-ao / lúc-king-in-tu",
+    meaning: "Nhìn ra ngoài, hoặc nhìn vào trong",
+    trap: "Chú ý giới từ đổi hướng mắt: 'looking out a window' (nhìn ra ngoài) ≠ 'looking into' (nhìn vào kính hiển vi/tủ kính, gần nghĩa 'peering into').",
+    example: "They're looking out a window.",
+    exampleVi: "Họ đang nhìn ra ngoài cửa sổ."
+  },
 
   // ==================== NHÓM 4: DANH TỪ ĐỒ VẬT & BỐI CẢNH HAY BẪY ====================
   {
@@ -1013,19 +1345,19 @@ const PART1_VOCAB = [
     linking: "mơ-chừn-đai-s / gút-dz",
     meaning: "Hàng hóa bày bán",
     trap: "ETS thích dùng từ bao hàm 'merchandise' thay cho tên cụ thể (quần áo, túi xách, đồ gia dụng) để đánh lạc hướng!",
-    example: "Some merchandise has been arranged on shelves.",
-    exampleVi: "Một số hàng hóa đã được sắp xếp lên kệ."
+    example: "Some goods are displayed outside a store.",
+    exampleVi: "Một số hàng hóa được bày bán bên ngoài cửa tiệm."
   },
   {
     id: "v4_2", group: "p1_nouns", core: false,
-    phrase: "awning / canopy",
-    speakWord: "awning, canopy",
-    audioPairs: [{"en":"awning","vi":"Mái hiên vải trước cửa tiệm","ex":"There's an awning over the storefront.","exVi":"Có một mái hiên che phía trên mặt tiền cửa hàng."},{"en":"canopy","vi":"Mái che, tán che nắng","ex":"Some tables are set up under a canopy.","exVi":"Một vài chiếc bàn được đặt dưới mái che."}],
-    linking: "o-ning / ca-nơ-pi",
-    meaning: "Mái hiên, mái che nắng",
-    trap: "Rất dễ nghe nhầm 'awning' thành 'morning'! Thấy mái hiên trước cửa tiệm là nghĩ ngay 'awning'.",
-    example: "There's an awning over the storefront.",
-    exampleVi: "Có một mái hiên che phía trên mặt tiền cửa hàng."
+    phrase: "awning / canopy / pavilion",
+    speakWord: "awning, canopy, pavilion",
+    audioPairs: [{"en":"awning","vi":"Mái hiên vải trước cửa tiệm","ex":"There's an awning over the storefront.","exVi":"Có một mái hiên che phía trên mặt tiền cửa hàng."},{"en":"canopy","vi":"Mái che, tán che nắng","ex":"Some tables are set up under a canopy.","exVi":"Một vài chiếc bàn được đặt dưới mái che."},{"en":"pavilion","vi":"Nhà chòi, khu mái che công viên","ex":"Some benches have been placed under a pavilion.","exVi":"Một số băng ghế đã được đặt dưới nhà chòi có mái che."}],
+    linking: "o-ning / ca-nơ-pi / pơ-vi-li-ừn",
+    meaning: "Mái hiên, mái che nắng, nhà chòi",
+    trap: "Rất dễ nghe nhầm 'awning' thành 'morning'! Tranh công viên có chòi mái che rộng hay dùng 'under a pavilion'.",
+    example: "Some benches have been placed under a pavilion.",
+    exampleVi: "Một số băng ghế đã được đặt dưới nhà chòi có mái che."
   },
   {
     id: "v4_3", group: "p1_nouns", core: true,
@@ -1051,11 +1383,12 @@ const PART1_VOCAB = [
   },
   {
     id: "v4_5", group: "p1_nouns", core: true,
-    phrase: "potted plant",
-    speakWord: "potted plant",
-    linking: "pót-tịt plen(t)",
-    meaning: "Chậu cây cảnh",
-    trap: "Xuất hiện với tần suất cực cao trong tranh văn phòng & quán cà phê!",
+    phrase: "potted plant / planter",
+    speakWord: "potted plant, planter",
+    audioPairs: [{"en":"potted plant","vi":"Chậu cây cảnh trong nhà","ex":"There's a potted plant in the corner.","exVi":"Có một chậu cây cảnh ở góc phòng."},{"en":"planter","vi":"Bồn cây lớn dọc lối đi","ex":"Some planters have been lined along a curb.","exVi":"Một số bồn cây đã được xếp dọc theo lề đường."}],
+    linking: "pót-tịt plen(t) / plen-tơ",
+    meaning: "Chậu cây cảnh, bồn trồng cây",
+    trap: "Xuất hiện cực dày! Chậu cây nhỏ trong nhà là 'potted plant'; bồn cây lớn ngoài vỉa hè/lề đường ETS hay gọi là 'planter'.",
     example: "There's a potted plant in the corner.",
     exampleVi: "Có một chậu cây cảnh ở góc phòng."
   },
@@ -1162,15 +1495,178 @@ const PART1_VOCAB = [
     id: "v4_15", group: "p1_nouns", core: true,
     phrase: "ceiling / flooring / lighting / seating / painting",
     speakWord: "ceiling, flooring, lighting, seating, painting",
-    audioPairs: [{"en":"ceiling","vi":"Trần nhà","ex":"Some lights are suspended from the ceiling.","exVi":"Một vài chiếc đèn được treo từ trần nhà."},{"en":"flooring","vi":"Sàn nhà","ex":"There's wooden flooring in the hallway.","exVi":"Có sàn gỗ ở khu vực hành lang."},{"en":"lighting","vi":"Hệ thống đèn","ex":"The room has bright ceiling lighting.","exVi":"Căn phòng có hệ thống đèn trần rất sáng."},{"en":"seating","vi":"Khu chỗ ngồi","ex":"There's outdoor seating in front of the cafe.","exVi":"Có khu chỗ ngồi ngoài trời trước quán cà phê."},{"en":"painting","vi":"Bức tranh","ex":"A painting is hanging on a wall.","exVi":"Một bức tranh đang được treo trên tường."}],
+    audioPairs: [{"en":"ceiling","vi":"Trần nhà","ex":"Some lights are suspended from the ceiling.","exVi":"Một vài chiếc đèn được treo từ trần nhà."},{"en":"flooring","vi":"Sàn nhà","ex":"There's wooden flooring in the hallway.","exVi":"Có sàn gỗ ở khu vực hành lang."},{"en":"lighting","vi":"Hệ thống đèn","ex":"The room has bright ceiling lighting.","exVi":"Căn phòng có hệ thống đèn trần rất sáng."},{"en":"seating","vi":"Khu chỗ ngồi","ex":"There's outdoor seating in front of the cafe.","exVi":"Có khu chỗ ngồi ngoài trời trước quán cà phê."},{"en":"painting","vi":"Bức tranh","ex":"A painting is hanging on a wall.","exVi":"Một bức tranh đang treo trên tường."}],
     linking: "si-ling / flo-ring / lai-ting / si-ting / pên-ting",
     meaning: "Trần, sàn, đèn, chỗ ngồi, bức tranh",
-    trap: "BẪY DANH TỪ ĐUÔI '-ing'! Nghe âm '-ing' ở tranh full vật ĐỪNG tưởng thì tiếp diễn mà loại (còn có: building, dining table, parking lot, shopping cart, waiting area).",
+    trap: "BẪY DANH TỪ ĐUÔI '-ing'! Nghe âm '-ing' ở tranh full vật ĐỪNG tưởng thì tiếp diễn mà loại (phân biệt danh từ 'a painting' = bức tranh ≠ động từ 'are painting' = đang sơn).",
     example: "Some lights are suspended from the ceiling.",
     exampleVi: "Một vài chiếc đèn được treo từ trần nhà."
   },
+  {
+    id: "v4_16", group: "p1_nouns", core: true,
+    phrase: "folder / binder / brochure",
+    speakWord: "folder, binder, brochure",
+    audioPairs: [{"en":"folder","vi":"Bìa kẹp hồ sơ","ex":"Folders are stacked on a chair.","exVi":"Các bìa hồ sơ được xếp chồng trên một chiếc ghế."},{"en":"binder","vi":"Bìa còng đựng tài liệu","ex":"Some binders have been left open.","exVi":"Một số bìa còng hồ sơ đã được để mở."},{"en":"brochure","vi":"Tờ rơi, tập giới thiệu","ex":"They're reading some brochures.","exVi":"Họ đang đọc một số tờ rơi giới thiệu."}],
+    linking: "fâu-l-đơ / bain-đơ / brâu-sua",
+    meaning: "Bìa hồ sơ, bìa còng, tờ rơi",
+    trap: "Bộ 3 giấy tờ văn phòng xuất hiện dày đặc nhất trong đề thi! Chú ý 'brochure' đọc là 'brâu-sua' (cùng nhóm với 'magazine' = tạp chí).",
+    example: "They're reading some brochures.",
+    exampleVi: "Họ đang đọc một số tờ rơi giới thiệu."
+  },
+  {
+    id: "v4_17", group: "p1_nouns", core: true,
+    phrase: "cabinet / drawer",
+    speakWord: "cabinet, drawer",
+    audioPairs: [{"en":"cabinet","vi":"Tủ có cánh cửa","ex":"A printer is positioned on a cabinet.","exVi":"Một chiếc máy in được đặt trên một chiếc tủ."},{"en":"drawer","vi":"Ngăn kéo trượt","ex":"He's opening a drawer.","exVi":"Anh ấy đang mở một ngăn kéo."}],
+    linking: "ca-bi-nịt / đro",
+    meaning: "Tủ có cánh, ngăn kéo",
+    trap: "'drawer' đọc gọn 1 âm 'đro', cực dễ nghe nhầm 'door' (cửa) hoặc 'draw' (vẽ/kéo)! Cả hai cực hay đi với bẫy 'has been left open'.",
+    example: "A printer is positioned on a cabinet.",
+    exampleVi: "Một chiếc máy in được đặt trên một chiếc tủ."
+  },
+  {
+    id: "v4_18", group: "p1_nouns", core: true,
+    phrase: "rack / shelves / display case",
+    speakWord: "rack, shelves, display case",
+    audioPairs: [{"en":"rack","vi":"Giá để xe, giá treo đồ","ex":"Some bicycles are parked in a rack.","exVi":"Một số xe đạp đang được dựng trong giá để xe."},{"en":"shelves","vi":"Các kệ hàng, kệ sách","ex":"Some towels are stacked on shelves.","exVi":"Một số khăn tắm được xếp chồng trên các kệ."},{"en":"display case","vi":"Tủ kính trưng bày","ex":"Some pastries are being placed in a display case.","exVi":"Một số bánh ngọt đang được đặt vào tủ kính trưng bày."}],
+    linking: "rác / seo-vz / đít-splay cây-s",
+    meaning: "Giá để đồ, kệ, tủ kính trưng bày",
+    trap: "'rack' dùng cho cả giá dựng xe đạp ngoài phố lẫn giá treo áo/sách trong tiệm; 'shelves' là số nhiều của 'shelf' (âm cuối /vz/).",
+    example: "Some bicycles are parked in a rack.",
+    exampleVi: "Một số xe đạp đang được dựng trong giá để xe."
+  },
+  {
+    id: "v4_19", group: "p1_nouns", core: true,
+    phrase: "crate / basket",
+    speakWord: "crate, basket",
+    audioPairs: [{"en":"crate","vi":"Thùng nan gỗ hoặc nhựa","ex":"Some crates are stacked near a doorway.","exVi":"Một số thùng hàng được xếp chồng gần lối ra vào."},{"en":"basket","vi":"Cái giỏ đựng đồ","ex":"She is carrying a basket.","exVi":"Cô ấy đang xách một cái giỏ."}],
+    linking: "crây(t) / bát-skịt",
+    meaning: "Thùng nan, cái giỏ",
+    trap: "'crate' là thùng nan hở đựng chai lọ/rau quả (khác 'box' hộp giấy kín) — rất dễ nghe nhầm âm với 'plate' (đĩa)!",
+    example: "Some crates are stacked near a doorway.",
+    exampleVi: "Một số thùng hàng được xếp chồng gần lối ra vào."
+  },
+  {
+    id: "v4_20", group: "p1_nouns", core: true,
+    phrase: "aisle",
+    speakWord: "aisle",
+    linking: "ai-ồ",
+    meaning: "Lối đi giữa hai dãy kệ",
+    trap: "BẪY ÂM CÂM KINH ĐIỂN! Chữ 's' câm hoàn toàn — đọc là 'ai-ồ' (giống 'I'll'), chỉ lối đi giữa 2 dãy kệ siêu thị/thư viện (hay gặp 'pushing a cart along an aisle').",
+    example: "A woman is walking down an aisle.",
+    exampleVi: "Một người phụ nữ đang đi bộ dọc theo lối đi giữa các kệ."
+  },
+  {
+    id: "v4_21", group: "p1_nouns", core: true,
+    phrase: "groceries / produce",
+    speakWord: "groceries, produce",
+    audioPairs: [{"en":"groceries","vi":"Hàng tạp hóa siêu thị","ex":"A customer is filling a bag with groceries.","exVi":"Một khách hàng đang bỏ hàng tạp hóa vào túi."},{"en":"produce","vi":"Nông sản tươi, rau củ quả","ex":"Some produce is being weighed.","exVi":"Một số nông sản tươi đang được cân."}],
+    linking: "grâu-sơ-riz / PRÓ-điu-s",
+    meaning: "Hàng tạp hóa, nông sản tươi",
+    trap: "Bẫy trọng âm! 'PRÓ-điu-s' nhấn âm 1 là danh từ không đếm được = RAU CỦ QUẢ TƯƠI (đi với 'is'), khác động từ 'pro-DUCE' (sản xuất).",
+    example: "A customer is filling a bag with groceries.",
+    exampleVi: "Một khách hàng đang bỏ hàng tạp hóa vào túi."
+  },
+  {
+    id: "v4_22", group: "p1_nouns", core: true,
+    phrase: "cashier / server / shopper",
+    speakWord: "cashier, server, shopper",
+    audioPairs: [{"en":"cashier","vi":"Nhân viên thu ngân","ex":"A cashier is scanning an item.","exVi":"Một nhân viên thu ngân đang quét mã một món hàng."},{"en":"server","vi":"Nhân viên phục vụ bàn","ex":"A server is leaning over a counter.","exVi":"Một nhân viên phục vụ đang cúi người qua quầy."},{"en":"shopper","vi":"Người đi mua sắm","ex":"Some shoppers are passing a stall.","exVi":"Một số người mua sắm đang đi qua một quầy hàng."}],
+    linking: "ca-sia / sơ-vơ / sóp-pơ",
+    meaning: "Thu ngân, nhân viên phục vụ, người mua sắm",
+    trap: "ETS giọng Mỹ dùng 'server' = NHÂN VIÊN PHỤC VỤ bàn/quầy (đừng dịch là 'máy chủ'), và 'shopper' = khách đi mua sắm.",
+    example: "A cashier is scanning an item.",
+    exampleVi: "Một nhân viên thu ngân đang quét mã một món hàng."
+  },
+  {
+    id: "v4_23", group: "p1_nouns", core: true,
+    phrase: "stall / register",
+    speakWord: "stall, register",
+    audioPairs: [{"en":"stall","vi":"Quầy hàng chợ trời, gian hàng","ex":"Some people are passing a stall.","exVi":"Một số người đang đi ngang qua một quầy hàng."},{"en":"register","vi":"Máy tính tiền thu ngân","ex":"A woman is placing money in a register.","exVi":"Một người phụ nữ đang bỏ tiền vào máy tính tiền."}],
+    linking: "sto-l / ré-gi-stơ",
+    meaning: "Quầy hàng chợ trời, máy tính tiền",
+    trap: "'stall' (gian hàng ngoài trời) cực dễ nghe nhầm 'store' (cửa hàng)! 'register' trong Part 1 = máy tính tiền, không phải 'đăng ký'.",
+    example: "A woman is placing money in a register.",
+    exampleVi: "Một người phụ nữ đang bỏ tiền vào máy tính tiền."
+  },
+  {
+    id: "v4_24", group: "p1_nouns", core: true,
+    phrase: "patio / square / driveway",
+    speakWord: "patio, square, driveway",
+    audioPairs: [{"en":"patio","vi":"Sân hiên lát gạch ngoài trời","ex":"He's sweeping a patio.","exVi":"Anh ấy đang quét một khoảng sân hiên."},{"en":"square","vi":"Quảng trường công cộng","ex":"They're crossing a square.","exVi":"Họ đang băng qua một quảng trường."},{"en":"driveway","vi":"Lối xe vào nhà","ex":"He's standing on a driveway.","exVi":"Anh ấy đang đứng trên lối xe vào nhà."}],
+    linking: "pa-ti-âu / skwe / đrai-uây",
+    meaning: "Sân hiên, quảng trường, lối xe vào nhà",
+    trap: "'square' trong Part 1 = QUẢNG TRƯỜNG (không phải hình vuông)! 'driveway' (lối xe vào nhà) hay bị bẫy âm với 'highway' (đường cao tốc).",
+    example: "They're crossing a square.",
+    exampleVi: "Họ đang băng qua một quảng trường."
+  },
+  {
+    id: "v4_25", group: "p1_nouns", core: true,
+    phrase: "blinds / curtain",
+    speakWord: "blinds, curtain",
+    audioPairs: [{"en":"blinds","vi":"Rèm sáo cửa sổ","ex":"Some blinds are being lowered.","exVi":"Một số tấm rèm sáo đang được hạ xuống."},{"en":"curtain","vi":"Rèm vải cửa sổ","ex":"A curtain is being drawn across a window.","exVi":"Một tấm rèm vải đang được kéo che cửa sổ."}],
+    linking: "blain-dz / cơ-từn",
+    meaning: "Rèm sáo, rèm vải cửa sổ",
+    trap: "Bẫy đa nghĩa! 'blinds' (luôn có -s) trong Part 1 KHÔNG phải 'mù' mà là RÈM SÁO CỬA SỔ (hay đi với lowered/raised/closed).",
+    example: "Some blinds are being lowered.",
+    exampleVi: "Một số tấm rèm sáo đang được hạ xuống."
+  },
+  {
+    id: "v4_26", group: "p1_nouns", core: false,
+    phrase: "trunk / garage",
+    speakWord: "trunk, garage",
+    audioPairs: [{"en":"trunk","vi":"Cốp sau ô tô","ex":"The woman is opening a trunk.","exVi":"Người phụ nữ đang mở cốp sau ô tô."},{"en":"garage","vi":"Nhà để xe, gara","ex":"A car is parked in a garage.","exVi":"Một chiếc ô tô đang đỗ trong gara."}],
+    linking: "trăngk / gơ-ra-gi",
+    meaning: "Cốp ô tô, nhà để xe",
+    trap: "'trunk' trong Part 1 gần như luôn là CỐP SAU Ô TÔ; 'garage' hay dùng để bẫy tranh xe đỗ ngoài trời ('on a street' ≠ 'in a garage').",
+    example: "The woman is opening a trunk.",
+    exampleVi: "Người phụ nữ đang mở cốp sau ô tô."
+  },
+  {
+    id: "v4_27", group: "p1_nouns", core: false,
+    phrase: "pedestrian",
+    speakWord: "pedestrian",
+    linking: "pơ-đét-stri-ừn",
+    meaning: "Người đi bộ",
+    trap: "Từ chuẩn ETS hay dùng thay cho 'person / people' ở tranh đường phố, vạch sang đường hoặc bậc thang ngoài trời.",
+    example: "A pedestrian is climbing some steps.",
+    exampleVi: "Một người đi bộ đang bước lên vài bậc thang."
+  },
+  {
+    id: "v4_28", group: "p1_nouns", core: false,
+    phrase: "apron / cutting board",
+    speakWord: "apron, cutting board",
+    audioPairs: [{"en":"apron","vi":"Chiếc tạp dề","ex":"He's putting on an apron.","exVi":"Anh ấy đang đeo một chiếc tạp dề."},{"en":"cutting board","vi":"Cái thớt nấu ăn","ex":"He's slicing bread on a cutting board.","exVi":"Anh ấy đang cắt bánh mì trên thớt."}],
+    linking: "ây-prừn / cắt-ting bo-đờ",
+    meaning: "Tạp dề, cái thớt",
+    trap: "Rất hay ra ở tranh nhà bếp/quán cà phê — nhớ phân biệt 'wearing an apron' (đeo sẵn) ≠ 'putting on an apron' (đang mặc vào).",
+    example: "He's putting on an apron.",
+    exampleVi: "Anh ấy đang đeo một chiếc tạp dề."
+  },
+  {
+    id: "v4_29", group: "p1_nouns", core: false,
+    phrase: "hedge / bushes / fence",
+    speakWord: "hedge, bushes, fence",
+    audioPairs: [{"en":"hedge","vi":"Hàng rào cây tỉa gọn","ex":"A man is trimming a hedge beside a fence.","exVi":"Một người đàn ông đang cắt tỉa hàng rào cây cạnh hàng rào."},{"en":"bushes","vi":"Các bụi cây ngoài vườn","ex":"Some bushes are being trimmed.","exVi":"Một số bụi cây đang được cắt tỉa."},{"en":"fence","vi":"Hàng rào gỗ hoặc sắt","ex":"Some bicycles are parked along a fence.","exVi":"Một số xe đạp đang đỗ dọc theo hàng rào."}],
+    linking: "hếch / bu-shịz / fen-s",
+    meaning: "Hàng rào cây, bụi cây, hàng rào",
+    trap: "Bộ 3 từ sân vườn hay đi kèm 'trimming': 'hedge' là hàng rào cây tỉa vuông, khác 'fence' (hàng rào gỗ/sắt).",
+    example: "A man is trimming a hedge beside a fence.",
+    exampleVi: "Một người đàn ông đang cắt tỉa hàng rào cây cạnh hàng rào."
+  },
+  {
+    id: "v4_30", group: "p1_nouns", core: false,
+    phrase: "pallet / forklift",
+    speakWord: "pallet, forklift",
+    audioPairs: [{"en":"pallet","vi":"Tấm kê hàng trong kho","ex":"A worker is wrapping a pallet.","exVi":"Một công nhân đang quấn màng bọc một tấm pallet."},{"en":"forklift","vi":"Xe nâng hàng","ex":"A worker is driving a forklift.","exVi":"Một công nhân đang lái xe nâng hàng."}],
+    linking: "pa-lịt / fóc-líp(t)",
+    meaning: "Tấm kê hàng, xe nâng kho",
+    trap: "Cặp từ khóa nhận diện nhanh tranh nhà kho/bến bãi: 'pallet' là tấm gỗ/nhựa kê dưới đáy hàng, 'forklift' là xe nâng 2 càng phía trước.",
+    example: "A worker is wrapping a pallet.",
+    exampleVi: "Một công nhân đang quấn màng bọc một tấm pallet."
+  },
 
-  // ==================== NHÓM 5: 15 GIỚI TỪ & CỤM VỊ TRÍ CHỐT HẠ PART 1 ====================
+  // ==================== NHÓM 5: 20 GIỚI TỪ & CỤM VỊ TRÍ CHỐT HẠ PART 1 ====================
   {
     id: "v5_1", group: "p1_preps", core: true,
     phrase: "on / on top of",
@@ -1329,6 +1825,59 @@ const PART1_VOCAB = [
     trap: "Tranh ngoài trời có hồ/sông (at the edge of the water) hoặc đồ vật đặt sát mép bàn (at the edge of the desk).",
     example: "There are some trees at the edge of the water.",
     exampleVi: "Có một vài cái cây ở sát mép nước."
+  },
+  {
+    id: "v5_16", group: "p1_preps", core: true,
+    phrase: "onto / into",
+    speakWord: "onto, into",
+    audioPairs: [{"en":"onto","vi":"Chất lên trên bề mặt","ex":"Some boxes have been loaded onto a cart.","exVi":"Một số hộp đã được chất lên xe đẩy."},{"en":"into","vi":"Đi vào hoặc nhìn vào bên trong","ex":"They're going into a building.","exVi":"Họ đang đi vào bên trong một tòa nhà."}],
+    linking: "ON-tu / IN-tu",
+    meaning: "Lên trên bề mặt, đi vào bên trong",
+    trap: "'on / in' tả vị trí đứng yên; còn 'onto' (chất lên xe/kệ — rất hay đi với 'loaded onto') và 'into' (bước vào/nhìn vào trong) chỉ hướng chuyển động!",
+    example: "Some boxes have been loaded onto a cart.",
+    exampleVi: "Một số hộp đã được chất lên xe đẩy."
+  },
+  {
+    id: "v5_17", group: "p1_preps", core: true,
+    phrase: "outside / outdoors",
+    speakWord: "outside, outdoors",
+    audioPairs: [{"en":"outside","vi":"Ở bên ngoài tòa nhà","ex":"Some people are standing outside.","exVi":"Một số người đang đứng bên ngoài."},{"en":"outdoors","vi":"Ở ngoài trời","ex":"Some crates are being stacked outdoors.","exVi":"Một số thùng hàng đang được xếp chồng ngoài trời."}],
+    linking: "ao-SAI / ao-ĐO-z",
+    meaning: "Ở bên ngoài, ngoài trời",
+    trap: "Phản xạ loại 1 giây! Thấy tranh chụp TRONG NHÀ/NHÀ KHO mà nghe 'outside / outdoors' → gạch thẳng tay!",
+    example: "Some people are standing outside.",
+    exampleVi: "Một số người đang đứng bên ngoài."
+  },
+  {
+    id: "v5_18", group: "p1_preps", core: true,
+    phrase: "through",
+    speakWord: "through",
+    linking: "thru",
+    meaning: "Xuyên qua một không gian",
+    trap: "Chỉ hướng di chuyển XUYÊN QUA cửa hàng/cửa ra vào/công viên ('through a store / doorway'), khác với đứng yên trong phòng ('in').",
+    example: "Shopping carts are being pushed through a store.",
+    exampleVi: "Những chiếc xe đẩy đang được đẩy xuyên qua cửa hàng."
+  },
+  {
+    id: "v5_19", group: "p1_preps", core: false,
+    phrase: "downstairs / upstairs",
+    speakWord: "downstairs, upstairs",
+    audioPairs: [{"en":"downstairs","vi":"Đi xuống cầu thang","ex":"They're carrying a box downstairs.","exVi":"Họ đang khiêng một chiếc hộp xuống cầu thang."},{"en":"upstairs","vi":"Đi lên cầu thang","ex":"A man is walking upstairs.","exVi":"Một người đàn ông đang đi bộ lên cầu thang."}],
+    linking: "đao-STEZ / ắp-STEZ",
+    meaning: "Xuống cầu thang, lên cầu thang",
+    trap: "Bẫy đảo ngược chiều cầu thang! Nhìn kỹ hướng bước chân & mặt người đang đi xuống ('downstairs') hay đi lên ('upstairs').",
+    example: "They're carrying a box downstairs.",
+    exampleVi: "Họ đang khiêng một chiếc hộp xuống cầu thang."
+  },
+  {
+    id: "v5_20", group: "p1_preps", core: false,
+    phrase: "to one side",
+    speakWord: "to one side",
+    linking: "tu WĂN sai",
+    meaning: "Dồn gọn sang một bên",
+    trap: "Hay đi với 'stacked / pushed / moved to one side' (dồn ghế/hộp sang 1 bên phòng) — đối chiếu nhanh với 'in the middle / in rows'.",
+    example: "The chairs have been stacked to one side.",
+    exampleVi: "Những chiếc ghế đã được xếp chồng gọn sang một bên."
   }
 ];
 

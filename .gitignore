@@ -10,6 +10,7 @@ github_key
 *.xlsx
 *.xls
 *.docx
+part1collection*.md
 part2collection*.md
 
 # Dependencies & temp/dev artifacts (index.html & server.js chạy độc lập không cần node_modules)

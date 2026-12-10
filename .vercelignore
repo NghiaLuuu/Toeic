@@ -10,6 +10,7 @@ github_key
 *.xlsx
 *.xls
 *.docx
+part1collection*.md
 part2collection*.md
 dump_*.txt
 scratch/

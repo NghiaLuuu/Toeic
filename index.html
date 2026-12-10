@@ -2570,7 +2570,7 @@
         <div class="part-tabs">
           <button class="tab-btn" id="tabPart1" onclick="selectPart(1)">
             <span>🎧 Part 1</span>
-            <small id="tabPart1Count" style="opacity:0.8;">(111 từ)</small>
+            <small id="tabPart1Count" style="opacity:0.8;">(155 từ)</small>
           </button>
           <button class="tab-btn" id="tabPart2" onclick="selectPart(2)">
             <span>🎧 Part 2</span>
@@ -2614,7 +2614,7 @@
               📚 Thẻ từ & Shadowing
             </button>
             <button type="button" class="btn" id="btnP1ModeBeing" onclick="setPart1Mode('being')">
-              ⚡ Bẫy being vs tĩnh (16 câu)
+              ⚡ Bẫy being vs tĩnh (28 câu)
             </button>
             <button type="button" class="btn" id="btnP1ModeQuiz" onclick="setPart1Mode('quiz')">
               🎯 Nghe phản xạ
@@ -2631,7 +2631,7 @@
           onclick="togglePart1Rules()">
           ⚡ <strong>Nhớ nhanh Part 1:</strong> Tranh không người <strong>CHỈ cấm being + V3</strong> (KHÔNG bỏ hết
           <strong>-ing</strong> như sitting/hanging/standing/blocking) • <strong>have been + V3 → Rất dễ đúng</strong> •
-          Bắt âm nhấn <strong>15 Giới từ vị trí</strong> (on≠over, against≠beside, along≠across). <span
+          Bắt âm nhấn <strong>20 Giới từ vị trí</strong> (on≠over, against≠beside, along≠across). <span
             style="color:var(--accent); font-weight:700;">(Bấm xem chi tiết ▸)</span>
         </div>
 
@@ -2666,7 +2666,7 @@
               <button type="button" class="p1-speed-btn" id="p1Spd115" onclick="setP1Speed(1.15)">1.15x</button>
             </div>
             <span style="font-family:var(--font-mono); font-weight:700; color:var(--correct);" id="p1MasteredSummary">
-              ✓ Đã thuộc: 0 / 111
+              ✓ Đã thuộc: 0 / 155
             </span>
           </div>
         </div>
@@ -2753,7 +2753,7 @@
       <div id="p1BeingView" style="display:none; flex-direction:column; gap:14px;">
         <div class="p1-quiz-card" id="p1BeingCard">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p1BeingCounterTag">⚡ Bẫy being vs tĩnh • Câu 1 / 16</div>
+            <div class="group-tag" id="p1BeingCounterTag">⚡ Bẫy being vs tĩnh • Câu 1 / 28</div>
             <div class="stats-cluster">
               <div class="stat-badge correct">✓ <span id="p1BCorrect">0</span></div>
               <div class="stat-badge wrong">✗ <span id="p1BWrong">0</span></div>
@@ -2808,10 +2808,10 @@
         <div class="p1-quiz-card" id="p1BeingSummary" style="display:none; text-align:center; align-items:center;">
           <div style="font-size:48px;">⚡</div>
           <div class="summary-title">Hoàn thành Mini-drill bẫy being vs trạng thái tĩnh!</div>
-          <div class="summary-score" id="p1BeingFinalScore">0 / 16</div>
+          <div class="summary-score" id="p1BeingFinalScore">0 / 28</div>
           <p style="color:var(--text-muted); font-size:0.9rem;">Luyện 1 lượt 2 phút mỗi ngày trước khi thi để tai tự
             động gạch <strong>being + V3</strong> mà KHÔNG loại nhầm <strong>V-ing tĩnh</strong>!</p>
-          <button type="button" class="btn btn-primary" onclick="startP1BeingDrill()">🔄 Xáo trộn luyện lại 16
+          <button type="button" class="btn btn-primary" id="btnP1BeingRestart" onclick="startP1BeingDrill()">🔄 Xáo trộn luyện lại 28
             câu</button>
         </div>
       </div>
@@ -5003,6 +5003,11 @@
       renderPart1GroupPills();
       renderPart1Cards();
       updateP1MasteredSummary();
+      const beingLen = (window.PART1_BEING_DRILL || []).length;
+      const btnBeing = document.getElementById('btnP1ModeBeing');
+      if (btnBeing && beingLen) btnBeing.textContent = `⚡ Bẫy being vs tĩnh (${beingLen} câu)`;
+      const btnBeingRestart = document.getElementById('btnP1BeingRestart');
+      if (btnBeingRestart && beingLen) btnBeingRestart.textContent = `🔄 Xáo trộn luyện lại ${beingLen} câu`;
     }
 
     function loadP1Progress() {
@@ -5555,6 +5560,9 @@
         .replace(/\bVD\s*:/gi, 'ví dụ:')
         .replace(/\bVD\b/g, 'ví dụ')
         .replace(/\bV-ing\b/g, 'vê inh')
+        .replace(/(^|[\s'"(])-ing(?=$|[\s'").,;:!?])/gi, '$1đuôi inh')
+        .replace(/(^|[\s'"(])-s(?=$|[\s'").,;:!?])/gi, '$1đuôi ét')
+        .replace(/(^|\s)đuôi\s+['"`]?đuôi(?=\s|$)/gi, '$1đuôi')
         .replace(/\bV3\b/g, 'vê ba')
         .replace(/\bWh-(?=\s|$|[.,!?:;])/gi, 'đúp liu hát')
         .replace(/(\d+)\+/g, '$1 cộng')
@@ -5574,7 +5582,7 @@
         .replace(/\(/g, ', ')
         .replace(/\)/g, ' ')
         .replace(/\s+([,.;:!?])/g, '$1')
-        .replace(/([!?])\s*\./g, '$1')
+        .replace(/([!?])\s*[.,]/g, '$1')
         .replace(/\.\s*,/g, ',')
         .replace(/,\s*,+/g, ', ')
         .replace(/,\s*\./g, '.')
