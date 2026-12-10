@@ -2809,9 +2809,9 @@
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="p1-pill active" id="p2PasStylePodcast"
-                onclick="setP2PassiveStyle('podcast')">🎙️ Podcast tự giải đề (Q→A/B/C→Chốt & Giải thích)</button>
-              <button type="button" class="p1-pill" id="p2PasStyleQuick" onclick="setP2PassiveStyle('quick')">⚡ Nhanh
-                (Chỉ Q → Đáp án chuẩn → Dịch)</button>
+                onclick="setP2PassiveStyle('podcast')">🎙️ Podcast mẹo nhanh (Q → Đáp án → Chốt & Mẹo)</button>
+              <button type="button" class="p1-pill" id="p2PasStyleQuick" onclick="setP2PassiveStyle('quick')">⚡ Siêu
+                nhanh (Q → Từ khóa → Đáp án đúng → Mẹo)</button>
             </div>
             <button type="button" class="btn btn-primary" id="btnP2PassivePlay" onclick="toggleP2PassiveRun()"
               style="padding:7px 14px; font-size:0.84rem;">
@@ -2841,9 +2841,8 @@
 
           <div
             style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted); padding:7px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast: Ngẫu nhiên không trùng dạng
-              • Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ 3s
-              → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai</strong>
+            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast (Không dịch nghĩa): Số câu
+              → Q (Giọng 1) → Đáp án (Giọng 2) → Chờ 3s → Chốt đáp án + Nhấn từ hỏi + Chỉ giải thích MẸO chốt & loại</strong>
             <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; width:100%;">
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasUK" checked style="accent-color:var(--accent);" />
@@ -5813,9 +5812,11 @@
                 <button type="button" class="p1-speak-btn" onclick="playP2CardQA('${q.id}', 'UK')">🇬🇧 UK</button>
               </div>
             </div>
-            <div class="p1-example-box">
+            <div class="p1-example-box" style="gap:5px;">
+              <div class="${maskCls}" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="th-chip" style="font-size:0.74rem; padding:1px 8px;">🎯 Cần nghe: "${escapeHtml(q.firstWords)}"</span>
+              </div>
               <div class="p1-example-en ${maskCls}" style="color:var(--accent);"><strong>Q:</strong> ${escapeHtml(q.question)}</div>
-              <div class="p1-example-vi ${maskCls}">↳ ${escapeHtml(q.questionVi)}</div>
             </div>
             <div style="display:flex; flex-direction:column; gap:6px;">
               ${q.options.map(opt => {
@@ -5827,7 +5828,6 @@
                       <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} (${opt.key})</strong> ${escapeHtml(opt.text)}
                       ${isSkippedFiller ? `<span style="font-size:0.72rem; font-weight:600; color:var(--text-muted); margin-left:6px;">(Bỏ qua khi nghe thụ động — không có mẹo loại)</span>` : ''}
                     </div>
-                    <div class="p1-example-vi ${maskCls}" style="font-size:0.8rem;">↳ ${escapeHtml(opt.vi)}</div>
                     <div class="p2-trap-pill ${maskCls}" style="font-size:0.76rem;">${escapeHtml(opt.trapTag)}</div>
                   </div>
                 `;
@@ -5884,8 +5884,8 @@
       if (hint) {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
         hint.textContent = (style === 'podcast')
-          ? `🎙️ Nhịp Podcast (${ordTxt}): Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai`
-          : `⚡ Nhịp nhanh (${ordTxt}): Q nhanh → Q chậm → Dịch Q → Đáp án chậm → Đáp án nhanh (Đa giọng ETS) → Dịch & Mẹo`;
+          ? `🎙️ Nhịp Podcast (${ordTxt} • Không dịch nghĩa): Số câu → Q (Giọng 1) → Đáp án (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Nhấn từ hỏi + Chỉ giải thích MẸO chốt & loại`
+          : `⚡ Nhịp siêu nhanh (${ordTxt} • Không dịch nghĩa): Q (Giọng 1) → Nhấn từ khóa đầu câu (chậm) → Đáp án đúng (chậm → nhanh) → Chỉ đọc MẸO chốt`;
       }
       const btnPas = document.getElementById('btnP2PassivePlay');
       if (btnPas) {
@@ -5904,7 +5904,7 @@
       const hint = document.getElementById('p2PasCadenceHint');
       if (hint && p2PasStyle === 'podcast') {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
-        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt}): Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai`;
+        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • Không dịch nghĩa): Số câu → Q (Giọng 1) → Đáp án (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Nhấn từ hỏi + Chỉ giải thích MẸO chốt & loại`;
       }
     }
 
@@ -5928,30 +5928,36 @@
         ? pickEtsSpeaker(p2AccentPref === 'mix' ? 'mix' : p2AccentPref, { excludeAccent: qSp.accent, excludeKey: qSp.key })
         : qSp;
 
+      // Rút gọn cụm từ hỏi đầu câu cần ghim vào tai (bỏ dấu '...')
+      const cueSpeech = String(q.firstWords || '').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+
       if (styleOverride === 'quick') {
-        let viAnsText = `Trả lời: ${cleanViForSpeech(best.vi)}.`;
-        if (readTip && q.tip) viAnsText += ` Mẹo nhớ: ${cleanViForSpeech(q.tip)}.`;
-        return [
-          { label: `Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 350 },
-          { label: `Câu hỏi chậm (${qSp.badge} ${slowRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: slowRate, pause: 380 },
-          { label: 'Nghĩa câu hỏi (🇻🇳 Việt nhanh)', text: `Câu hỏi: ${cleanViForSpeech(q.questionVi)}.`, acc: 'VI', rate: viRate, pause: 450 },
-          { label: `Đáp án chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 380 },
-          { label: `Đáp án nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 400 },
-          { label: 'Nghĩa đáp án (🇻🇳 Việt nhanh)', text: viAnsText, acc: 'VI', rate: viRate, pause: 420 },
-          { label: `Nghe lại Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 450 },
-          { label: `Nghe lại Đáp án (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 950 }
+        const trickText = (readTip && q.tip)
+          ? `Mẹo: ${cleanViForSpeech(q.tip)}.`
+          : `${cleanViForSpeech(best.trapTag)}.`;
+        const quickSteps = [
+          { label: `Câu hỏi (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 340 }
         ];
+        if (cueSpeech) {
+          quickSteps.push({ label: `Nhấn từ hỏi chậm (${qSp.badge})`, text: cueSpeech, acc: qSp, rate: slowRate, pause: 380 });
+        }
+        quickSteps.push(
+          { label: `Đáp án đúng chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 340 },
+          { label: `Đáp án đúng nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 380 },
+          { label: 'Mẹo chốt 450+ (🇻🇳 Việt nhanh)', text: trickText, acc: 'VI', rate: viRate, pause: 850 }
+        );
+        return quickSteps;
       }
 
-      // Chế độ Podcast tự giải đề (100% không cần nhìn màn hình!)
+      // Chế độ Podcast mẹo nhanh (KHÔNG dịch nghĩa câu hỏi & đáp án — chỉ nhấn từ hỏi + chốt đáp án + giải thích MẸO!)
       // Nếu bật trickOnly: CHỈ đọc đáp án CHẮC CHẮN ĐÚNG & đáp án sai có mẹo LOẠI 1 giây (bỏ câu lạc đề gây loãng!)
       const activeOptions = trickOnly
         ? q.options.filter(o => o.key === q.answer || isP2HardTrickWrong(o))
         : q.options;
 
       const steps = [
-        { label: `Báo số câu (🇻🇳 Việt)`, text: `Câu số ${displayNum}.`, acc: 'VI', rate: viRate, pause: 450 },
-        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 650 }
+        { label: `Báo số câu (🇻🇳 Việt)`, text: `Câu số ${displayNum}.`, acc: 'VI', rate: viRate, pause: 420 },
+        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 620 }
       ];
 
       activeOptions.forEach((opt, i) => {
@@ -5961,34 +5967,48 @@
           text: `${opt.key}. ${opt.text}`,
           acc: ansSp,
           rate: p2Speed,
-          pause: isLastOpt ? p2ThinkSec * 1000 : 520,
+          pause: isLastOpt ? p2ThinkSec * 1000 : 500,
           chimeAfter: isLastOpt
         });
       });
 
-      // Công bố đáp án + nhắc lại tiếng Anh câu đúng (tùy chọn)
-      const viReveal = `Đáp án đúng là ${q.answer}. Câu hỏi nghĩa là: ${cleanViForSpeech(q.questionVi)}. Câu ${q.answer} nghĩa là: ${cleanViForSpeech(best.vi)}.`;
-      steps.push({ label: `Chốt đáp án ${q.answer} & Dịch (🇻🇳 Việt)`, text: viReveal, acc: 'VI', rate: viRate, pause: 450 });
+      // Chốt đáp án + nhấn mạnh đúng từ khóa đầu câu cần bắt (KHÔNG dịch nghĩa câu hỏi & đáp án!)
+      steps.push({
+        label: `Chốt đáp án ${q.answer} (🇻🇳 Việt)`,
+        text: cueSpeech ? `Đáp án ${q.answer}. Cần bắt:` : `Đáp án đúng là ${q.answer}.`,
+        acc: 'VI',
+        rate: viRate,
+        pause: 240
+      });
 
-      if (repeatBest) {
-        steps.push({ label: `Nghe lại Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 420 });
-        steps.push({ label: `Nghe lại Đáp án ${q.answer} (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 450 });
+      if (cueSpeech) {
+        steps.push({
+          label: `Nhấn từ hỏi chậm (${qSp.badge})`,
+          text: cueSpeech,
+          acc: qSp,
+          rate: slowRate,
+          pause: 360
+        });
       }
 
-      // Giải thích vì sao đúng + CHỈ đọc mẹo loại của những đáp án có mẹo loại chắc chắn
+      if (repeatBest) {
+        steps.push({ label: `Nghe lại Đáp án ${q.answer} (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 380 });
+      }
+
+      // CHỈ giải thích MẸO chốt đáp án & mẹo loại câu sai (0 dịch nghĩa dài dòng!)
       const explainParts = [];
       if (readTip && q.tip) {
-        explainParts.push(`Giải thích: ${cleanViForSpeech(q.tip)}.`);
+        explainParts.push(`Mẹo: ${cleanViForSpeech(q.tip)}.`);
       } else {
-        explainParts.push(`Vì sao đúng: ${cleanViForSpeech(best.trapTag)}.`);
+        explainParts.push(`Chốt ${q.answer}: ${cleanViForSpeech(best.trapTag)}.`);
       }
       if (readTraps) {
         const wrongs = activeOptions.filter(o => o.key !== q.answer);
         wrongs.forEach(w => {
-          explainParts.push(`Loại ${w.key} vì ${cleanViForSpeech(w.trapTag)}.`);
+          explainParts.push(`Loại ${w.key}: ${cleanViForSpeech(w.trapTag)}.`);
         });
       }
-      steps.push({ label: 'Giải thích vì sao & Bẫy (🇻🇳 Việt)', text: explainParts.join(' '), acc: 'VI', rate: viRate, pause: 1150 });
+      steps.push({ label: 'Giải thích Mẹo chốt & Bẫy (🇻🇳 Việt)', text: explainParts.join(' '), acc: 'VI', rate: viRate, pause: 1000 });
       return steps;
     }
 
