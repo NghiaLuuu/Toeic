@@ -5103,7 +5103,7 @@
         .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
         .replace(/\/tʃt\//g, ' chớt ')
         .replace(/\/([a-z]{1,2})\//gi, ' $1 ')
-        .replace(/\.{2,}/g, ', ')
+        .replace(/\.{2,}|…/g, ' ')
         .replace(/\$(\d+(?:[,.]\d+)*)/g, '$1 đô la')
         .replace(/\bVD\s*:/gi, 'ví dụ:')
         .replace(/\bVD\b/g, 'ví dụ')
@@ -5224,7 +5224,7 @@
         .replace(/\bV3\b/g, 'vê ba')
         .replace(/\bWh-(?=\s|$|[.,!?:;])/gi, 'đúp liu hát')
         .replace(/(\d+)\+/g, '$1 cộng')
-        .replace(/\.{2,}/g, ', ')
+        .replace(/\.{2,}|…/g, ' ')
         .replace(/\bvs\.?(?=\s|$)/gi, ' với ')
         .replace(/["`]/g, ' ');
 
@@ -5307,7 +5307,7 @@
       chunks.forEach((ch, idx) => {
         const isLast = (idx === chunks.length - 1);
         const isEn = (ch.lang === 'EN');
-        const gap = isLast ? finalPause : 55;
+        const gap = isLast ? finalPause : 35;
         const lbl = isEn
           ? `${baseLabel} (${enSpeaker && enSpeaker.badge ? enSpeaker.badge : 'EN'})`
           : `${baseLabel} (🇻🇳 Việt)`;

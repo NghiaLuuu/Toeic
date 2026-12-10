@@ -200,7 +200,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "In the main banquet hall downstairs.", vi: "Ở sảnh tiệc chính dưới lầu.", trapTag: "✅ Chuẩn 100% cho Where: giới từ chỉ nơi chốn 'In the main banquet hall downstairs'" }
     ],
     answer: "C",
-    tip: "Nghe 'Where' → gạch ngay A ('No' + lặp 'award') và B (tháng Ba = When). Chốt C có giới từ nơi chốn 'In ... downstairs'!"
+    tip: "Nghe 'Where' → gạch ngay A ('No' + lặp 'award') và B (tháng Ba = When). Chốt C có giới từ nơi chốn 'In the main banquet hall downstairs'!"
   },
   {
     id: "p2_5", source: "C1-T5Q28", group: "p2_wh", core: true, tag: "Where (Vạn năng — Đẩy trách nhiệm)",
@@ -252,7 +252,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "They just painted the back wall.", vi: "Họ vừa sơn lại bức tường phía sau.", trapTag: "🚫 Gần âm 'hall ↔ wall'" }
     ],
     answer: "A",
-    tip: "Gặp 'When' → ngoài giờ giấc/ngày tháng, cụm 'As soon as...' (ngay khi...) cực hay là đáp án đúng! Gạch B ('Yes') và C ('hall/wall')."
+    tip: "Gặp 'When' → ngoài giờ giấc/ngày tháng, cụm 'As soon as' (ngay khi) cực hay là đáp án đúng! Gạch B ('Yes') và C ('hall/wall')."
   },
   {
     id: "p2_9", source: "C1-T7Q14", group: "p2_wh", core: true, tag: "When (Not for another... — Bẫy Yes)",
@@ -278,7 +278,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Yes, I renewed mine last month.", vi: "Vâng, tôi đã gia hạn của tôi tháng trước.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi When không trả lời 'Yes' + lặp từ 'renewed'!" }
     ],
     answer: "A",
-    tip: "Nghe 'When' → gạch C ('Yes' + lặp 'renewed') và gạch B (địa điểm + lặp 'parking') → chốt ngay câu Vạn năng A ('...would know that')!"
+    tip: "Nghe 'When' → gạch C ('Yes' + lặp 'renewed') và gạch B (địa điểm + lặp 'parking') → chốt ngay câu Vạn năng A ('would know that')!"
   },
   {
     id: "p2_11", source: "C1-T1Q17", group: "p2_wh", core: true, tag: "Who (Ai)",
@@ -369,7 +369,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "In the reading room on the second floor.", vi: "Trong phòng đọc sách ở tầng hai.", trapTag: "🚫 Nhầm sang nơi chốn (Where) + gần âm 'lead ↔ reading'" }
     ],
     answer: "B",
-    tip: "Nghe 'Why' → săn ngay 'Because...'. Đừng để dính bẫy âm thanh 'computer ↔ commuter' ở A và nơi chốn ở C!"
+    tip: "Nghe 'Why' → săn ngay 'Because'. Đừng để dính bẫy âm thanh 'computer ↔ commuter' ở A và nơi chốn ở C!"
   },
   {
     id: "p2_18", source: "C1-T3Q15", group: "p2_wh", core: true, tag: "What (Vạn năng — Lặp từ)",
@@ -408,7 +408,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Around forty dollars a bottle.", vi: "Khoảng bốn mươi đô la một chai.", trapTag: "🚫 Nhầm sang giá tiền (How much) + lặp từ 'bottle'" }
     ],
     answer: "A",
-    tip: "Nghe 'Which...' → săn mẫu 'The one...'. Gạch ngay B ('Yes') và C (tiền + lặp 'bottle') là ăn chắc A!"
+    tip: "Nghe 'Which' → săn mẫu 'The one'. Gạch ngay B ('Yes') và C (tiền + lặp 'bottle') là ăn chắc A!"
   },
   {
     id: "p2_21", source: "C1-T1Q11", group: "p2_wh", core: true, tag: "Which (Cái nào)",
@@ -448,7 +448,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "No, it wasn't a waste of money.", vi: "Không, đó không phải là sự lãng phí tiền bạc.", trapTag: "🚫 Gạch 1 giây: câu How không đáp 'No' + lặp từ 'wasted/waste'" }
     ],
     answer: "A",
-    tip: "Nghe 'How are we going to...' → bắt ngay công thức vàng 'By + V-ing' ở A. Gạch C (có 'No' + lặp 'waste') và B (lặp 'cut/cutting')."
+    tip: "Nghe 'How are we going to' → bắt ngay công thức vàng 'By + V-ing' ở A. Gạch C (có 'No' + lặp 'waste') và B (lặp 'cut/cutting')."
   },
   {
     id: "p2_24", group: "p2_how", core: true, tag: "How do I get to... (Đẩy trách nhiệm)",
@@ -461,7 +461,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "The information desk can help with that.", vi: "Quầy thông tin có thể giúp bạn việc đó.", trapTag: "✅ Câu trả lời Vạn năng kiểu đẩy nguồn hỗ trợ!" }
     ],
     answer: "C",
-    tip: "Loại B trong 1 giây vì có 'Yes', loại A vì 'To visit...' là câu trả lời cho Why → chốt ngay C!"
+    tip: "Loại B trong 1 giây vì có 'Yes', loại A vì 'To visit' là câu trả lời cho Why → chốt ngay C!"
   },
   {
     id: "p2_25", source: "C1-T2Q10", group: "p2_how", core: true, tag: "How often (Tần suất)",
@@ -591,7 +591,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "At the new place downtown.", vi: "Ở chỗ mới trong trung tâm thành phố.", trapTag: "🚫 Nhầm từ hỏi: trả lời địa điểm (Where)" }
     ],
     answer: "B",
-    tip: "Nghe 'How do you like...' → săn câu khen/chê ('delicious'). Gạch A trong 1 giây vì 'Of course' vừa vi phạm luật Wh- vừa lặp âm 'course'!"
+    tip: "Nghe 'How do you like' → săn câu khen/chê ('delicious'). Gạch A trong 1 giây vì 'Of course' vừa vi phạm luật Wh- vừa lặp âm 'course'!"
   },
   {
     id: "p2_35", group: "p2_how", core: true, tag: "How about (Gợi ý)",
@@ -696,7 +696,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Sure, that should be fine.", vi: "Chắc rồi, như thế là ổn.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi lựa chọn có 'or' không bao giờ trả lời 'Sure / Yes / No'!" }
     ],
     answer: "A",
-    tip: "Đừng bị 'Should I...' đầu câu đánh lừa — nghe kỹ chữ 'or' ở giữa! Gạch C ('Sure') trong 1 giây → chốt A ('Wait until...')."
+    tip: "Đừng bị 'Should I' đầu câu đánh lừa — nghe kỹ chữ 'or' ở giữa! Gạch C ('Sure') trong 1 giây → chốt A ('Wait until')."
   },
   {
     id: "p2_43", source: "C1-T10Q30", group: "p2_choice", core: true, tag: "A or B? (Phương án 3 — Bẫy 'plan/plane')",
@@ -709,7 +709,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Actually, I'm switching to another company.", vi: "Thực ra, tôi đang chuyển sang công ty khác.", trapTag: "✅ Mẫu kinh điển cho Choice: từ chối cả 2 và nêu phương án thứ 3 với 'Actually, ...'" }
     ],
     answer: "C",
-    tip: "Câu 'A or B?' rất hay chọn phương án 3 mở đầu bằng 'Actually, ...'! Loại thẳng A vì bẫy gần âm kinh điển 'plan ↔ plane'."
+    tip: "Câu 'A or B?' rất hay chọn phương án 3 mở đầu bằng 'Actually'! Loại thẳng A vì bẫy gần âm kinh điển 'plan ↔ plane'."
   },
   // ==================== NHÓM 4: YES/NO, CÂU HỎI ĐUÔI & PHỦ ĐỊNH (14 CÂU THUẦN MẸO) ====================
   {
@@ -723,7 +723,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Not yet — the carts just arrived.", vi: "Vẫn chưa — xe đẩy vừa mới đến.", trapTag: "✅ Chuẩn 100% cho 'Have you finished...?': 'Not yet' + nêu lý do" }
     ],
     answer: "C",
-    tip: "Nghe 'Have you finished...?' → cụm 'Not yet' (= Chưa) gần như ăn chắc 100%! Loại A (lặp 'floor') và B (bẫy âm 'closet/closes')."
+    tip: "Nghe 'Have you finished?' → cụm 'Not yet' (= Chưa) gần như ăn chắc 100%! Loại A (lặp 'floor') và B (bẫy âm 'closet/closes')."
   },
   {
     id: "p2_45", source: "C1-T10Q12", group: "p2_yesno", core: true, tag: "Yes/No (Could you — Bẫy 'copy/coffee')",
@@ -736,7 +736,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Of course, I'll have it done in a minute.", vi: "Tất nhiên rồi, tôi sẽ làm xong trong một phút nữa.", trapTag: "✅ Chuẩn lời nhờ vả 'Could you...': đồng ý ngay ('Of course, I'll...')" }
     ],
     answer: "C",
-    tip: "Nghe 'Could you...' → săn ngay 'Sure / Of course, I'll...'. Cảnh giác cao độ cặp gần âm tủ 'copy ↔ coffee' ở A!"
+    tip: "Nghe 'Could you' → săn ngay 'Sure / Of course, I'll'. Cảnh giác cao độ cặp gần âm tủ 'copy ↔ coffee' ở A!"
   },
   {
     id: "p2_46", source: "C1-T1Q8", group: "p2_yesno", core: true, tag: "Yes/No (Do you want me to...)",
@@ -749,7 +749,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Sure, that would be helpful.", vi: "Chắc chắn rồi, điều đó sẽ rất hữu ích.", trapTag: "✅ Ăn chắc 100%: 'Sure' đồng ý ngay lời đề nghị giúp đỡ" }
     ],
     answer: "C",
-    tip: "Nghe 'Do you want me to...' (lời đề nghị giúp) → ưu tiên ngay 'Sure / Yes, please'. Gạch A ngay vì bẫy âm 'project ↔ projector'!"
+    tip: "Nghe 'Do you want me to' (lời đề nghị giúp) → ưu tiên ngay 'Sure / Yes, please'. Gạch A ngay vì bẫy âm 'project ↔ projector'!"
   },
   {
     id: "p2_47", source: "C1-T1Q27", group: "p2_yesno", core: true, tag: "Yes/No (Can I... — Not yet)",
@@ -762,7 +762,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "They sold out really fast.", vi: "Chúng đã bán hết rất nhanh.", trapTag: "🚫 Lạc đề theo ngữ cảnh bán hàng" }
     ],
     answer: "B",
-    tip: "Nghe 'Can I...' → săn 'Sure / Not yet'. Gạch A trong 1 giây vì lặp gốc từ 'restocking ↔ stocks'!"
+    tip: "Nghe 'Can I' → săn 'Sure / Not yet'. Gạch A trong 1 giây vì lặp gốc từ 'restocking ↔ stocks'!"
   },
   {
     id: "p2_48", source: "C1-T8Q19", group: "p2_yesno", core: true, tag: "Yes/No (Did you... — Bẫy gần âm)",
@@ -775,7 +775,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "I'm reading the manual now.", vi: "Tôi đang đọc sách hướng dẫn sử dụng.", trapTag: "🚫 Gần âm 'annual ↔ manual'" }
     ],
     answer: "A",
-    tip: "Nghe 'Did you buy...' → chốt ngay A ('Yes, right at the start of the year.'). Nhớ cặp bẫy gần âm cực hay ra: annual ↔ manual (C)."
+    tip: "Nghe 'Did you buy' → chốt ngay A ('Yes, right at the start of the year.'). Nhớ cặp bẫy gần âm cực hay ra: annual ↔ manual (C)."
   },
   {
     id: "p2_49", source: "C1-T6Q21", group: "p2_yesno", core: true, tag: "Yes/No (Would you like — Bẫy gần âm)",
@@ -788,7 +788,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "They both liked it.", vi: "Cả hai người họ đều thích nó.", trapTag: "🚫 Bẫy lặp từ 'like ↔ liked' + sai đại từ ('you' ↔ 'They')" }
     ],
     answer: "B",
-    tip: "Nghe mời 'Would you like...?' → bắt ngay 'No, in a cup, please'. Gạch A (bẫy âm 'cone ↔ phone') và C (lặp 'like ↔ liked')!"
+    tip: "Nghe mời 'Would you like?' → bắt ngay 'No, in a cup, please'. Gạch A (bẫy âm 'cone ↔ phone') và C (lặp 'like ↔ liked')!"
   },
   {
     id: "p2_50", group: "p2_yesno", core: true, tag: "Yes/No (Would you mind...?)",
@@ -814,7 +814,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "I'm hoping to practice later today.", vi: "Tôi hy vọng sẽ tập luyện vào cuối ngày hôm nay.", trapTag: "🚫 Bẫy lặp từ 'practice' + lệch mốc thời gian ('yesterday' ↔ 'later today')" }
     ],
     answer: "B",
-    tip: "Gặp phủ định 'Didn't...' → kiểm tra sự thật: KHÔNG kết thúc sớm → chọn 'No, she actually...'. Gạch A (lặp 'coach') và C (lặp 'practice')!"
+    tip: "Gặp phủ định 'Didn't' → kiểm tra sự thật: KHÔNG kết thúc sớm → chọn 'No, she actually'. Gạch A (lặp 'coach') và C (lặp 'practice')!"
   },
   {
     id: "p2_52", source: "C1-T2Q29", group: "p2_yesno", core: true, tag: "Phủ định (Isn't... — Bẫy 'ferry/fare')",
@@ -827,7 +827,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "I'm having dinner beforehand.", vi: "Tôi sẽ ăn tối trước đó.", trapTag: "🚫 Lạc đề sang lịch ăn tối cá nhân" }
     ],
     answer: "A",
-    tip: "Bỏ 'not' khỏi 'Isn't...' → hỏi phà có chạy không, chọn thẳng A ('Yes, it leaves at nine'). Gạch ngay B vì bẫy 'ferry ↔ fare'!"
+    tip: "Bỏ 'not' khỏi 'Isn't' → hỏi phà có chạy không, chọn thẳng A ('Yes, it leaves at nine'). Gạch ngay B vì bẫy 'ferry ↔ fare'!"
   },
   {
     id: "p2_53", source: "C1-T5Q26", group: "p2_yesno", core: true, tag: "Phủ định (Haven't you... — Bẫy tư duy Việt)",
@@ -840,7 +840,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Over at the main ballroom.", vi: "Ở phòng tiệc chính.", trapTag: "🚫 Nhầm sang nơi chốn (Where)" }
     ],
     answer: "B",
-    tip: "Quy tắc vàng câu hỏi phủ định 'Haven't you...?': ĐÃ LÀM = YES, CHƯA LÀM = NO! Loại A (lặp 'guests') và C (nơi chốn)."
+    tip: "Quy tắc vàng câu hỏi phủ định 'Haven't you?': ĐÃ LÀM = YES, CHƯA LÀM = NO! Loại A (lặp 'guests') và C (nơi chốn)."
   },
   {
     id: "p2_54", source: "C1-T3Q14", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., isn't it? — Bẫy kép)",
@@ -866,7 +866,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Yes, the van's arriving at six.", vi: "Vâng, xe van sẽ đến lúc sáu giờ.", trapTag: "✅ Chuẩn câu hỏi đuôi: 'Yes' + xác nhận giờ xe giao hàng đến" }
     ],
     answer: "C",
-    tip: "Câu hỏi đuôi '..., right?' → ưu tiên 'Yes/No'. Gạch ngay A (bẫy âm 'trays ↔ trains') và B (lặp 'guests')!"
+    tip: "Câu hỏi đuôi 'right?' → ưu tiên 'Yes/No'. Gạch ngay A (bẫy âm 'trays ↔ trains') và B (lặp 'guests')!"
   },
   {
     id: "p2_56", source: "C1-T1Q9", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., have you? — Bẫy gần âm)",
@@ -892,7 +892,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "The audiovisual team would know.", vi: "Nhóm nghe nhìn sẽ biết.", trapTag: "✅ Câu trả lời Vạn năng đẩy trách nhiệm ('... would know')!" }
     ],
     answer: "C",
-    tip: "Gạch ngay B vì lặp gốc từ 'recorded ↔ record' và A (nói giờ). Gặp mẫu '... would know' là chốt ngay!"
+    tip: "Gạch ngay B vì lặp gốc từ 'recorded ↔ record' và A (nói giờ). Gặp mẫu 'would know' là chốt ngay!"
   },
   // ==================== NHÓM 5: ĐỀ NGHỊ (WHY DON'T WE) & NHỜ VẢ (PLEASE) (5 CÂU THUẦN MẸO) ====================
   {
@@ -906,7 +906,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "That works for me.", vi: "Điều đó ổn với tôi.", trapTag: "✅ Chuẩn lời gợi ý: đồng ý ngay ('That works for me')!" }
     ],
     answer: "C",
-    tip: "NHỚ KỸ: 'Why don't we...' = Lời gợi ý, KHÔNG phải hỏi lý do! Gạch A ('Because' + 'share ↔ chair'), chốt ngay 'That works for me'!"
+    tip: "NHỚ KỸ: 'Why don't we' = Lời gợi ý, KHÔNG phải hỏi lý do! Gạch A ('Because' + 'share ↔ chair'), chốt ngay 'That works for me'!"
   },
   {
     id: "p2_59", source: "C1-T8Q21", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we... — Bẫy Because & Đồng âm)",
@@ -919,7 +919,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Because the tide's higher than usual.", vi: "Vì thủy triều cao hơn bình thường.", trapTag: "🚫 Bẫy kinh điển: 'Why don't we' là GỢI Ý (không phải hỏi lý do) → gạch ngay 'Because' + lặp từ 'tide'" }
     ],
     answer: "B",
-    tip: "Cực quan trọng: 'Why don't we...' là GỢI Ý, thấy 'Because' (C) là gạch ngay! Loại thêm A (đồng âm haul ↔ hall) → chốt B."
+    tip: "Cực quan trọng: 'Why don't we' là GỢI Ý, thấy 'Because' (C) là gạch ngay! Loại thêm A (đồng âm haul ↔ hall) → chốt B."
   },
   {
     id: "p2_60", source: "C1-T10Q23", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we — Đồng ý 'Sure')",
@@ -932,7 +932,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "The tomatoes and lettuce sitting over by the front table.", vi: "Cà chua và rau xà lách để ở bên bàn phía trước.", trapTag: "🚫 Nhầm sang nơi chốn (Where)" }
     ],
     answer: "A",
-    tip: "CỰC QUAN TRỌNG: 'Why don't we...' là LỜI GỢI Ý (KHÔNG gạch 'Sure' như câu Why thường!). Loại B (lặp 'left') & C → chốt A."
+    tip: "CỰC QUAN TRỌNG: 'Why don't we' là LỜI GỢI Ý (KHÔNG gạch 'Sure' như câu Why thường!). Loại B (lặp 'left') & C → chốt A."
   },
   {
     id: "p2_61", source: "C1-T1Q13", group: "p2_stmt", core: true, tag: "Yêu cầu (Please... — Bẫy gần âm)",
@@ -945,7 +945,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "It's a brand-new leaf design.", vi: "Đó là một thiết kế hình chiếc lá hoàn toàn mới.", trapTag: "🚫 Gần âm 'leave ↔ leaf'" }
     ],
     answer: "B",
-    tip: "Nghe 'Please...' (lời nhờ vả) → săn ngay 'Sure / No problem / I'll take care of...'. Gạch A ('plants/plans') và C ('leave/leaf')!"
+    tip: "Nghe 'Please' (lời nhờ vả) → săn ngay 'Sure / No problem / I'll take care of'. Gạch A ('plants/plans') và C ('leave/leaf')!"
   },
   {
     id: "p2_62", source: "C1-T7Q16", group: "p2_stmt", core: true, tag: "Yêu cầu (Please... — Nhận lời)",
