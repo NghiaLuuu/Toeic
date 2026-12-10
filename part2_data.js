@@ -102,39 +102,48 @@ const PART2_FORMULAS = [
 
 const PART2_UNIVERSAL = [
   {
-    group: "1. Chưa biết / Chưa quyết định",
+    group: "1. Đẩy sang người / bộ phận khác (Gần 100% ĐÚNG ở câu hỏi!)",
     items: [
-      { en: "I haven't heard yet.", vi: "Tôi vẫn chưa nghe nói gì." },
-      { en: "It hasn't been decided yet.", vi: "Việc đó vẫn chưa được quyết định." },
-      { en: "I'm not sure, let me check my calendar.", vi: "Tôi không chắc, để tôi xem lại lịch." },
-      { en: "I have no idea.", vi: "Tôi hoàn toàn không biết." }
+      { en: "The facilities team would know that.", vi: "Đội cơ sở vật chất sẽ biết việc đó.", kw: "would know", cue: "wút nâu — nghe '... would know' → CHỌN!" },
+      { en: "Ramon usually takes care of all that.", vi: "Ramon thường phụ trách toàn bộ việc đó.", kw: "takes care of", cue: "tâyks ke ợp — đẩy sang người phụ trách (in charge of)" },
+      { en: "You'd have to ask the attendant over there.", vi: "Bạn sẽ phải hỏi nhân viên ở đằng kia.", kw: "have to ask", cue: "háp tu át-sk — nghe 'ask + tên/chức danh' → CHỌN!" },
+      { en: "The information desk can help with that.", vi: "Quầy thông tin có thể hỗ trợ việc đó.", kw: "can help with that", cue: "ken héo uýt đát — đẩy sang quầy/phòng ban hỗ trợ" }
     ]
   },
   {
-    group: "2. Đẩy sang người khác / Nguồn tin",
+    group: "2. Để tôi kiểm tra / Tra hệ thống / Hướng dẫn (~90–100% ĐÚNG)",
     items: [
-      { en: "You'd better check with the manager.", vi: "Bạn nên hỏi lại quản lý thì hơn." },
-      { en: "Ms. Park is in charge of that.", vi: "Cô Park phụ trách việc đó." },
-      { en: "It's posted on the company website.", vi: "Thông tin đã đăng trên web công ty rồi." },
-      { en: "Check the email I sent earlier.", vi: "Xem lại email tôi gửi lúc nãy nhé." }
+      { en: "Let me check the model number first.", vi: "Để tôi kiểm tra mã số mẫu máy trước đã.", kw: "Let me check", cue: "lét mi chéc — nghe đầu câu 'Let me check / look...' → CHỌN!" },
+      { en: "I'll look it up in our system.", vi: "Tôi sẽ tra thử trên hệ thống của chúng ta.", kw: "look it up", cue: "lúc ít ắp — tra máy tính / hệ thống / tài liệu" },
+      { en: "There's a setup checklist in the staff binder.", vi: "Có danh sách kiểm tra sắp xếp trong sổ tay nhân viên.", kw: "checklist / binder", cue: "chéc-lít — chỉ chỗ xem bảng hướng dẫn / sổ tay" },
+      { en: "I'm not sure, let me check my calendar.", vi: "Tôi không chắc, để tôi xem lại lịch đã.", kw: "not sure", cue: "nót sua — chưa chắc chắn, cần xem lại lịch/email" }
     ]
   },
   {
-    group: "3. Tùy thuộc vào điều kiện",
+    group: "3. Chưa có lịch / Chưa chốt / Đang chờ (~80–100% ĐÚNG)",
     items: [
-      { en: "It depends on the weather.", vi: "Còn tùy thuộc vào thời tiết." },
-      { en: "It depends on the client's schedule.", vi: "Còn tùy lịch trình của khách hàng." },
-      { en: "It depends on our budget.", vi: "Còn tùy vào ngân sách của chúng ta." },
-      { en: "We'll have to see how the meeting goes.", vi: "Phải xem cuộc họp diễn ra thế nào đã." }
+      { en: "They haven't posted the schedule yet.", vi: "Họ vẫn chưa đăng lịch trình lên.", kw: "haven't ... yet", cue: "he-vừn ... dét — chưa công bố (nhớ gạch nếu mở bằng 'No,' ở câu Wh-)" },
+      { en: "That hasn't been settled yet.", vi: "Việc đó vẫn chưa được chốt xong.", kw: "hasn't been settled", cue: "ha-zừn bin sé-tồ — đồng nghĩa 'hasn't been decided yet'" },
+      { en: "I'm still waiting to hear back about the meeting time.", vi: "Tôi vẫn đang chờ phản hồi về giờ họp.", kw: "still waiting", cue: "stiu uây-ting — nghe chữ 'still' (waiting/replacing) đúng ~80%!" },
+      { en: "Not before the middle of next week.", vi: "Không trước giữa tuần sau được đâu.", kw: "Not before / Not until", cue: "nót bi-fo / ân-tiu — chốt mốc thời gian muộn (đúng ~78%!)" }
     ]
   },
   {
-    group: "4. Hỏi ngược lại để xác nhận (Rất hay ra đề mới)",
+    group: "4. 'Thực ra...' / Đổi lịch / Hết đồ (Bật âm cực dễ nghe — ~80%!)",
     items: [
-      { en: "Which one do you mean?", vi: "Ý bạn là cái nào cơ?" },
-      { en: "Are you sure about that?", vi: "Bạn có chắc về chuyện đó không?" },
-      { en: "Didn't you get my memo?", vi: "Bạn chưa nhận được thông báo của tôi à?" },
-      { en: "Isn't that scheduled for tomorrow?", vi: "Chẳng phải việc đó xếp lịch vào ngày mai sao?" }
+      { en: "It's actually been rescheduled for next week.", vi: "Thực ra nó đã được dời lịch sang tuần sau rồi.", kw: "actually / rescheduled", cue: "ác-chu-ơ-li — nghe chữ 'actually' ở câu hỏi đúng tới 82%!" },
+      { en: "Actually, someone bought it on Saturday.", vi: "Thực ra có người đã mua nó vào thứ Bảy rồi.", kw: "Actually", cue: "ác-chu-ơ-li — mở đầu cập nhật / đính chính tình huống" },
+      { en: "The printer's out of toner.", vi: "Máy in hết mực rồi.", kw: "out of", cue: "ao-tợp — báo hết đồ / hỏng (out of toner / stock / order)" },
+      { en: "I ended up skipping it.", vi: "Cuối cùng tôi đã bỏ lỡ buổi đó.", kw: "ended up", cue: "en-địt ắp — trả lời gián tiếp cho câu hỏi cảm nhận / sự kiện" }
+    ]
+  },
+  {
+    group: "5. Tùy điều kiện / Hỏi ngược & Đề xuất (Đặc sản đề mới)",
+    items: [
+      { en: "It depends on our budget.", vi: "Còn tùy thuộc vào ngân sách của chúng ta.", kw: "depends on", cue: "đi-pen-dz on — tùy ngân sách / lịch trình / thời tiết" },
+      { en: "Why don't we go with the grilled chicken?", vi: "Sao chúng ta không chọn món gà nướng nhỉ?", kw: "Why don't we", cue: "oai đôn uy — đề xuất ngược lại khi bị hỏi Which / What" },
+      { en: "Of course, which day works better?", vi: "Tất nhiên rồi, ngày nào thuận tiện hơn?", kw: "which ... works better", cue: "uých ... wớks bé-tơ — đồng ý kèm hỏi lại chốt lịch" },
+      { en: "Didn't you get my memo?", vi: "Bạn chưa nhận được thông báo của tôi à?", kw: "Didn't you / Isn't that", cue: "đí-đừn diu — hỏi ngược lại để xác nhận (hoặc Which one?)" }
     ]
   }
 ];

@@ -3227,11 +3227,10 @@
       <div id="p2GuideView" style="display:none; flex-direction:column; gap:16px;">
         <div class="p1-panel">
           <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
-            🛟 Kho 16 Câu trả lời "Vạn năng" (Cứu cánh khi nghe không rõ — tỷ lệ đúng 70–80%)
+            🛟 Kho 20 Câu "Vạn năng" & Keyword bắt âm chốt nhanh (Đúng 80–100% ở câu hỏi!)
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted);">
-            Bấm trực tiếp vào từng câu để nghe 🇺🇸 US / 🇬🇧 UK cho quen tai (chỉ dùng khi 2 đáp án kia không trả lời
-            thẳng rõ ràng).
+            Không cần nghe hiểu hết cả câu — chỉ cần tai bắt trúng <strong>🔑 Keyword màu xanh</strong> (bấm 🇺🇸 / 🇬🇧 để nghe quen âm). <strong>⚠️ Lưu ý:</strong> Chỉ áp dụng khi đề là <strong>CÂU HỎI thật</strong> (không dùng mẹo <em>Check with / website</em> cho câu trần thuật kể chuyện!).
           </div>
           <div class="p2-guide-grid" id="p2UniversalGrid"></div>
         </div>
@@ -7377,7 +7376,7 @@
     }
 
     function renderPart2Guide() {
-      // 1. Kho 16 câu vạn năng
+      // 1. Kho 20 câu vạn năng & keyword bắt âm chuẩn ETS / Study4
       const univEl = document.getElementById('p2UniversalGrid');
       if (univEl && window.PART2_UNIVERSAL) {
         univEl.innerHTML = window.PART2_UNIVERSAL.map(g => `
@@ -7386,10 +7385,12 @@
             ${g.items.map(it => {
           const safeJs = it.en.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
           return `
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:7px 9px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-                  <div>
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
+                  <div style="display:flex; flex-direction:column; gap:3px;">
+                    ${it.kw ? `<div><span class="th-chip" style="font-size:0.74rem; padding:1px 7px;">🔑 ${escapeHtml(it.kw)}</span></div>` : ''}
                     <div style="font-size:0.86rem; font-weight:700; color:var(--text-main);">"${escapeHtml(it.en)}"</div>
                     <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(it.vi)}</div>
+                    ${it.cue ? `<div style="font-size:0.75rem; color:var(--accent); font-weight:600;">👂 ${escapeHtml(it.cue)}</div>` : ''}
                   </div>
                   <div class="p1-speak-pair">
                     <button type="button" class="p1-mini-btn" onclick="speakP2Snippet('${safeJs}', 'US')" title="Nghe giọng Mỹ">🇺🇸</button>
