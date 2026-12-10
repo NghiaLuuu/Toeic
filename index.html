@@ -2614,7 +2614,7 @@
         <div class="p1-top-bar">
           <div>
             <div style="font-size:1.08rem; font-weight:800; color:var(--text-main);">
-              🎧 Từ vựng & Luyện nghe TOEIC Part 1 (2 giọng US 🇺🇸 / UK 🇬🇧)
+              🎧 Từ vựng & Luyện nghe TOEIC Part 1 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
               Mặc định hiện <strong>🔥 Lõi 450+</strong> • Nghe nối âm V3 • Luyện bẫy being vs tĩnh
@@ -2660,10 +2660,10 @@
         <!-- Audio Engine Status & Speed Bar -->
         <div class="p1-audio-bar">
           <div class="p1-voice-info">
-            <span id="p1VoiceStatus">🔊 Đang tải giọng đọc US / UK / VI...</span>
-            <button type="button" class="p1-mini-btn" id="btnP1UkGender" onclick="toggleP1UkVoice()"
-              title="Đổi giọng Anh-Anh (Nam / Nữ nếu có)">
-              🇬🇧 Đổi giọng UK
+            <span id="p1VoiceStatus">🔊 Đang tải bộ đa giọng ETS (US / UK / AU / CA / VI)...</span>
+            <button type="button" class="p1-mini-btn" id="btnP1TestRandomVoice" onclick="testEtsRandomVoice()"
+              title="Nghe thử 1 giọng ngẫu nhiên trong bộ đa giọng ETS (Mỹ / Anh / Úc / Canada)">
+              🔀 Thử đa giọng ETS
             </button>
             <button type="button" class="p1-mini-btn" id="btnP1TestVi" onclick="testP1ViVoice()"
               title="Nghe thử giọng tiếng Việt chuẩn">
@@ -2704,7 +2704,7 @@
               </button>
               <button type="button" class="btn" id="btnP1ShadowPlay" onclick="toggleP1Shadowing()"
                 style="padding:6px 13px; font-size:0.82rem;">
-                ▶ Shadowing (US → UK)
+                ▶ Shadowing (Đa giọng ETS)
               </button>
             </div>
           </div>
@@ -2716,7 +2716,7 @@
               <strong style="color:var(--text-main);">🎧 Tùy chọn nghe thụ động A–Z:</strong>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP1PassiveUK" checked style="accent-color:var(--accent);" />
-                <span>🇬🇧 Câu nhanh dùng giọng UK</span>
+                <span>🔀 Đa giọng ngẫu nhiên (US / UK / AU / CA)</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP1PassiveTrap" style="accent-color:var(--accent);" />
@@ -2780,11 +2780,11 @@
               🖼️ Giả sử bức tranh <strong>KHÔNG CÓ NGƯỜI</strong> — nghe băng và quyết định trong 2 giây!
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP1Being('US', p1Speed)">🔊 Nghe giọng Mỹ
-                (🇺🇸 US)</button>
-              <button type="button" class="btn" onclick="replayP1Being('UK', p1Speed)">🔊 Nghe giọng Anh (🇬🇧
-                UK)</button>
-              <button type="button" class="btn" onclick="replayP1Being(p1BeingAccent, 0.78)">🐢 Nghe chậm 0.78x</button>
+              <button type="button" class="btn btn-primary" onclick="replayP1Being('mix', p1Speed)">🔀 Nghe giọng khác</button>
+              <button type="button" class="btn" onclick="replayP1Being('US', p1Speed)">🇺🇸 Mỹ (US)</button>
+              <button type="button" class="btn" onclick="replayP1Being('UK', p1Speed)">🇬🇧 Anh (UK)</button>
+              <button type="button" class="btn" onclick="replayP1Being('AU', p1Speed)">🇦🇺 Úc (AU)</button>
+              <button type="button" class="btn" onclick="replayP1Being(p1BeingSpeaker || p1BeingAccent, 0.78)">🐢 Nghe chậm 0.78x</button>
             </div>
           </div>
 
@@ -2834,12 +2834,11 @@
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Giọng đọc:</span>
-              <button type="button" class="p1-pill active" id="p1QAccMix" onclick="setP1QuizAccent('mix')">🔀 Trộn US &
-                UK</button>
-              <button type="button" class="p1-pill" id="p1QAccUS" onclick="setP1QuizAccent('US')">🇺🇸 Chỉ Mỹ
-                (US)</button>
-              <button type="button" class="p1-pill" id="p1QAccUK" onclick="setP1QuizAccent('UK')">🇬🇧 Chỉ Anh
-                (UK)</button>
+              <button type="button" class="p1-pill active" id="p1QAccMix" onclick="setP1QuizAccent('mix')">🔀 Đa giọng
+                ETS</button>
+              <button type="button" class="p1-pill" id="p1QAccUS" onclick="setP1QuizAccent('US')">🇺🇸 Mỹ (US)</button>
+              <button type="button" class="p1-pill" id="p1QAccUK" onclick="setP1QuizAccent('UK')">🇬🇧 Anh (UK)</button>
+              <button type="button" class="p1-pill" id="p1QAccAU" onclick="setP1QuizAccent('AU')">🇦🇺 Úc (AU)</button>
               <button type="button" class="p1-pill active" id="p1QTierCore" onclick="toggleP1QuizTier()">🔥 Chỉ Lõi
                 450+</button>
             </div>
@@ -2867,11 +2866,11 @@
                 lõi</strong>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP1Quiz('US', p1Speed)">🔊 Nghe giọng Mỹ (🇺🇸
-                US)</button>
-              <button type="button" class="btn" onclick="replayP1Quiz('UK', p1Speed)">🔊 Nghe giọng Anh (🇬🇧
-                UK)</button>
-              <button type="button" class="btn" onclick="replayP1Quiz(p1QuizCurrentAccent, 0.78)">🐢 Nghe chậm
+              <button type="button" class="btn btn-primary" onclick="replayP1Quiz('mix', p1Speed)">🔀 Đổi giọng ngẫu nhiên</button>
+              <button type="button" class="btn" onclick="replayP1Quiz('US', p1Speed)">🇺🇸 Mỹ (US)</button>
+              <button type="button" class="btn" onclick="replayP1Quiz('UK', p1Speed)">🇬🇧 Anh (UK)</button>
+              <button type="button" class="btn" onclick="replayP1Quiz('AU', p1Speed)">🇦🇺 Úc (AU)</button>
+              <button type="button" class="btn" onclick="replayP1Quiz(p1QuizCurrentSpeaker || p1QuizCurrentAccent, 0.78)">🐢 Nghe chậm
                 0.78x</button>
             </div>
           </div>
@@ -2920,7 +2919,7 @@
         <div class="p1-top-bar">
           <div>
             <div style="font-size:1.08rem; font-weight:800; color:var(--text-main);">
-              🎧 Luyện nghe & Phản xạ TOEIC Part 2 (Q → A / B / C • 2 giọng US 🇺🇸 / UK 🇬🇧)
+              🎧 Luyện nghe & Phản xạ TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
               Bắt dính <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No</strong> trong 1 giây • Né bẫy lặp từ, đa nghĩa
@@ -2965,10 +2964,13 @@
         <div class="p1-audio-bar">
           <div class="p1-voice-info">
             <span style="font-weight:700; color:var(--text-main);">Giọng đọc Part 2:</span>
-            <button type="button" class="p1-pill active" id="p2AccMix" onclick="setP2Accent('mix')">🔀 Trộn US &
-              UK</button>
+            <button type="button" class="p1-pill active" id="p2AccMix" onclick="setP2Accent('mix')">🔀 Đa giọng ETS
+              (US/UK/AU/CA)</button>
             <button type="button" class="p1-pill" id="p2AccUS" onclick="setP2Accent('US')">🇺🇸 Mỹ (US)</button>
             <button type="button" class="p1-pill" id="p2AccUK" onclick="setP2Accent('UK')">🇬🇧 Anh (UK)</button>
+            <button type="button" class="p1-pill" id="p2AccAU" onclick="setP2Accent('AU')">🇦🇺 Úc (AU)</button>
+            <button type="button" class="p1-mini-btn" onclick="testEtsRandomVoice()" title="Nghe thử 1 giọng ngẫu nhiên trong bộ đa giọng ETS">🎲
+              Thử đa giọng</button>
             <button type="button" class="p1-mini-btn" onclick="testP1ViVoice()" title="Nghe thử giọng tiếng Việt">🇻🇳
               Thử giọng Việt</button>
           </div>
@@ -3160,7 +3162,7 @@
             </div>
             <button type="button" class="btn btn-primary" id="btnP2PassivePlay" onclick="toggleP2PassiveRun()"
               style="padding:7px 14px; font-size:0.84rem;">
-              🎙️ Bắt đầu Podcast tự giải đề (Chạy 1 → hết)
+              🎙️ Bắt đầu Podcast tự giải đề (Ngẫu nhiên đủ 100%)
             </button>
           </div>
 
@@ -3170,6 +3172,12 @@
                 (50 câu)</button>
               <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (60
                 câu)</button>
+              <button type="button" class="p1-pill active" id="p2PasOrdRandom" onclick="setP2PassiveOrder('random')"
+                title="Xáo trộn ngẫu nhiên toàn bộ câu, tránh 2 câu cùng loại đứng liền nhau">🔀 Ngẫu nhiên</button>
+              <button type="button" class="p1-pill" id="p2PasOrdSeq" onclick="setP2PassiveOrder('seq')"
+                title="Chạy theo thứ tự từng nhóm Wh-, How, Choice...">📋 Theo nhóm</button>
+              <button type="button" class="p1-mini-btn" id="btnP2PasReshuffle" onclick="reshuffleP2PassiveList()"
+                title="Trộn lại thứ tự ngẫu nhiên mới ngay lập tức">↻ Trộn mới</button>
               <button type="button" class="btn" id="btnP2PasMask" onclick="toggleP2PassiveMask()"
                 style="padding:5px 11px; font-size:0.8rem;">👁 Đang hiện chữ</button>
             </div>
@@ -3184,12 +3192,12 @@
 
           <div
             style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted); padding:7px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast: Số câu → Q → A/B/C → Chờ 3s
+            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast: Ngẫu nhiên không trùng dạng • Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ 3s
               → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai</strong>
             <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; width:100%;">
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasUK" checked style="accent-color:var(--accent);" />
-                <span>🇬🇧 Giọng UK cho đáp án</span>
+                <span>🔀 Đổi đa giọng ngẫu nhiên (Q & A/B/C khác giọng chuẩn ETS)</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasTraps">
                 <input type="checkbox" id="chkP2PasTraps" checked style="accent-color:var(--accent);" />
@@ -3626,6 +3634,39 @@
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       return arr;
+    }
+
+    // Xáo trộn ngẫu nhiên 100% phần tử nhưng tránh 2 câu cùng loại/nhóm đứng liền nhau (chuẩn cảm giác đề thi thật)
+    function shuffleNoAdjacentGroup(items, keyFn = x => x.group) {
+      const pool = shuffleArray(items);
+      if (pool.length <= 2) return pool;
+      const buckets = new Map();
+      pool.forEach(item => {
+        const k = keyFn(item) || '_';
+        if (!buckets.has(k)) buckets.set(k, []);
+        buckets.get(k).push(item);
+      });
+      if (buckets.size <= 1) return pool;
+
+      const result = [];
+      let lastKey = null;
+      while (result.length < pool.length) {
+        const remaining = pool.length - result.length;
+        let candidates = [...buckets.entries()].filter(([k, arr]) => arr.length > 0 && k !== lastKey);
+        if (candidates.length === 0) {
+          candidates = [...buckets.entries()].filter(([, arr]) => arr.length > 0);
+        }
+        candidates.sort((a, b) => b[1].length - a[1].length);
+        const maxLen = candidates[0][1].length;
+        // Bảo đảm toán học 0% trùng nhóm liền kề: khi 1 nhóm chiếm ≥ nửa số còn lại thì bắt buộc rút nhóm lớn nhất; ngược lại rút ngẫu nhiên tự do!
+        const topPool = (maxLen * 2 >= remaining)
+          ? candidates.filter(([, arr]) => arr.length === maxLen)
+          : candidates;
+        const [pickedKey, pickedArr] = topPool[Math.floor(Math.random() * topPool.length)];
+        result.push(pickedArr.pop());
+        lastKey = pickedKey;
+      }
+      return result;
     }
 
     let selectedGroups = new Set();
@@ -4331,7 +4372,7 @@
             const beingDone = document.getElementById('p1BeingSummary')?.style.display === 'flex';
             if (beingDone) return;
             if (e.key.toLowerCase() === 'r') {
-              replayP1Being(p1BeingAccent, p1Speed);
+              replayP1Being(p1BeingSpeaker || p1BeingAccent, p1Speed);
               return;
             }
             if (!p1BeingAnswered) {
@@ -4347,7 +4388,7 @@
             const quizDone = document.getElementById('p1QuizSummary')?.style.display === 'flex';
             if (quizDone) return;
             if (e.key.toLowerCase() === 'r') {
-              replayP1Quiz(p1QuizCurrentAccent, p1Speed);
+              replayP1Quiz(p1QuizCurrentSpeaker || p1QuizCurrentAccent, p1Speed);
               return;
             }
             if (!p1QuizAnswered) {
@@ -4847,9 +4888,21 @@
     let p1Starred = new Set();
     let p1UkVoiceIndex = 0;
 
-    // Dual-accent Google US & UK + Vietnamese Voice Engine (anti-GC ref + timeout cleanup)
+    // Multi-Accent ETS Voice Engine (US / UK / AU / CA + All Device Voices + Google Online MP3 Fallback + VI)
+    const ETS_ACCENT_META = {
+      US: { code: 'US', flag: '🇺🇸', name: 'Mỹ (US)', short: '🇺🇸 US', lang: 'en-US', gtts: 'en-US' },
+      UK: { code: 'UK', flag: '🇬🇧', name: 'Anh (UK)', short: '🇬🇧 UK', lang: 'en-GB', gtts: 'en-GB' },
+      AU: { code: 'AU', flag: '🇦🇺', name: 'Úc (AU)', short: '🇦🇺 AU', lang: 'en-AU', gtts: 'en-AU' },
+      CA: { code: 'CA', flag: '🇨🇦', name: 'Canada (CA)', short: '🇨🇦 CA', lang: 'en-CA', gtts: 'en-US' }
+    };
+    const ETS_NOVELTY_VOICE_RE = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Hysterical|Jester|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+    const ETS_VOICE_PRIORITY_RE = /Google|Natural|Neural|Online|Enhanced|Premium|Siri|Aria|Guy|Jenny|Andrew|Ava|Sonia|Ryan|Libby|Natasha|William|Clara|Liam|Samantha|Daniel|Karen/i;
+
     let p1VoiceUS = null;
     let p1VoicesUK = [];
+    let p1VoicePools = { US: [], UK: [], AU: [], CA: [] };
+    let p1AllEnSpeakers = [];
+    let p1LastSpeakerKey = null;
     let p1VoiceVI = null;
     let p1ShadowActive = false;
     let p1PassiveActive = false;
@@ -4866,6 +4919,7 @@
     let p1BeingPool = [];
     let p1BeingIdx = 0;
     let p1BeingAccent = 'US';
+    let p1BeingSpeaker = null;
     let p1BeingAnswered = false;
     let p1BeingCorrect = 0;
     let p1BeingWrong = 0;
@@ -4874,8 +4928,9 @@
     // Part 1 Listening Quiz State
     let p1QuizGroup = 'all';
     let p1QuizCoreOnly = true;
-    let p1QuizAccentPref = 'mix'; // 'mix' | 'US' | 'UK'
+    let p1QuizAccentPref = 'mix'; // 'mix' | 'US' | 'UK' | 'AU'
     let p1QuizCurrentAccent = 'US';
+    let p1QuizCurrentSpeaker = null;
     let p1QuizPool = [];
     let p1QuizIndex = 0;
     let p1QuizOptionsList = [];
@@ -4919,26 +4974,188 @@
       } catch (e) { }
     }
 
+    function sortVoicesByQuality(list) {
+      return [...list].sort((a, b) => {
+        const qa = ETS_VOICE_PRIORITY_RE.test(a.name) ? 0 : 1;
+        const qb = ETS_VOICE_PRIORITY_RE.test(b.name) ? 0 : 1;
+        if (qa !== qb) return qa - qb;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function shortVoiceName(name) {
+      return String(name || '')
+        .replace(/Microsoft\s+/i, '')
+        .replace(/Google\s+/i, 'Google ')
+        .replace(/\s+Online\s*\(Natural\)/i, '')
+        .replace(/\s*-\s*English\s*\([^)]+\)/i, '')
+        .replace(/\s*\([^)]+\)/g, '')
+        .trim()
+        .slice(0, 22);
+    }
+
+    function buildEtsSpeakerCatalog() {
+      const speakers = [];
+      const addAccentSpeakers = (accCode, voiceList) => {
+        const meta = ETS_ACCENT_META[accCode];
+        if (!meta) return;
+        const cleanList = voiceList.slice(0, 8);
+        if (cleanList.length > 0) {
+          cleanList.forEach((v, i) => {
+            speakers.push({
+              key: `${accCode}:native:${v.name}`,
+              accent: accCode,
+              voice: v,
+              useGoogleTTS: false,
+              gttsLang: meta.gtts,
+              pitch: 1.0,
+              rateJitter: 1.0,
+              badge: `${meta.flag} ${meta.code} • ${shortVoiceName(v.name)}`
+            });
+          });
+          // Nếu máy chỉ có đúng 1 giọng cho accent này → tạo thêm 2 biến thể cao độ trầm/thanh nhẹ cho đa dạng tự nhiên
+          if (cleanList.length === 1) {
+            const v0 = cleanList[0];
+            speakers.push({
+              key: `${accCode}:varLow:${v0.name}`,
+              accent: accCode,
+              voice: v0,
+              useGoogleTTS: false,
+              gttsLang: meta.gtts,
+              pitch: 0.90,
+              rateJitter: 0.97,
+              badge: `${meta.flag} ${meta.code} • Giọng trầm`
+            });
+            speakers.push({
+              key: `${accCode}:varHigh:${v0.name}`,
+              accent: accCode,
+              voice: v0,
+              useGoogleTTS: false,
+              gttsLang: meta.gtts,
+              pitch: 1.08,
+              rateJitter: 1.03,
+              badge: `${meta.flag} ${meta.code} • Giọng thanh`
+            });
+          }
+        }
+        // Luôn bổ sung Google Online MP3 cho US / UK / AU để máy ít giọng (Android/Windows Chrome) vẫn có ĐỦ giọng Mỹ + Anh + Úc chuẩn!
+        if (accCode === 'AU' && cleanList.length === 0) {
+          speakers.push({
+            key: `AU:gtts:en-AU`,
+            accent: 'AU',
+            voice: null,
+            useGoogleTTS: true,
+            gttsLang: 'en-AU',
+            pitch: 1.0,
+            rateJitter: 1.0,
+            badge: '🇦🇺 AU • Google Úc'
+          });
+        } else if (accCode === 'UK' && cleanList.length === 0) {
+          speakers.push({
+            key: `UK:gtts:en-GB`,
+            accent: 'UK',
+            voice: null,
+            useGoogleTTS: true,
+            gttsLang: 'en-GB',
+            pitch: 1.0,
+            rateJitter: 1.0,
+            badge: '🇬🇧 UK • Google Anh'
+          });
+        } else if (accCode === 'US' && cleanList.length === 0) {
+          speakers.push({
+            key: `US:gtts:en-US`,
+            accent: 'US',
+            voice: null,
+            useGoogleTTS: true,
+            gttsLang: 'en-US',
+            pitch: 1.0,
+            rateJitter: 1.0,
+            badge: '🇺🇸 US • Google Mỹ'
+          });
+        }
+      };
+
+      addAccentSpeakers('US', p1VoicePools.US);
+      addAccentSpeakers('UK', p1VoicePools.UK);
+      addAccentSpeakers('AU', p1VoicePools.AU);
+      addAccentSpeakers('CA', p1VoicePools.CA);
+
+      // Nếu thiết bị có ít tổng giọng (< 4 giọng thật), bổ sung thêm Google AU & UK Online MP3 vào pool trộn cho phong phú
+      if (!speakers.some(s => s.key === 'AU:gtts:en-AU') && p1VoicePools.AU.length === 0) {
+        speakers.push({
+          key: 'AU:gtts:en-AU',
+          accent: 'AU',
+          voice: null,
+          useGoogleTTS: true,
+          gttsLang: 'en-AU',
+          pitch: 1.0,
+          rateJitter: 1.0,
+          badge: '🇦🇺 AU • Google Úc'
+        });
+      }
+      p1AllEnSpeakers = speakers;
+    }
+
+    function pickEtsSpeaker(preferredAccent = 'mix', opts = {}) {
+      if (p1AllEnSpeakers.length === 0) buildEtsSpeakerCatalog();
+      const excludeKey = opts.excludeKey || p1LastSpeakerKey;
+      const excludeAccent = opts.excludeAccent || null;
+
+      let pool = [];
+      if (preferredAccent && preferredAccent !== 'mix' && preferredAccent !== 'RANDOM') {
+        pool = p1AllEnSpeakers.filter(s => s.accent === preferredAccent);
+        if (pool.length === 0) {
+          const meta = ETS_ACCENT_META[preferredAccent] || ETS_ACCENT_META.US;
+          return {
+            key: `${meta.code}:gtts:${meta.gtts}`,
+            accent: meta.code,
+            voice: null,
+            useGoogleTTS: true,
+            gttsLang: meta.gtts,
+            pitch: 1.0,
+            rateJitter: 1.0,
+            badge: `${meta.flag} ${meta.code} • Google Online`
+          };
+        }
+      } else {
+        // Chọn ngẫu nhiên chuẩn tỷ lệ đa giọng ETS: US / UK / AU / CA, ưu tiên KHÁC accent & KHÁC giọng người vừa đọc
+        const availableAccents = ['US', 'UK', 'AU', 'CA'].filter(a => p1AllEnSpeakers.some(s => s.accent === a));
+        let accentChoices = excludeAccent
+          ? availableAccents.filter(a => a !== excludeAccent)
+          : availableAccents;
+        if (accentChoices.length === 0) accentChoices = availableAccents;
+        const chosenAccent = accentChoices[Math.floor(Math.random() * accentChoices.length)] || 'US';
+        pool = p1AllEnSpeakers.filter(s => s.accent === chosenAccent);
+      }
+
+      let filtered = excludeKey ? pool.filter(s => s.key !== excludeKey) : pool;
+      if (filtered.length === 0) filtered = pool;
+      const picked = filtered[Math.floor(Math.random() * filtered.length)] || p1AllEnSpeakers[0];
+      if (picked) p1LastSpeakerKey = picked.key;
+      return picked;
+    }
+
     function loadP1Voices() {
-      if (!('speechSynthesis' in window)) {
-        const st = document.getElementById('p1VoiceStatus');
-        if (st) st.textContent = '⚠️ Trình duyệt không hỗ trợ đọc giọng nói (SpeechSynthesis).';
+      if (!window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') {
+        buildEtsSpeakerCatalog();
+        updateP1VoiceStatusBadge();
         return;
       }
       const voices = window.speechSynthesis.getVoices() || [];
-      if (voices.length === 0) return;
+      if (voices.length === 0) {
+        buildEtsSpeakerCatalog();
+        return;
+      }
 
-      const usVoices = voices.filter(v => /^en[-_]US/i.test(v.lang));
-      p1VoiceUS =
-        usVoices.find(v => /Google US English/i.test(v.name)) ||
-        usVoices.find(v => /Google/i.test(v.name)) ||
-        usVoices.find(v => /Natural|Aria|Jenny|Guy|Andrew|Ava/i.test(v.name)) ||
-        usVoices[0] || null;
+      const cleanEn = voices.filter(v => /^en[-_]/i.test(v.lang) && !ETS_NOVELTY_VOICE_RE.test(v.name));
+      const usVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_]US/i.test(v.lang)));
+      const gbVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_](GB|IE|ZA)/i.test(v.lang)));
+      const auVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_](AU|NZ)/i.test(v.lang)));
+      const caVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_]CA/i.test(v.lang)));
 
-      const gbVoices = voices.filter(v => /^en[-_]GB/i.test(v.lang));
-      const googleUk = gbVoices.filter(v => /Google UK English/i.test(v.name));
-      const naturalUk = gbVoices.filter(v => /Natural|Sonia|Ryan|Libby/i.test(v.name));
-      p1VoicesUK = googleUk.length > 0 ? googleUk : (naturalUk.length > 0 ? naturalUk : gbVoices);
+      p1VoicePools = { US: usVoices, UK: gbVoices, AU: auVoices, CA: caVoices };
+      p1VoiceUS = usVoices[0] || null;
+      p1VoicesUK = gbVoices;
       if (p1UkVoiceIndex >= p1VoicesUK.length) p1UkVoiceIndex = 0;
 
       const viVoices = voices.filter(v => /^vi([-_]|$)/i.test(v.lang));
@@ -4947,22 +5164,52 @@
         viVoices.find(v => /Natural|HoaiMy|NamMinh|An/i.test(v.name)) ||
         viVoices[0] || null;
 
+      buildEtsSpeakerCatalog();
       updateP1VoiceStatusBadge();
     }
 
     function updateP1VoiceStatusBadge() {
       const st = document.getElementById('p1VoiceStatus');
-      const ukBtn = document.getElementById('btnP1UkGender');
-      const usName = p1VoiceUS ? p1VoiceUS.name : 'Google US (Online MP3)';
-      const ukVoice = p1VoicesUK[p1UkVoiceIndex];
-      const ukName = ukVoice ? ukVoice.name : 'Google UK (Online MP3)';
-      const viName = p1VoiceVI ? p1VoiceVI.name : 'Google Tiếng Việt (Online MP3)';
+      if (p1AllEnSpeakers.length === 0) buildEtsSpeakerCatalog();
+      const usCnt = p1VoicePools.US.length;
+      const ukCnt = p1VoicePools.UK.length;
+      const auCnt = p1VoicePools.AU.length;
+      const caCnt = p1VoicePools.CA.length;
+      const totalUnique = p1AllEnSpeakers.length;
+      const parts = [
+        `🇺🇸 US (${usCnt > 0 ? usCnt : 'Online'})`,
+        `🇬🇧 UK (${ukCnt > 0 ? ukCnt : 'Online'})`,
+        `🇦🇺 AU (${auCnt > 0 ? auCnt : 'Online'})`
+      ];
+      if (caCnt > 0) parts.push(`🇨🇦 CA (${caCnt})`);
+      const viName = p1VoiceVI ? shortVoiceName(p1VoiceVI.name) : 'Google Online';
       if (st) {
-        st.innerHTML = `🔊 <strong>US:</strong> ${escapeHtml(usName)} &nbsp;•&nbsp; <strong>UK:</strong> ${escapeHtml(ukName)} &nbsp;•&nbsp; <strong>VI:</strong> ${escapeHtml(viName)}`;
+        st.innerHTML = `🔊 <strong>Đa giọng ETS (${totalUnique} hồ sơ):</strong> ${parts.join(' • ')} • 🇻🇳 VI (${escapeHtml(viName)})`;
       }
-      if (ukBtn) {
-        ukBtn.style.display = p1VoicesUK.length > 1 ? 'inline-block' : 'none';
+    }
+
+    function testEtsRandomVoice() {
+      stopP1Audio();
+      if (typeof stopP2Audio === 'function') stopP2Audio();
+      const sp = pickEtsSpeaker('mix');
+      const samples = [
+        'Where did you put the floor plans for the client meeting?',
+        'Several boxes have been stacked along the hallway.',
+        'When will the main conference room reopen for training?',
+        'A woman is leaning over the counter to review a document.'
+      ];
+      const line = samples[Math.floor(Math.random() * samples.length)];
+      const baseRate = (currentPart === 2) ? p2Speed : p1Speed;
+      const st = document.getElementById('p1VoiceStatus');
+      if (st && currentPart === 1) {
+        st.innerHTML = `🎲 <strong>Đang thử:</strong> ${escapeHtml(sp.badge)}`;
+        setTimeout(updateP1VoiceStatusBadge, 4000);
       }
+      const p2Badge = document.getElementById('p2AccentBadge');
+      if (p2Badge && currentPart === 2) {
+        p2Badge.textContent = `🎲 Thử: ${sp.badge}`;
+      }
+      speakP1Text(line, sp, baseRate);
     }
 
     function testP1ViVoice() {
@@ -5082,15 +5329,7 @@
       playChunk(false);
     }
 
-    function toggleP1UkVoice() {
-      if (p1VoicesUK.length <= 1) return;
-      stopP1Audio();
-      p1UkVoiceIndex = (p1UkVoiceIndex + 1) % p1VoicesUK.length;
-      updateP1VoiceStatusBadge();
-      speakP1Text('Chairs have been arranged in rows.', 'UK', p1Speed);
-    }
-
-    function speakP1Text(text, accent = 'US', rate = p1Speed, onEnd = null) {
+    function speakP1Text(text, accentOrSpeaker = 'US', rate = p1Speed, onEnd = null) {
       if (!text) {
         if (onEnd) onEnd();
         return;
@@ -5104,24 +5343,45 @@
       window._p1ActiveUtterance = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      // Với Tiếng Việt: CHỈ dùng SpeechSynthesis khi máy THẬT SỰ có giọng vi-VN (VD: Edge HoaiMy/NamMinh).
-      // Nếu máy KHÔNG có giọng vi-VN (như Chrome trên Windows) → dùng Google Tiếng Việt Online MP3 để KHÔNG BAO GIỜ bị đọc giọng tiếng Anh!
-      if (accent === 'VI' && !p1VoiceVI) {
-        speakViaGoogleTTS(text, 'vi', rate, onEnd);
-        return;
-      }
-      if (accent === 'UK' && p1VoicesUK.length === 0) {
-        speakViaGoogleTTS(text, 'en-GB', rate, onEnd);
-        return;
-      }
-      if (accent === 'US' && !p1VoiceUS) {
-        speakViaGoogleTTS(text, 'en-US', rate, onEnd);
+      // Tiếng Việt: CHỈ dùng SpeechSynthesis khi máy THẬT SỰ có giọng vi-VN; ngược lại dùng Google Tiếng Việt Online MP3
+      if (accentOrSpeaker === 'VI') {
+        if (!p1VoiceVI || !('speechSynthesis' in window)) {
+          speakViaGoogleTTS(text, 'vi', rate, onEnd);
+          return;
+        }
+        p1SpeakTimer = setTimeout(() => {
+          p1SpeakTimer = null;
+          const utter = new SpeechSynthesisUtterance(text);
+          window._p1ActiveUtterance = utter;
+          utter.lang = 'vi-VN';
+          utter.voice = p1VoiceVI;
+          utter.rate = rate;
+          utter.pitch = 1.0;
+          utter.onend = () => {
+            if (window._p1ActiveUtterance !== utter) return;
+            window._p1ActiveUtterance = null;
+            if (onEnd) onEnd();
+          };
+          utter.onerror = () => {
+            if (window._p1ActiveUtterance !== utter) return;
+            window._p1ActiveUtterance = null;
+            if (onEnd) onEnd();
+          };
+          window.speechSynthesis.speak(utter);
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        }, 40);
         return;
       }
 
-      if (!('speechSynthesis' in window)) {
-        const langCode = accent === 'VI' ? 'vi' : (accent === 'UK' ? 'en-GB' : 'en-US');
-        speakViaGoogleTTS(text, langCode, rate, onEnd);
+      // Tiếng Anh: chấp nhận cả speaker object (từ pickEtsSpeaker) hoặc mã accent ('US' | 'UK' | 'AU' | 'CA' | 'mix')
+      const speaker = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
+        ? accentOrSpeaker
+        : pickEtsSpeaker(accentOrSpeaker || 'mix');
+
+      const effectiveRate = Math.max(0.65, Math.min((rate || 1.0) * (speaker.rateJitter || 1.0), 1.55));
+      if (speaker.useGoogleTTS || !speaker.voice || !('speechSynthesis' in window)) {
+        const gttsLang = speaker.gttsLang || (ETS_ACCENT_META[speaker.accent]?.gtts) || 'en-US';
+        speakViaGoogleTTS(text, gttsLang, effectiveRate, onEnd);
         return;
       }
 
@@ -5130,19 +5390,10 @@
         const utter = new SpeechSynthesisUtterance(text);
         // Giữ tham chiếu toàn cục chống Chromium GC làm treo onend khi Shadowing
         window._p1ActiveUtterance = utter;
-        utter.rate = rate;
-        utter.pitch = 1.0;
-        if (accent === 'UK') {
-          utter.lang = 'en-GB';
-          const ukVoice = p1VoicesUK[p1UkVoiceIndex];
-          if (ukVoice) utter.voice = ukVoice;
-        } else if (accent === 'VI') {
-          utter.lang = 'vi-VN';
-          if (p1VoiceVI) utter.voice = p1VoiceVI;
-        } else {
-          utter.lang = 'en-US';
-          if (p1VoiceUS) utter.voice = p1VoiceUS;
-        }
+        utter.rate = effectiveRate;
+        utter.pitch = speaker.pitch || 1.0;
+        utter.voice = speaker.voice;
+        utter.lang = speaker.voice.lang || (ETS_ACCENT_META[speaker.accent]?.lang) || 'en-US';
         utter.onend = () => {
           if (window._p1ActiveUtterance !== utter) return;
           window._p1ActiveUtterance = null;
@@ -5178,7 +5429,7 @@
       highlightP1PlayingCard(null);
       const btnShadow = document.getElementById('btnP1ShadowPlay');
       if (btnShadow) {
-        btnShadow.textContent = '▶ Shadowing (US → UK)';
+        btnShadow.textContent = '▶ Shadowing (Đa giọng ETS)';
       }
       const btnPassive = document.getElementById('btnP1PassivePlay');
       if (btnPassive) {
@@ -5601,14 +5852,16 @@
           const p = pairs[pIdx];
           const exEn = p.ex || item.example;
           const tag = pairs.length > 1 ? ` [${pIdx + 1}/${pairs.length}: ${p.en}]` : '';
-          updateP1NowPlayingBar(`▶ Shadowing ${idx + 1} / ${list.length}: ${item.phrase}${tag}`);
-          speakP1Text(p.en, 'US', p1Speed, () => {
+          const sp1 = pickEtsSpeaker('mix');
+          const sp2 = pickEtsSpeaker('mix', { excludeAccent: sp1.accent, excludeKey: sp1.key });
+          updateP1NowPlayingBar(`▶ Shadowing ${idx + 1} / ${list.length}: ${item.phrase}${tag} (${sp1.badge} → ${sp2.badge})`);
+          speakP1Text(p.en, sp1, p1Speed, () => {
             if (!p1ShadowActive || myToken !== p1ShadowToken) return;
             scheduleNext(() => {
-              speakP1Text(exEn, 'US', p1Speed, () => {
+              speakP1Text(exEn, sp1, p1Speed, () => {
                 if (!p1ShadowActive || myToken !== p1ShadowToken) return;
                 scheduleNext(() => {
-                  speakP1Text(exEn, 'UK', p1Speed, () => {
+                  speakP1Text(exEn, sp2, p1Speed, () => {
                     if (!p1ShadowActive || myToken !== p1ShadowToken) return;
                     pIdx++;
                     scheduleNext(runPair, pIdx < pairs.length ? 650 : 100);
@@ -5680,11 +5933,11 @@
 
         // Xây dựng đúng nhịp nghe thụ động:
         // Với mỗi từ (nếu thẻ 2–3 từ thì CHẠY XONG FULL LUỒNG từ 1 rồi mới sang từ 2!):
-        // Từ EN nhanh → Từ EN chậm → Nghĩa Việt (1.38x) → Câu EN chậm → Câu EN nhanh (US/UK) → Dịch Việt (1.38x) → Nhắc lại Câu EN lần cuối!
+        // Từ EN nhanh → Từ EN chậm → Nghĩa Việt (1.38x) → Câu EN chậm → Câu EN nhanh (Đa giọng ETS) → Dịch Việt (1.38x) → Nhắc lại Câu EN lần cuối!
         const fastRate = Math.min(Math.max(p1Speed * 1.05, 1.0), 1.25);
         const slowRate = Math.max(Math.min(p1Speed * 0.78, 0.85), 0.68);
         const viRate = Math.min(Math.max(p1Speed * 1.38, 1.3), 1.6);
-        const fastSentenceAccent = includeUK ? 'UK' : 'US';
+        const useMultiVoice = !!includeUK;
 
         const pairs = (Array.isArray(item.audioPairs) && item.audioPairs.length > 0)
           ? item.audioPairs
@@ -5702,13 +5955,18 @@
             viExText += ` Lưu ý: ${cleanViForSpeech(item.trap)}.`;
           }
 
-          steps.push({ label: `Từ nhanh${tag} (🇺🇸 US ${fastRate.toFixed(2)}x)`, text: p.en, accent: 'US', rate: fastRate, pauseAfter: 300 });
-          steps.push({ label: `Từ chậm${tag} (🇺🇸 US ${slowRate.toFixed(2)}x)`, text: p.en, accent: 'US', rate: slowRate, pauseAfter: 340 });
+          const spPrimary = useMultiVoice ? pickEtsSpeaker('mix') : pickEtsSpeaker('US');
+          const spAlt = useMultiVoice
+            ? pickEtsSpeaker('mix', { excludeAccent: spPrimary.accent, excludeKey: spPrimary.key })
+            : spPrimary;
+
+          steps.push({ label: `Từ nhanh${tag} (${spPrimary.badge} ${fastRate.toFixed(2)}x)`, text: p.en, accent: spPrimary, rate: fastRate, pauseAfter: 300 });
+          steps.push({ label: `Từ chậm${tag} (${spPrimary.badge} ${slowRate.toFixed(2)}x)`, text: p.en, accent: spPrimary, rate: slowRate, pauseAfter: 340 });
           steps.push({ label: `Nghĩa từ${tag} (🇻🇳 Việt nhanh)`, text: `${cleanViForSpeech(p.vi)}.`, accent: 'VI', rate: viRate, pauseAfter: 440 });
-          steps.push({ label: `Câu chậm${tag} (🇺🇸 US ${slowRate.toFixed(2)}x)`, text: exEn, accent: 'US', rate: slowRate, pauseAfter: 360 });
-          steps.push({ label: `Câu nhanh${tag} (${fastSentenceAccent === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'} ${fastRate.toFixed(2)}x)`, text: exEn, accent: fastSentenceAccent, rate: fastRate, pauseAfter: 380 });
+          steps.push({ label: `Câu chậm${tag} (${spPrimary.badge} ${slowRate.toFixed(2)}x)`, text: exEn, accent: spPrimary, rate: slowRate, pauseAfter: 360 });
+          steps.push({ label: `Câu nhanh${tag} (${spAlt.badge} ${fastRate.toFixed(2)}x)`, text: exEn, accent: spAlt, rate: fastRate, pauseAfter: 380 });
           steps.push({ label: `Nghĩa câu${tag} (🇻🇳 Việt nhanh)`, text: viExText, accent: 'VI', rate: viRate, pauseAfter: 400 });
-          steps.push({ label: `Nghe lại câu${tag} (🇺🇸 US ${p1Speed.toFixed(2)}x)`, text: exEn, accent: 'US', rate: p1Speed, pauseAfter: isLastPair ? 900 : 650 });
+          steps.push({ label: `Nghe lại câu${tag} (${spAlt.badge} ${p1Speed.toFixed(2)}x)`, text: exEn, accent: spAlt, rate: p1Speed, pauseAfter: isLastPair ? 900 : 650 });
         });
 
         let stepIdx = 0;
@@ -5761,8 +6019,9 @@
       }
       p1BeingAnswered = false;
       const item = p1BeingPool[p1BeingIdx];
-      p1BeingAccent = Math.random() < 0.5 ? 'US' : 'UK';
-      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${p1BeingAccent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'})`;
+      p1BeingSpeaker = pickEtsSpeaker('mix');
+      p1BeingAccent = p1BeingSpeaker.accent;
+      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${p1BeingSpeaker.badge})`;
 
       const bYes = document.getElementById('btnBeingYes');
       const bNo = document.getElementById('btnBeingNo');
@@ -5773,15 +6032,19 @@
       document.getElementById('p1BeingReveal')?.classList.remove('show');
       document.getElementById('btnP1BeingNext').textContent = (p1BeingIdx === p1BeingPool.length - 1) ? 'Xem kết quả 🏁' : 'Câu tiếp theo ▶';
 
-      speakP1Text(item.sentence, p1BeingAccent, p1Speed);
+      speakP1Text(item.sentence, p1BeingSpeaker, p1Speed);
     }
 
-    function replayP1Being(accent, rate) {
+    function replayP1Being(accentOrSpeaker, rate) {
       const item = p1BeingPool[p1BeingIdx];
       if (!item) return;
-      p1BeingAccent = accent;
-      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${accent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'} • ${rate}x)`;
-      speakP1Text(item.sentence, accent, rate);
+      const sp = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
+        ? accentOrSpeaker
+        : pickEtsSpeaker(accentOrSpeaker || 'mix');
+      p1BeingSpeaker = sp;
+      p1BeingAccent = sp.accent;
+      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${sp.badge} • ${rate}x)`;
+      speakP1Text(item.sentence, sp, rate);
     }
 
     function answerP1Being(userSaysBeing) {
@@ -5838,7 +6101,8 @@
       document.getElementById('p1QAccMix')?.classList.toggle('active', pref === 'mix');
       document.getElementById('p1QAccUS')?.classList.toggle('active', pref === 'US');
       document.getElementById('p1QAccUK')?.classList.toggle('active', pref === 'UK');
-      if (p1Mode === 'quiz' && !p1QuizAnswered && pref !== 'mix') {
+      document.getElementById('p1QAccAU')?.classList.toggle('active', pref === 'AU');
+      if (p1Mode === 'quiz' && !p1QuizAnswered) {
         replayP1Quiz(pref, p1Speed);
       }
     }
@@ -5864,7 +6128,7 @@
       stopP1Audio();
       const base = p1QuizCoreOnly ? getP1TierPool('core') : (window.PART1_VOCAB || []);
       const filtered = (p1QuizGroup === 'all') ? base : base.filter(x => x.group === p1QuizGroup);
-      p1QuizPool = shuffleArray(filtered);
+      p1QuizPool = shuffleNoAdjacentGroup(filtered, x => x.group);
       p1QuizIndex = 0;
       p1QuizCorrect = 0;
       p1QuizWrong = 0;
@@ -5894,14 +6158,11 @@
 
       p1QuizAnswered = false;
       const item = p1QuizPool[p1QuizIndex];
-      p1QuizCurrentAccent = (p1QuizAccentPref === 'mix')
-        ? (Math.random() < 0.5 ? 'US' : 'UK')
-        : p1QuizAccentPref;
+      p1QuizCurrentSpeaker = pickEtsSpeaker(p1QuizAccentPref);
+      p1QuizCurrentAccent = p1QuizCurrentSpeaker.accent;
 
       document.getElementById('p1QuizCounterTag').textContent = `Nghe phản xạ Part 1 • Câu ${p1QuizIndex + 1} / ${p1QuizPool.length} (${getP1GroupShort(item.group)})`;
-      document.getElementById('p1QuizAccentBadge').textContent = (p1QuizCurrentAccent === 'US')
-        ? '🇺🇸 Đang phát giọng Mỹ (US)'
-        : '🇬🇧 Đang phát giọng Anh (UK)';
+      document.getElementById('p1QuizAccentBadge').textContent = `🔊 Đang phát: ${p1QuizCurrentSpeaker.badge}`;
 
       // Hiển thị opt.meaning (nghĩa động từ / trạng thái cốt lõi) thay vì dịch cả câu để ép tai bắt đúng động từ!
       const all = window.PART1_VOCAB || [];
@@ -5924,17 +6185,19 @@
       document.getElementById('p1QuizReveal')?.classList.remove('show');
       document.getElementById('btnP1QuizNext').textContent = (p1QuizIndex === p1QuizPool.length - 1) ? 'Xem kết quả 🏁' : 'Câu nghe tiếp theo ▶';
 
-      speakP1Text(item.example, p1QuizCurrentAccent, p1Speed);
+      speakP1Text(item.example, p1QuizCurrentSpeaker, p1Speed);
     }
 
-    function replayP1Quiz(accent, rate) {
+    function replayP1Quiz(accentOrSpeaker, rate) {
       const item = p1QuizPool[p1QuizIndex];
       if (!item) return;
-      p1QuizCurrentAccent = accent;
-      document.getElementById('p1QuizAccentBadge').textContent = (accent === 'US')
-        ? `🇺🇸 Giọng Mỹ (US • ${rate}x)`
-        : `🇬🇧 Giọng Anh (UK • ${rate}x)`;
-      speakP1Text(item.example, accent, rate);
+      const sp = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
+        ? accentOrSpeaker
+        : pickEtsSpeaker(accentOrSpeaker || 'mix');
+      p1QuizCurrentSpeaker = sp;
+      p1QuizCurrentAccent = sp.accent;
+      document.getElementById('p1QuizAccentBadge').textContent = `🔊 ${sp.badge} • ${rate}x`;
+      speakP1Text(item.example, sp, rate);
     }
 
     function onSelectP1QuizOption(idx) {
@@ -5985,8 +6248,10 @@
 
     // ==================== PART 2 Q&A LISTENING ENGINE ====================
     let p2Mode = 'practice'; // 'practice' | 'cue' | 'passive' | 'guide'
-    let p2AccentPref = 'mix'; // 'mix' | 'US' | 'UK'
+    let p2AccentPref = 'mix'; // 'mix' | 'US' | 'UK' | 'AU'
     let p2CurrentAccent = 'US';
+    let p2CurrentQSpeaker = null;
+    let p2CurrentAnsSpeaker = null;
     let p2Speed = 1.0;
 
     // Practice A/B/C state
@@ -6016,6 +6281,8 @@
     let p2ThinkSec = 3;
     let p2PasTier = 'core';
     let p2PasGroup = 'all';
+    let p2PasOrderMode = 'random'; // 'random' | 'seq'
+    let p2PasShuffledList = [];
     let p2PasMask = false;
     let p2PassiveActive = false;
     let p2PassiveSkipFn = null;
@@ -6053,9 +6320,10 @@
 
       const btnPas = document.getElementById('btnP2PassivePlay');
       if (btnPas) {
+        const ordLbl = p2PasOrderMode === 'random' ? 'Ngẫu nhiên đủ 100%' : 'Theo nhóm 1 → hết';
         btnPas.textContent = (p2PasStyle === 'podcast')
-          ? '🎙️ Bắt đầu Podcast tự giải đề (Chạy 1 → hết)'
-          : '🎧 Bắt đầu nghe nhanh (Chạy 1 → hết)';
+          ? `🎙️ Bắt đầu Podcast tự giải đề (${ordLbl})`
+          : `🎧 Bắt đầu nghe nhanh (${ordLbl})`;
         btnPas.classList.add('btn-primary');
       }
       const bar = document.getElementById('p2NowPlayingBar');
@@ -6122,11 +6390,14 @@
       document.getElementById('p2AccMix')?.classList.toggle('active', acc === 'mix');
       document.getElementById('p2AccUS')?.classList.toggle('active', acc === 'US');
       document.getElementById('p2AccUK')?.classList.toggle('active', acc === 'UK');
-      if (acc !== 'mix') {
-        p2CurrentAccent = acc;
-        const badge = document.getElementById('p2AccentBadge');
-        if (badge) badge.textContent = acc === 'US' ? '🇺🇸 Giọng Mỹ (US)' : '🇬🇧 Giọng Anh (UK)';
-      }
+      document.getElementById('p2AccAU')?.classList.toggle('active', acc === 'AU');
+      p2CurrentQSpeaker = pickEtsSpeaker(acc);
+      p2CurrentAnsSpeaker = (acc === 'mix')
+        ? pickEtsSpeaker('mix', { excludeAccent: p2CurrentQSpeaker.accent, excludeKey: p2CurrentQSpeaker.key })
+        : pickEtsSpeaker(acc, { excludeKey: p2CurrentQSpeaker.key });
+      p2CurrentAccent = p2CurrentQSpeaker.accent;
+      const badge = document.getElementById('p2AccentBadge');
+      if (badge) badge.textContent = `Q: ${p2CurrentQSpeaker.badge} → A/B/C: ${p2CurrentAnsSpeaker.badge}`;
     }
 
     function setP2Speed(spd) {
@@ -6186,7 +6457,7 @@
       stopP2Audio();
       const base = getP2TierQuestions(p2Tier);
       const filtered = p2GroupFilter === 'all' ? base : base.filter(x => x.group === p2GroupFilter);
-      p2Pool = shuffleArray(filtered);
+      p2Pool = shuffleNoAdjacentGroup(filtered, x => x.group);
       p2Index = 0;
       p2Correct = 0;
       p2Wrong = 0;
@@ -6200,7 +6471,7 @@
     function startP2MiniTest() {
       stopP2Audio();
       document.getElementById('p2BtnMiniTest')?.classList.add('active');
-      const all = shuffleArray(getP2TierQuestions(p2Tier));
+      const all = shuffleNoAdjacentGroup(getP2TierQuestions(p2Tier), x => x.group);
       p2Pool = all.slice(0, Math.min(25, all.length));
       p2Index = 0;
       p2Correct = 0;
@@ -6216,7 +6487,7 @@
       if (p2WrongIds.size === 0) return;
       stopP2Audio();
       const all = window.PART2_QUESTIONS || [];
-      p2Pool = shuffleArray(all.filter(x => p2WrongIds.has(x.id)));
+      p2Pool = shuffleNoAdjacentGroup(all.filter(x => p2WrongIds.has(x.id)), x => x.group);
       p2Index = 0;
       p2Correct = 0;
       p2Wrong = 0;
@@ -6255,9 +6526,13 @@
       p2StruckSet = new Set();
       const q = p2Pool[p2Index];
 
-      p2CurrentAccent = (p2AccentPref === 'mix') ? (Math.random() < 0.55 ? 'US' : 'UK') : p2AccentPref;
+      p2CurrentQSpeaker = pickEtsSpeaker(p2AccentPref);
+      p2CurrentAnsSpeaker = (p2AccentPref === 'mix')
+        ? pickEtsSpeaker('mix', { excludeAccent: p2CurrentQSpeaker.accent, excludeKey: p2CurrentQSpeaker.key })
+        : pickEtsSpeaker(p2AccentPref, { excludeKey: p2CurrentQSpeaker.key });
+      p2CurrentAccent = p2CurrentQSpeaker.accent;
       document.getElementById('p2CounterTag').textContent = `Part 2 • Câu ${p2Index + 1} / ${p2Pool.length}`;
-      document.getElementById('p2AccentBadge').textContent = p2CurrentAccent === 'US' ? '🇺🇸 Giọng Mỹ (US)' : '🇬🇧 Giọng Anh (UK)';
+      document.getElementById('p2AccentBadge').textContent = `Q: ${p2CurrentQSpeaker.badge} → A/B/C: ${p2CurrentAnsSpeaker.badge}`;
 
       const peekBtn = document.getElementById('btnP2PeekText');
       if (peekBtn) peekBtn.textContent = '👁 Hé chữ';
@@ -6323,23 +6598,23 @@
       if (!q) return;
       stopP2Audio();
       const token = p2RunToken;
-      const qAcc = p2CurrentAccent;
-      const ansAcc = (p2AccentPref === 'mix') ? (qAcc === 'US' ? 'UK' : 'US') : p2CurrentAccent;
+      const qSp = p2CurrentQSpeaker || pickEtsSpeaker(p2AccentPref);
+      const ansSp = p2CurrentAnsSpeaker || pickEtsSpeaker(p2AccentPref, { excludeAccent: qSp.accent, excludeKey: qSp.key });
 
       setP2StagePill('Q');
-      speakP1Text(q.question, qAcc, rate, () => {
+      speakP1Text(q.question, qSp, rate, () => {
         if (token !== p2RunToken) return;
         scheduleP2Step(token, () => {
           setP2StagePill('A');
-          speakP1Text(`A. ${q.options[0].text}`, ansAcc, rate, () => {
+          speakP1Text(`A. ${q.options[0].text}`, ansSp, rate, () => {
             if (token !== p2RunToken) return;
             scheduleP2Step(token, () => {
               setP2StagePill('B');
-              speakP1Text(`B. ${q.options[1].text}`, ansAcc, rate, () => {
+              speakP1Text(`B. ${q.options[1].text}`, ansSp, rate, () => {
                 if (token !== p2RunToken) return;
                 scheduleP2Step(token, () => {
                   setP2StagePill('C');
-                  speakP1Text(`C. ${q.options[2].text}`, ansAcc, rate, () => {
+                  speakP1Text(`C. ${q.options[2].text}`, ansSp, rate, () => {
                     if (token !== p2RunToken) return;
                     setP2StagePill(null);
                   });
@@ -6357,7 +6632,7 @@
       stopP2Audio();
       const token = p2RunToken;
       setP2StagePill('Q');
-      speakP1Text(q.question, p2CurrentAccent, rate, () => {
+      speakP1Text(q.question, p2CurrentQSpeaker || p2CurrentAccent, rate, () => {
         if (token === p2RunToken) setP2StagePill(null);
       });
     }
@@ -6369,9 +6644,9 @@
       if (!opt) return;
       stopP2Audio();
       const token = p2RunToken;
-      const ansAcc = (p2AccentPref === 'mix') ? (p2CurrentAccent === 'US' ? 'UK' : 'US') : p2CurrentAccent;
+      const ansSp = p2CurrentAnsSpeaker || pickEtsSpeaker(p2AccentPref);
       setP2StagePill(key);
-      speakP1Text(`${key}. ${opt.text}`, ansAcc, p2Speed, () => {
+      speakP1Text(`${key}. ${opt.text}`, ansSp, p2Speed, () => {
         if (token === p2RunToken) setP2StagePill(null);
       });
     }
@@ -6445,7 +6720,7 @@
     // ==================== PART 2 MODE 2: PHẢN XẠ 2 CHỮ ĐẦU ====================
     function startP2CueDrill() {
       stopP2Audio();
-      const all = shuffleArray(window.PART2_QUESTIONS || []);
+      const all = shuffleNoAdjacentGroup(window.PART2_QUESTIONS || [], x => x.cueKey || x.group);
       p2CuePool = all.slice(0, Math.min(25, all.length));
       p2CueIdx = 0;
       p2CueCorrect = 0;
@@ -6503,14 +6778,14 @@
       const q = p2CuePool[p2CueIdx];
       if (!q) return;
       stopP2Audio();
-      const acc = (p2AccentPref === 'mix') ? (Math.random() < 0.5 ? 'US' : 'UK') : p2AccentPref;
+      const sp = pickEtsSpeaker(p2AccentPref);
       const isTagQ = /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't)\s+\w+\?$/i.test(q.question);
       if (kind === 'short' && q.cueKey !== 'choice' && !isTagQ) {
-        speakP1Text(q.firstWords.replace(/\.\.\.$/, ''), acc, p2Speed);
+        speakP1Text(q.firstWords.replace(/\.\.\.$/, ''), sp, p2Speed);
       } else if (kind === 'slow') {
-        speakP1Text(q.question, acc, 0.78);
+        speakP1Text(q.question, sp, 0.78);
       } else {
-        speakP1Text(q.question, acc, p2Speed);
+        speakP1Text(q.question, sp, p2Speed);
       }
     }
 
@@ -6553,9 +6828,39 @@
     }
 
     // ==================== PART 2 MODE 3: NGHE THỤ ĐỘNG Q → ĐÁP ÁN → DỊCH ====================
-    function getP2PassiveList() {
+    function rebuildP2PassiveList() {
       const base = getP2TierQuestions(p2PasTier);
-      return p2PasGroup === 'all' ? base : base.filter(x => x.group === p2PasGroup);
+      const filtered = p2PasGroup === 'all' ? base : base.filter(x => x.group === p2PasGroup);
+      p2PasShuffledList = (p2PasOrderMode === 'random')
+        ? shuffleNoAdjacentGroup(filtered, x => x.group)
+        : [...filtered];
+      return p2PasShuffledList;
+    }
+
+    function getP2PassiveList() {
+      if (p2PasShuffledList.length === 0) return rebuildP2PassiveList();
+      return p2PasShuffledList;
+    }
+
+    function setP2PassiveOrder(mode) {
+      stopP2Audio();
+      p2PasOrderMode = mode;
+      document.getElementById('p2PasOrdRandom')?.classList.toggle('active', mode === 'random');
+      document.getElementById('p2PasOrdSeq')?.classList.toggle('active', mode === 'seq');
+      const reshufBtn = document.getElementById('btnP2PasReshuffle');
+      if (reshufBtn) reshufBtn.style.display = (mode === 'random') ? 'inline-block' : 'none';
+      rebuildP2PassiveList();
+      setP2PassiveStyle(p2PasStyle);
+      renderPart2PassiveCards();
+    }
+
+    function reshuffleP2PassiveList() {
+      stopP2Audio();
+      p2PasOrderMode = 'random';
+      document.getElementById('p2PasOrdRandom')?.classList.add('active');
+      document.getElementById('p2PasOrdSeq')?.classList.remove('active');
+      rebuildP2PassiveList();
+      renderPart2PassiveCards();
     }
 
     function setP2PassiveTier(tier) {
@@ -6563,6 +6868,7 @@
       p2PasTier = tier;
       document.getElementById('p2PasCore')?.classList.toggle('active', tier === 'core');
       document.getElementById('p2PasAll')?.classList.toggle('active', tier === 'all');
+      rebuildP2PassiveList();
       renderPart2GroupPills();
       renderPart2PassiveCards();
     }
@@ -6570,6 +6876,7 @@
     function setP2PassiveGroup(grp) {
       stopP2Audio();
       p2PasGroup = grp;
+      rebuildP2PassiveList();
       renderPart2GroupPills();
       renderPart2PassiveCards();
     }
@@ -6684,15 +6991,17 @@
       if (lblTraps) lblTraps.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (lblRepeat) lblRepeat.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (hint) {
+        const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
         hint.textContent = (style === 'podcast')
-          ? `🎙️ Nhịp Podcast: Số câu → Q → A/B/C → Chờ ${p2ThinkSec}s → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai`
-          : '⚡ Nhịp nhanh: Q nhanh → Q chậm → Dịch Q → Đáp án chậm → Đáp án nhanh → Dịch & Mẹo';
+          ? `🎙️ Nhịp Podcast (${ordTxt}): Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai`
+          : `⚡ Nhịp nhanh (${ordTxt}): Q nhanh → Q chậm → Dịch Q → Đáp án chậm → Đáp án nhanh (Đa giọng ETS) → Dịch & Mẹo`;
       }
       const btnPas = document.getElementById('btnP2PassivePlay');
       if (btnPas) {
+        const ordLbl = p2PasOrderMode === 'random' ? 'Ngẫu nhiên đủ 100%' : 'Theo nhóm 1 → hết';
         btnPas.textContent = (style === 'podcast')
-          ? '🎙️ Bắt đầu Podcast tự giải đề (Chạy 1 → hết)'
-          : '🎧 Bắt đầu nghe nhanh (Chạy 1 → hết)';
+          ? `🎙️ Bắt đầu Podcast tự giải đề (${ordLbl})`
+          : `🎧 Bắt đầu nghe nhanh (${ordLbl})`;
       }
     }
 
@@ -6703,13 +7012,14 @@
       document.getElementById('p2Think5')?.classList.toggle('active', sec === 5);
       const hint = document.getElementById('p2PasCadenceHint');
       if (hint && p2PasStyle === 'podcast') {
-        hint.textContent = `🎙️ Nhịp Podcast: Số câu → Q → A/B/C → Chờ ${p2ThinkSec}s → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai`;
+        const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
+        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt}): Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai`;
       }
     }
 
     function buildP2PassiveSteps(q, displayNum, styleOverride = p2PasStyle) {
       const best = q.options.find(o => o.key === q.answer);
-      const useUK = document.getElementById('chkP2PasUK')?.checked;
+      const useMultiVoice = document.getElementById('chkP2PasUK')?.checked;
       const readTip = document.getElementById('chkP2PasTip')?.checked;
       const readTraps = document.getElementById('chkP2PasTraps')?.checked;
       const repeatBest = document.getElementById('chkP2PasRepeat')?.checked;
@@ -6717,30 +7027,37 @@
       const fastRate = Math.min(Math.max(p2Speed * 1.05, 1.0), 1.25);
       const slowRate = Math.max(Math.min(p2Speed * 0.78, 0.85), 0.68);
       const viRate = Math.min(Math.max(p2Speed * 1.38, 1.3), 1.6);
-      const ansAcc = useUK ? 'UK' : 'US';
+
+      // Mỗi câu chọn ngẫu nhiên 2 người nói KHÁC accent / KHÁC giọng (chuẩn format đề thi thật ETS!)
+      const qSp = useMultiVoice
+        ? pickEtsSpeaker(p2AccentPref === 'mix' ? 'mix' : p2AccentPref)
+        : pickEtsSpeaker(p2AccentPref === 'mix' ? 'US' : p2AccentPref);
+      const ansSp = useMultiVoice
+        ? pickEtsSpeaker(p2AccentPref === 'mix' ? 'mix' : p2AccentPref, { excludeAccent: qSp.accent, excludeKey: qSp.key })
+        : qSp;
 
       if (styleOverride === 'quick') {
         let viAnsText = `Trả lời: ${cleanViForSpeech(best.vi)}.`;
         if (readTip && q.tip) viAnsText += ` Mẹo nhớ: ${cleanViForSpeech(q.tip)}.`;
         return [
-          { label: `Câu hỏi nhanh (🇺🇸 US ${fastRate.toFixed(2)}x)`, text: q.question, acc: 'US', rate: fastRate, pause: 350 },
-          { label: `Câu hỏi chậm (🇺🇸 US ${slowRate.toFixed(2)}x)`, text: q.question, acc: 'US', rate: slowRate, pause: 380 },
+          { label: `Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 350 },
+          { label: `Câu hỏi chậm (${qSp.badge} ${slowRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: slowRate, pause: 380 },
           { label: 'Nghĩa câu hỏi (🇻🇳 Việt nhanh)', text: `Câu hỏi: ${cleanViForSpeech(q.questionVi)}.`, acc: 'VI', rate: viRate, pause: 450 },
-          { label: `Đáp án chậm (🇺🇸 US ${slowRate.toFixed(2)}x)`, text: best.text, acc: 'US', rate: slowRate, pause: 380 },
-          { label: `Đáp án nhanh (${ansAcc === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansAcc, rate: fastRate, pause: 400 },
+          { label: `Đáp án chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 380 },
+          { label: `Đáp án nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 400 },
           { label: 'Nghĩa đáp án (🇻🇳 Việt nhanh)', text: viAnsText, acc: 'VI', rate: viRate, pause: 420 },
-          { label: 'Nghe lại Câu hỏi (🇺🇸 US)', text: q.question, acc: 'US', rate: p2Speed, pause: 450 },
-          { label: `Nghe lại Đáp án (${ansAcc === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'})`, text: best.text, acc: ansAcc, rate: p2Speed, pause: 950 }
+          { label: `Nghe lại Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 450 },
+          { label: `Nghe lại Đáp án (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 950 }
         ];
       }
 
       // Chế độ Podcast tự giải đề (100% không cần nhìn màn hình!)
       const steps = [
         { label: `Báo số câu (🇻🇳 Việt)`, text: `Câu số ${displayNum}.`, acc: 'VI', rate: viRate, pause: 450 },
-        { label: 'Đọc Câu hỏi (🇺🇸 US)', text: q.question, acc: 'US', rate: p2Speed, pause: 650 },
-        { label: `Đọc đáp án A (${ansAcc === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'})`, text: `A. ${q.options[0].text}`, acc: ansAcc, rate: p2Speed, pause: 520 },
-        { label: `Đọc đáp án B (${ansAcc === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'})`, text: `B. ${q.options[1].text}`, acc: ansAcc, rate: p2Speed, pause: 520 },
-        { label: `Đọc đáp án C (${ansAcc === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'})`, text: `C. ${q.options[2].text}`, acc: ansAcc, rate: p2Speed, pause: p2ThinkSec * 1000, chimeAfter: true }
+        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 650 },
+        { label: `Đọc đáp án A (${ansSp.badge})`, text: `A. ${q.options[0].text}`, acc: ansSp, rate: p2Speed, pause: 520 },
+        { label: `Đọc đáp án B (${ansSp.badge})`, text: `B. ${q.options[1].text}`, acc: ansSp, rate: p2Speed, pause: 520 },
+        { label: `Đọc đáp án C (${ansSp.badge})`, text: `C. ${q.options[2].text}`, acc: ansSp, rate: p2Speed, pause: p2ThinkSec * 1000, chimeAfter: true }
       ];
 
       // Công bố đáp án + nhắc lại tiếng Anh câu đúng (tùy chọn)
@@ -6748,8 +7065,8 @@
       steps.push({ label: `Chốt đáp án ${q.answer} & Dịch (🇻🇳 Việt)`, text: viReveal, acc: 'VI', rate: viRate, pause: 450 });
 
       if (repeatBest) {
-        steps.push({ label: `Nghe lại Câu hỏi (🇺🇸 US)`, text: q.question, acc: 'US', rate: p2Speed, pause: 420 });
-        steps.push({ label: `Nghe lại Đáp án ${q.answer} (${ansAcc === 'UK' ? '🇬🇧 UK' : '🇺🇸 US'})`, text: best.text, acc: ansAcc, rate: p2Speed, pause: 450 });
+        steps.push({ label: `Nghe lại Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 420 });
+        steps.push({ label: `Nghe lại Đáp án ${q.answer} (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 450 });
       }
 
       // Giải thích vì sao đúng + vì sao loại 2 câu sai
@@ -6824,7 +7141,7 @@
         return;
       }
       stopP2Audio();
-      const list = getP2PassiveList();
+      let list = getP2PassiveList();
       if (list.length === 0) return;
 
       p2PassiveActive = true;
@@ -6840,6 +7157,10 @@
         if (!p2PassiveActive || token !== p2RunToken) return;
         if (idx >= list.length) {
           if (document.getElementById('chkP2PasLoop')?.checked) {
+            if (p2PasOrderMode === 'random') {
+              list = rebuildP2PassiveList();
+              renderPart2PassiveCards();
+            }
             idx = 0;
           } else {
             stopP2Audio();
