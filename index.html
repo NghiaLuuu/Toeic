@@ -2574,7 +2574,7 @@
           </button>
           <button class="tab-btn" id="tabPart2" onclick="selectPart(2)">
             <span>🎧 Part 2</span>
-            <small id="tabPart2Count" style="opacity:0.8;">(90 câu)</small>
+            <small id="tabPart2Count" style="opacity:0.8;">(62 câu)</small>
           </button>
           <button class="tab-btn active" id="tabPart5" onclick="selectPart(5)">
             <span>Part 5</span>
@@ -2605,27 +2605,18 @@
               🎧 Từ vựng & Luyện nghe TOEIC Part 1 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              Mặc định hiện <strong>🔥 Lõi 450+</strong> • Nghe nối âm V3 • Luyện bẫy being vs tĩnh
+              Mặc định hiện <strong>🔥 Lõi 450+</strong> • Nghe thụ động A–Z đa giọng ETS • Nối âm V3 & Giới từ
             </div>
           </div>
 
           <div class="p1-mode-tabs">
-            <button type="button" class="btn btn-primary" id="btnP1ModeStudy" onclick="setPart1Mode('study')">
-              📚 Thẻ từ & Shadowing
-            </button>
-            <button type="button" class="btn" id="btnP1ModeBeing" onclick="setPart1Mode('being')">
-              ⚡ Bẫy being vs tĩnh (28 câu)
-            </button>
-            <button type="button" class="btn" id="btnP1ModeQuiz" onclick="setPart1Mode('quiz')">
-              🎯 Nghe phản xạ
-            </button>
             <button type="button" class="btn" id="btnP1RulesToggle" onclick="togglePart1Rules()">
               📌 4 Quy tắc sống còn ▸
             </button>
           </div>
         </div>
 
-        <!-- Compact 1-line survival reminder (always visible; click button above to expand full 4 cards) -->
+                <!-- Compact 1-line survival reminder (always visible; click button above to expand full 4 cards) -->
         <div id="p1RulesCompactBar"
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart1Rules()">
@@ -2640,8 +2631,7 @@
           <div class="p1-rules-grid" id="p1RulesGrid"></div>
           <div
             style="margin-top:10px; font-size:0.82rem; color:var(--text-muted); padding:9px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            💡 <strong>Mẹo luyện 15 phút/ngày:</strong> Chọn <strong>🔥 Lõi 450+ → Nhóm 1</strong> → bật <strong>🙈 Ẩn
-              chữ luyện tai</strong> → bấm <strong>▶ Shadowing (Đa giọng ETS)</strong> và nhại to theo băng!
+            💡 <strong>Mẹo nghe thụ động:</strong> Chọn <strong>🔥 Lõi 450+</strong> → bấm <strong>🎧 Nghe thụ động A–Z</strong> khi làm việc/nằm nghỉ để tai tự quen nối âm V3 & giới từ!
           </div>
         </div>
 
@@ -2689,10 +2679,6 @@
                 style="padding:6px 13px; font-size:0.82rem;"
                 title="Tự chạy A–Z: Từ (nhanh → chậm) → Nghĩa Việt → Câu (chậm → nhanh) → Dịch Việt">
                 🎧 Nghe thụ động A–Z (Từ → Nghĩa → Câu → Dịch)
-              </button>
-              <button type="button" class="btn" id="btnP1ShadowPlay" onclick="toggleP1Shadowing()"
-                style="padding:6px 13px; font-size:0.82rem;">
-                ▶ Shadowing (Đa giọng ETS)
               </button>
             </div>
           </div>
@@ -2749,160 +2735,6 @@
         <div class="p1-cards-grid" id="p1CardsGrid"></div>
       </div>
 
-      <!-- MODE B: MINI-DRILL BẪY BEING VS HAVE BEEN (2 NÚT BẤM) -->
-      <div id="p1BeingView" style="display:none; flex-direction:column; gap:14px;">
-        <div class="p1-quiz-card" id="p1BeingCard">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p1BeingCounterTag">⚡ Bẫy being vs tĩnh • Câu 1 / 28</div>
-            <div class="stats-cluster">
-              <div class="stat-badge correct">✓ <span id="p1BCorrect">0</span></div>
-              <div class="stat-badge wrong">✗ <span id="p1BWrong">0</span></div>
-              <div class="stat-badge streak">🔥 <span id="p1BStreak">0</span></div>
-              <button type="button" class="btn" onclick="startP1BeingDrill()"
-                style="padding:4px 10px; font-size:0.78rem;">🔀 Chơi lại</button>
-            </div>
-          </div>
-
-          <div class="p1-quiz-audio-stage">
-            <div style="font-size:0.96rem; font-weight:700; color:var(--text-main);">
-              🖼️ Giả sử bức tranh <strong>KHÔNG CÓ NGƯỜI</strong> — nghe băng và quyết định trong 2 giây!
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP1Being('mix', p1Speed)">🔀 Nghe giọng
-                khác</button>
-              <button type="button" class="btn" onclick="replayP1Being('US', p1Speed)">🇺🇸 Mỹ (US)</button>
-              <button type="button" class="btn" onclick="replayP1Being('UK', p1Speed)">🇬🇧 Anh (UK)</button>
-              <button type="button" class="btn" onclick="replayP1Being('AU', p1Speed)">🇦🇺 Úc (AU)</button>
-              <button type="button" class="btn" onclick="replayP1Being(p1BeingSpeaker || p1BeingAccent, 0.78)">🐢 Nghe
-                chậm 0.78x</button>
-            </div>
-          </div>
-
-          <div class="p1-being-choices">
-            <button type="button" class="p1-being-btn" id="btnBeingYes" onclick="answerP1Being(true)">
-              <span>❌ CÓ "BEING" → LOẠI NGAY</span>
-              <small>is / are being + V3 (đang có người làm) • Phím [1]</small>
-            </button>
-            <button type="button" class="p1-being-btn" id="btnBeingNo" onclick="answerP1Being(false)">
-              <span>✅ TRẠNG THÁI TĨNH → CHỌN</span>
-              <small>are V3 / have been V3 / V-ing tĩnh (sitting, hanging, standing...) • Phím [2]</small>
-            </button>
-          </div>
-
-          <div class="p1-quiz-reveal" id="p1BeingReveal">
-            <strong id="p1BeingVerdict" style="font-size:1rem;"></strong>
-            <div style="font-size:1.05rem; font-weight:800; color:var(--text-main);" id="p1BeingSentenceEn"></div>
-            <div style="font-size:0.88rem; color:var(--text-muted); font-style:italic;" id="p1BeingSentenceVi"></div>
-            <div class="p1-trap-note" id="p1BeingNote"></div>
-          </div>
-
-          <div class="card-nav-bar">
-            <div class="nav-hints">
-              Phím tắt: <span class="kbd">1</span> Loại (being) • <span class="kbd">2</span> Chọn (tĩnh) • <span
-                class="kbd">R</span> nghe lại • <span class="kbd">Space</span> câu kế
-            </div>
-            <button type="button" class="btn btn-primary" id="btnP1BeingNext" onclick="nextP1Being()">
-              Câu tiếp theo ▶
-            </button>
-          </div>
-        </div>
-
-        <div class="p1-quiz-card" id="p1BeingSummary" style="display:none; text-align:center; align-items:center;">
-          <div style="font-size:48px;">⚡</div>
-          <div class="summary-title">Hoàn thành Mini-drill bẫy being vs trạng thái tĩnh!</div>
-          <div class="summary-score" id="p1BeingFinalScore">0 / 28</div>
-          <p style="color:var(--text-muted); font-size:0.9rem;">Luyện 1 lượt 2 phút mỗi ngày trước khi thi để tai tự
-            động gạch <strong>being + V3</strong> mà KHÔNG loại nhầm <strong>V-ing tĩnh</strong>!</p>
-          <button type="button" class="btn btn-primary" id="btnP1BeingRestart" onclick="startP1BeingDrill()">🔄 Xáo trộn
-            luyện lại 28
-            câu</button>
-        </div>
-      </div>
-
-      <!-- MODE C: LISTENING REFLEX QUIZ -->
-      <div id="p1QuizView" style="display:none; flex-direction:column; gap:14px;">
-        <div class="p1-panel">
-          <div class="p1-filter-row" style="justify-content:space-between;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Giọng đọc:</span>
-              <button type="button" class="p1-pill active" id="p1QAccMix" onclick="setP1QuizAccent('mix')">🔀 Đa giọng
-                ETS</button>
-              <button type="button" class="p1-pill" id="p1QAccUS" onclick="setP1QuizAccent('US')">🇺🇸 Mỹ (US)</button>
-              <button type="button" class="p1-pill" id="p1QAccUK" onclick="setP1QuizAccent('UK')">🇬🇧 Anh (UK)</button>
-              <button type="button" class="p1-pill" id="p1QAccAU" onclick="setP1QuizAccent('AU')">🇦🇺 Úc (AU)</button>
-              <button type="button" class="p1-pill active" id="p1QTierCore" onclick="toggleP1QuizTier()">🔥 Chỉ Lõi
-                450+</button>
-            </div>
-            <div class="stats-cluster">
-              <div class="stat-badge correct">✓ <span id="p1QCorrect">0</span></div>
-              <div class="stat-badge wrong">✗ <span id="p1QWrong">0</span></div>
-              <div class="stat-badge streak">🔥 <span id="p1QStreak">0</span></div>
-              <button type="button" class="btn" onclick="startP1QuizSession()"
-                style="padding:5px 11px; font-size:0.8rem;">🔀 Lượt mới</button>
-            </div>
-          </div>
-          <div class="p1-filter-row" id="p1QuizGroupPills"></div>
-        </div>
-
-        <div class="p1-quiz-card" id="p1QuizCard">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p1QuizCounterTag">Nghe phản xạ Part 1 • Câu 1</div>
-            <span style="font-size:0.82rem; font-family:var(--font-mono); color:var(--accent); font-weight:700;"
-              id="p1QuizAccentBadge">🇺🇸 Đang phát giọng Mỹ (US)</span>
-          </div>
-
-          <div class="p1-quiz-audio-stage">
-            <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">
-              👂 Nghe câu mô tả chuẩn Part 1 (không nhìn chữ) và bắt đúng <strong>hành động / trạng thái cốt
-                lõi</strong>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP1Quiz('mix', p1Speed)">🔀 Đổi giọng ngẫu
-                nhiên</button>
-              <button type="button" class="btn" onclick="replayP1Quiz('US', p1Speed)">🇺🇸 Mỹ (US)</button>
-              <button type="button" class="btn" onclick="replayP1Quiz('UK', p1Speed)">🇬🇧 Anh (UK)</button>
-              <button type="button" class="btn" onclick="replayP1Quiz('AU', p1Speed)">🇦🇺 Úc (AU)</button>
-              <button type="button" class="btn"
-                onclick="replayP1Quiz(p1QuizCurrentSpeaker || p1QuizCurrentAccent, 0.78)">🐢 Nghe chậm
-                0.78x</button>
-            </div>
-          </div>
-
-          <div class="options-grid single-col" id="p1QuizOptions"></div>
-
-          <div class="p1-quiz-reveal" id="p1QuizReveal">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <strong id="p1QuizVerdict" style="font-size:1rem;"></strong>
-              <span class="p1-linking-chip" id="p1QuizLinking"></span>
-            </div>
-            <div style="font-size:1.05rem; font-weight:800; color:var(--text-main);" id="p1QuizSentenceEn"></div>
-            <div style="font-size:0.88rem; color:var(--text-muted); font-style:italic;" id="p1QuizSentenceVi"></div>
-            <div class="p1-trap-note" id="p1QuizTrap"></div>
-          </div>
-
-          <div class="card-nav-bar">
-            <div class="nav-hints">
-              Phím tắt: <span class="kbd">1</span> - <span class="kbd">4</span> chọn • <span class="kbd">R</span> nghe
-              lại • <span class="kbd">Space</span> / <span class="kbd">Enter</span> câu kế
-            </div>
-            <button type="button" class="btn btn-primary" id="btnP1QuizNext" onclick="nextP1QuizQuestion()">
-              Câu nghe tiếp theo ▶
-            </button>
-          </div>
-        </div>
-
-        <div class="p1-quiz-card" id="p1QuizSummary" style="display:none; text-align:center; align-items:center;">
-          <div style="font-size:50px;">🏆</div>
-          <div class="summary-title">Hoàn thành lượt Nghe phản xạ Part 1!</div>
-          <div class="summary-score" id="p1QuizFinalPct">0%</div>
-          <div style="color:var(--text-muted); font-size:0.95rem;" id="p1QuizFinalCounts">Đúng 0 / 0 câu</div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <button type="button" class="btn btn-primary" onclick="startP1QuizSession()">🔄 Xáo trộn làm lượt
-              mới</button>
-            <button type="button" class="btn" onclick="setPart1Mode('being')">⚡ Luyện bẫy being vs tĩnh</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== PART 2 Q&A LISTENING WORKSPACE ==================== -->
@@ -2912,26 +2744,19 @@
         <div class="p1-top-bar">
           <div>
             <div style="font-size:1.08rem; font-weight:800; color:var(--text-main);">
-              🎧 Luyện nghe & Phản xạ TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
+              🎧 Nghe thụ động TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              Mặc định <strong>🔥 Lõi 450+ (73 câu làm thuần bằng mẹo)</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch
-              <strong>Yes/No & lặp từ</strong> • Bắt <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu hết câu!)
+              <strong>62 câu siêu tinh gọn 100% thuần mẹo 450+</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No & lặp từ</strong> • <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu cả câu!)
             </div>
           </div>
 
           <div class="p1-mode-tabs">
-            <button type="button" class="btn btn-primary" id="btnP2ModePractice" onclick="setPart2Mode('practice')">
-              🎯 Luyện nghe A/B/C
-            </button>
-            <button type="button" class="btn" id="btnP2ModeCue" onclick="setPart2Mode('cue')">
-              ⚡ Phản xạ 2 chữ đầu
-            </button>
-            <button type="button" class="btn" id="btnP2ModePassive" onclick="setPart2Mode('passive')">
+            <button type="button" class="btn btn-primary" id="btnP2ModePassive" onclick="setPart2Mode('passive')">
               🎧 Nghe thụ động Q&A
             </button>
             <button type="button" class="btn" id="btnP2ModeGuide" onclick="setPart2Mode('guide')">
-              📘 Cẩm nang & Câu vạn năng
+              📘 Cẩm nang & 20 Keyword
             </button>
             <button type="button" class="btn" id="btnP2RulesToggle" onclick="togglePart2Rules()">
               📌 4 Mẹo sống còn ▸
@@ -2939,7 +2764,7 @@
           </div>
         </div>
 
-        <!-- Compact 1-line Part 2 Survival Reminder -->
+                <!-- Compact 1-line Part 2 Survival Reminder -->
         <div id="p2RulesCompactBar"
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart2Rules()">
@@ -2978,175 +2803,8 @@
         </div>
       </div>
 
-      <!-- MODE 1: LUYỆN NGHE CHUẨN THI A / B / C -->
-      <div id="p2PracticeView" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="p1-panel" style="gap:10px;">
-          <div class="p1-filter-row" style="justify-content:space-between;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (73
-                câu)</button>
-              <button type="button" class="p1-pill" id="p2TierAll" onclick="setP2Tier('all')">⭐ Tất cả (90 câu)</button>
-              <button type="button" class="p1-pill" id="p2BtnMiniTest" onclick="startP2MiniTest()"
-                title="Làm 1 đề 25 câu y như thi thật TOEIC Part 2">🎯 Mini-test 25 câu</button>
-              <button type="button" class="p1-pill" id="p2BtnReviewWrong" onclick="startP2ReviewWrong()"
-                style="display:none; border-color:#f59e0b; color:#f59e0b;">⚠️ Ôn câu sai (<span
-                  id="p2WrongBtnCnt">0</span>)</button>
-            </div>
-            <div class="stats-cluster">
-              <div class="stat-badge correct">✓ <span id="p2StatCorrect">0</span></div>
-              <div class="stat-badge wrong">✗ <span id="p2StatWrong">0</span></div>
-              <div class="stat-badge streak">🔥 <span id="p2StatStreak">0</span></div>
-              <button type="button" class="btn" onclick="startP2PracticeSession()"
-                style="padding:5px 11px; font-size:0.8rem;">🔀 Lượt mới</button>
-            </div>
-          </div>
-          <div class="p1-filter-row" id="p2GroupPills"></div>
-        </div>
-
-        <div class="p1-quiz-card" id="p2PracticeCard">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 73</div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent); font-weight:700;"
-                id="p2AccentBadge">🇺🇸 Giọng Mỹ (US)</span>
-              <button type="button" class="p1-mini-btn" id="btnP2PeekText" onclick="toggleP2PeekTranscript()"
-                title="Hé xem chữ nếu nghe mãi không ra">👁 Hé chữ</button>
-            </div>
-          </div>
-
-          <div class="p1-quiz-audio-stage">
-            <div class="p2-stage-pills">
-              <span class="p2-stage-pill" id="p2PillQ">🎤 Câu hỏi</span>
-              <span class="p2-stage-pill" id="p2PillA">A</span>
-              <span class="p2-stage-pill" id="p2PillB">B</span>
-              <span class="p2-stage-pill" id="p2PillC">C</span>
-            </div>
-            <div id="p2PeekQuestionBox"
-              style="display:none; font-size:0.98rem; font-weight:800; color:var(--text-main); max-width:680px;"></div>
-            <div style="font-size:0.86rem; color:var(--text-muted);">
-              🖐️ <strong>Kỹ thuật 3 ngón tay:</strong> Nghe dính bẫy (Yes/No sai, lặp từ) → bấm <strong>✕ Gạch</strong>
-              để loại trừ ngay!
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="playP2FullQuestion(p2Speed)">▶ Nghe full (Q → A → B
-                → C)</button>
-              <button type="button" class="btn" onclick="playP2OnlyQuestion(p2Speed)">🔁 Chỉ nghe Câu hỏi</button>
-              <button type="button" class="btn" onclick="playP2FullQuestion(0.78)">🐢 Nghe chậm 0.78x</button>
-              <button type="button" class="btn" onclick="stopP2Audio()">⏹ Dừng</button>
-            </div>
-          </div>
-
-          <div class="p2-choice-list" id="p2ChoiceList"></div>
-
-          <div class="p1-quiz-reveal" id="p2PracticeReveal">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <strong id="p2Verdict" style="font-size:1rem;"></strong>
-              <span class="p1-linking-chip" id="p2RuleTag"></span>
-            </div>
-            <div
-              style="padding:10px 12px; border-radius:10px; background:var(--bg-secondary); border:1px solid var(--border-color);">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                <strong style="color:var(--accent); font-size:0.96rem;" id="p2RevQEn"></strong>
-                <button type="button" class="p1-mini-btn" onclick="playP2OnlyQuestion(p2Speed)">🔊 Nghe Q</button>
-              </div>
-              <div style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;" id="p2RevQVi"></div>
-            </div>
-            <div id="p2RevOptions" style="display:flex; flex-direction:column; gap:7px;"></div>
-            <div class="p1-trap-note" id="p2RevTip"></div>
-          </div>
-
-          <div class="card-nav-bar">
-            <div class="nav-hints">
-              Phím tắt: <span class="kbd">A</span> <span class="kbd">B</span> <span class="kbd">C</span> (hoặc <span
-                class="kbd">1</span>–<span class="kbd">3</span>) chọn • <span class="kbd">R</span> nghe full • <span
-                class="kbd">Q</span> nghe câu hỏi • <span class="kbd">Space</span> câu kế
-            </div>
-            <button type="button" class="btn btn-primary" id="btnP2Next" onclick="nextP2Practice()">
-              Câu tiếp theo ▶
-            </button>
-          </div>
-        </div>
-
-        <div class="p1-quiz-card" id="p2PracticeSummary" style="display:none; text-align:center; align-items:center;">
-          <div style="font-size:50px;">🏆</div>
-          <div class="summary-title">Hoàn thành lượt luyện nghe Part 2!</div>
-          <div class="summary-score" id="p2FinalPct">0%</div>
-          <div style="color:var(--text-muted); font-size:0.95rem;" id="p2FinalCounts">Đúng 0 / 0 câu</div>
-          <p style="color:var(--text-muted); font-size:0.86rem; max-width:540px;">
-            Mục tiêu <strong>450+</strong> cần giữ chắc khoảng <strong>15–18 / 25 câu Part 2</strong>. Hãy bấm Ôn câu
-            sai để tai thuộc luôn các bẫy bạn vừa mắc!
-          </p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <button type="button" class="btn btn-primary" onclick="startP2PracticeSession()">🔄 Xáo trộn làm lượt
-              mới</button>
-            <button type="button" class="btn" id="p2SumReviewWrongBtn" onclick="startP2ReviewWrong()"
-              style="display:none;">⚠️ Ôn lại câu sai</button>
-            <button type="button" class="btn" onclick="setPart2Mode('cue')">⚡ Luyện phản xạ 2 chữ đầu</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODE 2: PHẢN XẠ 2 CHỮ ĐẦU (BƯỚC 2 QUY TRÌNH LUYỆN) -->
-      <div id="p2CueView" style="display:none; flex-direction:column; gap:14px;">
-        <div class="p1-quiz-card" id="p2CueCard">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p2CueCounterTag">⚡ Phản xạ 2 chữ đầu • Câu 1 / 25</div>
-            <div class="stats-cluster">
-              <div class="stat-badge correct">✓ <span id="p2CueCorrect">0</span></div>
-              <div class="stat-badge wrong">✗ <span id="p2CueWrong">0</span></div>
-              <div class="stat-badge streak">🔥 <span id="p2CueStreak">0</span></div>
-              <button type="button" class="btn" onclick="startP2CueDrill()"
-                style="padding:4px 10px; font-size:0.78rem;">🔀 Lượt mới</button>
-            </div>
-          </div>
-
-          <div class="p1-quiz-audio-stage">
-            <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">
-              👂 Chỉ nghe <strong>câu hỏi</strong> (bắt dính 2–3 chữ đầu!) → chốt trong 2 giây cần <strong>săn tín hiệu
-                gì</strong>!
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP2Cue('short')">⚡ Chỉ nghe 3 chữ đầu</button>
-              <button type="button" class="btn" onclick="replayP2Cue('full')">🔊 Nghe cả câu hỏi</button>
-              <button type="button" class="btn" onclick="replayP2Cue('slow')">🐢 Nghe chậm 0.78x</button>
-            </div>
-          </div>
-
-          <div class="options-grid single-col" id="p2CueOptions"></div>
-
-          <div class="p1-quiz-reveal" id="p2CueReveal">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong id="p2CueVerdict" style="font-size:1rem;"></strong>
-              <span class="p1-linking-chip" id="p2CueFirstChip"></span>
-            </div>
-            <div style="font-size:0.96rem; font-weight:800; color:var(--text-main);" id="p2CueFullQ"></div>
-            <div style="font-size:0.86rem; color:var(--text-muted);" id="p2CueFullQVi"></div>
-            <div
-              style="padding:8px 11px; border-radius:8px; background:var(--correct-bg); border:1px solid var(--correct); font-size:0.88rem;"
-              id="p2CueBestAns"></div>
-            <div class="p1-trap-note" id="p2CueTip"></div>
-          </div>
-
-          <div class="card-nav-bar">
-            <div class="nav-hints">
-              Phím tắt: <span class="kbd">1</span>–<span class="kbd">4</span> chọn • <span class="kbd">R</span> nghe lại
-              • <span class="kbd">Space</span> câu kế
-            </div>
-            <button type="button" class="btn btn-primary" id="btnP2CueNext" onclick="nextP2Cue()">Câu tiếp theo
-              ▶</button>
-          </div>
-        </div>
-
-        <div class="p1-quiz-card" id="p2CueSummary" style="display:none; text-align:center; align-items:center;">
-          <div style="font-size:48px;">⚡</div>
-          <div class="summary-title">Hoàn thành Phản xạ 2 chữ đầu!</div>
-          <div class="summary-score" id="p2CueFinalScore">0 / 25</div>
-          <button type="button" class="btn btn-primary" onclick="startP2CueDrill()">🔄 Chơi lượt 25 câu mới</button>
-        </div>
-      </div>
-
       <!-- MODE 3: NGHE THỤ ĐỘNG Q → ĐÁP ÁN → DỊCH (CHẠY ĐỦ 100% 1 LƯỢT) -->
-      <div id="p2PassiveView" style="display:none; flex-direction:column; gap:14px;">
+      <div id="p2PassiveView" style="display:flex; flex-direction:column; gap:14px;">
         <div class="p1-panel" style="gap:10px;">
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
@@ -3163,10 +2821,6 @@
 
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="p1-pill active" id="p2PasCore" onclick="setP2PassiveTier('core')">🔥 Lõi 450+
-                (73 câu)</button>
-              <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (90
-                câu)</button>
               <button type="button" class="p1-pill active" id="p2PasOrdRandom" onclick="setP2PassiveOrder('random')"
                 title="Xáo trộn ngẫu nhiên toàn bộ câu, tránh 2 câu cùng loại đứng liền nhau">🔀 Ngẫu nhiên</button>
               <button type="button" class="p1-pill" id="p2PasOrdSeq" onclick="setP2PassiveOrder('seq')"
@@ -3741,9 +3395,7 @@
         if (p1Ws) p1Ws.classList.remove('active');
         if (p2Ws) p2Ws.classList.add('active');
         if (readWs) readWs.style.display = 'none';
-        if (p2Mode === 'practice' && p2Pool.length === 0) {
-          startP2PracticeSession(false);
-        }
+        if (p2Mode === 'passive') renderPart2PassiveCards();
         return;
       }
 
@@ -4392,81 +4044,10 @@
         const dropdownOpen = document.getElementById('groupDropdownMenu')?.classList.contains('open');
         if (modalOpen || dropdownOpen) return;
 
-        // Phím tắt riêng cho Part 1 (kiểm tra TRƯỚC summaryVisible của Part 5/6 để không bao giờ bị chặn!)
-        if (currentPart === 1) {
-          if (p1Mode === 'being') {
-            const beingDone = document.getElementById('p1BeingSummary')?.style.display === 'flex';
-            if (beingDone) return;
-            if (e.key.toLowerCase() === 'r') {
-              replayP1Being(p1BeingSpeaker || p1BeingAccent, p1Speed);
-              return;
-            }
-            if (!p1BeingAnswered) {
-              if (e.key === '1') answerP1Being(true);
-              if (e.key === '2') answerP1Being(false);
-            } else if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
-              nextP1Being();
-            }
-            return;
-          }
-          if (p1Mode === 'quiz') {
-            const quizDone = document.getElementById('p1QuizSummary')?.style.display === 'flex';
-            if (quizDone) return;
-            if (e.key.toLowerCase() === 'r') {
-              replayP1Quiz(p1QuizCurrentSpeaker || p1QuizCurrentAccent, p1Speed);
-              return;
-            }
-            if (!p1QuizAnswered) {
-              if (e.key === '1' || e.key.toLowerCase() === 'a') onSelectP1QuizOption(0);
-              if (e.key === '2' || e.key.toLowerCase() === 'b') onSelectP1QuizOption(1);
-              if (e.key === '3' || e.key.toLowerCase() === 'c') onSelectP1QuizOption(2);
-              if (e.key === '4' || e.key.toLowerCase() === 'd') onSelectP1QuizOption(3);
-            } else if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
-              nextP1QuizQuestion();
-            }
-          }
-          return;
-        }
+        // Part 1 & Part 2 chạy chế độ nghe thụ động — không bắt phím tắt của Part 5/6
+        if (currentPart === 1 || currentPart === 2) return;
 
-        // Phím tắt riêng cho Part 2
-        if (currentPart === 2) {
-          if (p2Mode === 'practice') {
-            const done = document.getElementById('p2PracticeSummary')?.style.display === 'flex';
-            if (done) return;
-            const k = e.key.toLowerCase();
-            if (k === 'r') { playP2FullQuestion(p2Speed); return; }
-            if (k === 'q') { playP2OnlyQuestion(p2Speed); return; }
-            if (!p2Answered) {
-              if (e.key === '1' || k === 'a') onSelectP2Option('A');
-              if (e.key === '2' || k === 'b') onSelectP2Option('B');
-              if (e.key === '3' || k === 'c') onSelectP2Option('C');
-            } else if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
-              nextP2Practice();
-            }
-            return;
-          }
-          if (p2Mode === 'cue') {
-            const done = document.getElementById('p2CueSummary')?.style.display === 'flex';
-            if (done) return;
-            const k = e.key.toLowerCase();
-            if (k === 'r') { replayP2Cue('full'); return; }
-            if (!p2CueAnswered) {
-              if (e.key === '1') onSelectP2Cue(0);
-              if (e.key === '2') onSelectP2Cue(1);
-              if (e.key === '3') onSelectP2Cue(2);
-              if (e.key === '4') onSelectP2Cue(3);
-            } else if (e.key === ' ' || e.key === 'Enter') {
-              e.preventDefault();
-              nextP2Cue();
-            }
-          }
-          return;
-        }
-
-        const summaryVisible = document.getElementById('summaryCard')?.style.display === 'block';
+                const summaryVisible = document.getElementById('summaryCard')?.style.display === 'block';
         if (summaryVisible) return;
 
         const q = playlist[currentIndex];
@@ -4903,7 +4484,6 @@
     }
 
     // ==================== PART 1 LISTENING & VOCAB ENGINE ====================
-    let p1Mode = 'study'; // 'study' | 'being' | 'quiz'
     let p1TierFilter = 'core'; // 'core' | 'all' | 'ext'
     let p1GroupFilter = 'all';
     let p1StatusFilter = 'all';
@@ -4927,7 +4507,6 @@
     let p1AllEnSpeakers = [];
     let p1LastSpeakerKey = null;
     let p1VoiceVI = null;
-    let p1ShadowActive = false;
     let p1PassiveActive = false;
     let p1ShadowToken = 0;
     let p1ActiveCardId = null;
@@ -5000,30 +4579,6 @@
       });
     }
 
-    // Part 1 Being vs Been Mini-Drill State
-    let p1BeingPool = [];
-    let p1BeingIdx = 0;
-    let p1BeingAccent = 'US';
-    let p1BeingSpeaker = null;
-    let p1BeingAnswered = false;
-    let p1BeingCorrect = 0;
-    let p1BeingWrong = 0;
-    let p1BeingStreak = 0;
-
-    // Part 1 Listening Quiz State
-    let p1QuizGroup = 'all';
-    let p1QuizCoreOnly = true;
-    let p1QuizAccentPref = 'mix'; // 'mix' | 'US' | 'UK' | 'AU'
-    let p1QuizCurrentAccent = 'US';
-    let p1QuizCurrentSpeaker = null;
-    let p1QuizPool = [];
-    let p1QuizIndex = 0;
-    let p1QuizOptionsList = [];
-    let p1QuizAnswered = false;
-    let p1QuizCorrect = 0;
-    let p1QuizWrong = 0;
-    let p1QuizStreak = 0;
-
     function initPart1Studio() {
       loadP1Progress();
       loadP1Voices();
@@ -5041,11 +4596,6 @@
       renderPart1GroupPills();
       renderPart1Cards();
       updateP1MasteredSummary();
-      const beingLen = (window.PART1_BEING_DRILL || []).length;
-      const btnBeing = document.getElementById('btnP1ModeBeing');
-      if (btnBeing && beingLen) btnBeing.textContent = `⚡ Bẫy being vs tĩnh (${beingLen} câu)`;
-      const btnBeingRestart = document.getElementById('btnP1BeingRestart');
-      if (btnBeingRestart && beingLen) btnBeingRestart.textContent = `🔄 Xáo trộn luyện lại ${beingLen} câu`;
     }
 
     function loadP1Progress() {
@@ -5277,10 +4827,6 @@
         p1TestVoiceTimer = null;
       }
       updateP1VoiceStatusBadge();
-      const p2Badge = document.getElementById('p2AccentBadge');
-      if (p2Badge && p2CurrentQSpeaker && p2CurrentAnsSpeaker) {
-        p2Badge.textContent = `Q: ${p2CurrentQSpeaker.badge} → A/B/C: ${p2CurrentAnsSpeaker.badge}`;
-      }
     }
 
     function testEtsRandomVoice() {
@@ -5299,10 +4845,6 @@
       const st = document.getElementById('p1VoiceStatus');
       if (st && currentPart === 1) {
         st.innerHTML = `🎲 <strong>Đang thử:</strong> ${escapeHtml(sp.badge)}`;
-      }
-      const p2Badge = document.getElementById('p2AccentBadge');
-      if (p2Badge && currentPart === 2) {
-        p2Badge.textContent = `🎲 Thử: ${sp.badge}`;
       }
       p1TestVoiceTimer = setTimeout(restoreTestVoiceBadges, 6500);
       speakP1Text(line, sp, baseRate, restoreTestVoiceBadges);
@@ -5553,7 +5095,6 @@
     }
 
     function stopP1Audio() {
-      p1ShadowActive = false;
       p1PassiveActive = false;
       p1ShadowToken++;
       p1AudioRunToken++;
@@ -5575,10 +5116,6 @@
         try { window.speechSynthesis.cancel(); } catch (e) { }
       }
       highlightP1PlayingCard(null);
-      const btnShadow = document.getElementById('btnP1ShadowPlay');
-      if (btnShadow) {
-        btnShadow.textContent = '▶ Shadowing (Đa giọng ETS)';
-      }
       const btnPassive = document.getElementById('btnP1PassivePlay');
       if (btnPassive) {
         btnPassive.textContent = '🎧 Nghe thụ động A–Z (Từ → Nghĩa → Câu → Dịch)';
@@ -5703,32 +5240,6 @@
         studyEl.innerHTML = html;
       }
 
-      const quizBase = p1QuizCoreOnly ? getP1TierPool('core') : (window.PART1_VOCAB || []);
-      const quizEl = document.getElementById('p1QuizGroupPills');
-      if (quizEl) {
-        let html = `<button type="button" class="p1-pill ${p1QuizGroup === 'all' ? 'active' : ''}" onclick="setP1QuizGroup('all')">Tất cả (${quizBase.length})</button>`;
-        groups.forEach(g => {
-          const cnt = quizBase.filter(v => v.group === g.id).length;
-          html += `<button type="button" class="p1-pill ${p1QuizGroup === g.id ? 'active' : ''}" onclick="setP1QuizGroup('${g.id}')">${escapeHtml(g.short)} (${cnt})</button>`;
-        });
-        quizEl.innerHTML = html;
-      }
-    }
-
-    function setPart1Mode(mode) {
-      stopP1Audio();
-      p1Mode = mode;
-      document.getElementById('btnP1ModeStudy')?.classList.toggle('btn-primary', mode === 'study');
-      document.getElementById('btnP1ModeBeing')?.classList.toggle('btn-primary', mode === 'being');
-      document.getElementById('btnP1ModeQuiz')?.classList.toggle('btn-primary', mode === 'quiz');
-      const studyView = document.getElementById('p1StudyView');
-      const beingView = document.getElementById('p1BeingView');
-      const quizView = document.getElementById('p1QuizView');
-      if (studyView) studyView.style.display = (mode === 'study') ? 'flex' : 'none';
-      if (beingView) beingView.style.display = (mode === 'being') ? 'flex' : 'none';
-      if (quizView) quizView.style.display = (mode === 'quiz') ? 'flex' : 'none';
-      if (mode === 'being') startP1BeingDrill();
-      if (mode === 'quiz') startP1QuizSession();
     }
 
     function setP1GroupFilter(grp) {
@@ -5897,7 +5408,7 @@
       highlightP1PlayingCard(id);
       const text = (kind === 'word') ? item.speakWord : item.example;
       speakP1Text(text, accent, p1Speed, () => {
-        if (!p1ShadowActive && !p1PassiveActive && p1ActiveCardId === id) {
+        if (!p1PassiveActive && p1ActiveCardId === id) {
           highlightP1PlayingCard(null);
         }
       });
@@ -5910,7 +5421,7 @@
       if (!pair || !pair.ex) return;
       highlightP1PlayingCard(id);
       speakP1Text(pair.ex, accent, p1Speed, () => {
-        if (!p1ShadowActive && !p1PassiveActive && p1ActiveCardId === id) {
+        if (!p1PassiveActive && p1ActiveCardId === id) {
           highlightP1PlayingCard(null);
         }
       });
@@ -5957,85 +5468,6 @@
       const el = document.getElementById('p1MasteredSummary');
       const total = (window.PART1_VOCAB || []).length;
       if (el) el.textContent = `✓ Đã thuộc: ${p1Mastered.size} / ${total}`;
-    }
-
-    function toggleP1Shadowing() {
-      if (p1ShadowActive) {
-        stopP1Audio();
-        return;
-      }
-      unlockSharedAudio();
-      stopP1Audio();
-      const list = getFilteredP1Vocab();
-      if (list.length === 0) return;
-
-      p1ShadowActive = true;
-      const myToken = ++p1ShadowToken;
-      const btn = document.getElementById('btnP1ShadowPlay');
-      if (btn) btn.textContent = '⏹ Dừng Shadowing';
-
-      let idx = 0;
-      function scheduleNext(fn, delay) {
-        if (p1ChainTimer) clearTimeout(p1ChainTimer);
-        p1ChainTimer = setTimeout(() => {
-          p1ChainTimer = null;
-          if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-          fn();
-        }, delay);
-      }
-
-      function runNext() {
-        if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-        if (idx >= list.length) {
-          stopP1Audio();
-          return;
-        }
-        const item = list[idx];
-        highlightP1PlayingCard(item.id);
-        p1SkipCallback = () => {
-          if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-          if (p1ChainTimer) { clearTimeout(p1ChainTimer); p1ChainTimer = null; }
-          idx++;
-          runNext();
-        };
-
-        const pairs = (Array.isArray(item.audioPairs) && item.audioPairs.length > 0)
-          ? item.audioPairs
-          : [{ en: item.speakWord, ex: item.example }];
-
-        let pIdx = 0;
-        function runPair() {
-          if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-          if (pIdx >= pairs.length) {
-            idx++;
-            scheduleNext(runNext, 950);
-            return;
-          }
-          const p = pairs[pIdx];
-          const exEn = p.ex || item.example;
-          const tag = pairs.length > 1 ? ` [${pIdx + 1}/${pairs.length}: ${p.en}]` : '';
-          const sp1 = pickEtsSpeaker('mix');
-          const sp2 = pickEtsSpeaker('mix', { excludeAccent: sp1.accent, excludeKey: sp1.key });
-          updateP1NowPlayingBar(`▶ Shadowing ${idx + 1} / ${list.length}: ${item.phrase}${tag} (${sp1.badge} → ${sp2.badge})`);
-          speakP1Text(p.en, sp1, p1Speed, () => {
-            if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-            scheduleNext(() => {
-              speakP1Text(exEn, sp1, p1Speed, () => {
-                if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-                scheduleNext(() => {
-                  speakP1Text(exEn, sp2, p1Speed, () => {
-                    if (!p1ShadowActive || myToken !== p1ShadowToken) return;
-                    pIdx++;
-                    scheduleNext(runPair, pIdx < pairs.length ? 650 : 100);
-                  });
-                }, 500);
-              });
-            }, 400);
-          });
-        }
-        runPair();
-      }
-      runNext();
     }
 
     // Nghe thụ động A–Z: Từ (nhanh → chậm) → Nghĩa Việt → Câu (chậm → nhanh, đa giọng ETS) → Dịch Việt → Nghe lại câu
@@ -6153,304 +5585,14 @@
       runPassiveItem();
     }
 
-    // ==================== PART 1 MINI-DRILL: BẪY BEING VS HAVE BEEN ====================
-    function startP1BeingDrill() {
-      stopP1Audio();
-      p1BeingPool = shuffleArray(window.PART1_BEING_DRILL || []);
-      p1BeingIdx = 0;
-      p1BeingCorrect = 0;
-      p1BeingWrong = 0;
-      p1BeingStreak = 0;
-      document.getElementById('p1BeingCard').style.display = 'flex';
-      document.getElementById('p1BeingSummary').style.display = 'none';
-      updateP1BeingStats();
-      renderP1BeingQuestion();
-    }
-
-    function updateP1BeingStats() {
-      document.getElementById('p1BCorrect').textContent = p1BeingCorrect;
-      document.getElementById('p1BWrong').textContent = p1BeingWrong;
-      document.getElementById('p1BStreak').textContent = p1BeingStreak;
-    }
-
-    function renderP1BeingQuestion() {
-      if (p1BeingIdx >= p1BeingPool.length) {
-        document.getElementById('p1BeingCard').style.display = 'none';
-        document.getElementById('p1BeingSummary').style.display = 'flex';
-        document.getElementById('p1BeingFinalScore').textContent = `${p1BeingCorrect} / ${p1BeingPool.length}`;
-        return;
-      }
-      p1BeingAnswered = false;
-      const item = p1BeingPool[p1BeingIdx];
-      p1BeingSpeaker = pickEtsSpeaker('mix');
-      p1BeingAccent = p1BeingSpeaker.accent;
-      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${p1BeingSpeaker.badge})`;
-
-      const bYes = document.getElementById('btnBeingYes');
-      const bNo = document.getElementById('btnBeingNo');
-      [bYes, bNo].forEach(b => {
-        b.disabled = false;
-        b.classList.remove('selected-correct', 'selected-wrong', 'show-correct');
-      });
-      document.getElementById('p1BeingReveal')?.classList.remove('show');
-      document.getElementById('btnP1BeingNext').textContent = (p1BeingIdx === p1BeingPool.length - 1) ? 'Xem kết quả 🏁' : 'Câu tiếp theo ▶';
-
-      speakP1Text(item.sentence, p1BeingSpeaker, p1Speed);
-    }
-
-    function replayP1Being(accentOrSpeaker, rate) {
-      unlockSharedAudio();
-      const item = p1BeingPool[p1BeingIdx];
-      if (!item) return;
-      const opts = (accentOrSpeaker === 'mix' && p1BeingSpeaker)
-        ? { excludeAccent: p1BeingSpeaker.accent, excludeKey: p1BeingSpeaker.key }
-        : {};
-      const sp = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
-        ? accentOrSpeaker
-        : pickEtsSpeaker(accentOrSpeaker || 'mix', opts);
-      p1BeingSpeaker = sp;
-      p1BeingAccent = sp.accent;
-      document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${sp.badge} • ${rate}x)`;
-      speakP1Text(item.sentence, sp, rate);
-    }
-
-    function answerP1Being(userSaysBeing) {
-      if (p1BeingAnswered) return;
-      const item = p1BeingPool[p1BeingIdx];
-      if (!item) return;
-      p1BeingAnswered = true;
-
-      const isCorrect = (userSaysBeing === item.isBeing);
-      if (isCorrect) {
-        p1BeingCorrect++;
-        p1BeingStreak++;
-        playSound('correct');
-      } else {
-        p1BeingWrong++;
-        p1BeingStreak = 0;
-        playSound('wrong');
-      }
-      updateP1BeingStats();
-
-      const bYes = document.getElementById('btnBeingYes');
-      const bNo = document.getElementById('btnBeingNo');
-      bYes.disabled = true;
-      bNo.disabled = true;
-      (item.isBeing ? bYes : bNo).classList.add('show-correct');
-      const chosenBtn = userSaysBeing ? bYes : bNo;
-      chosenBtn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
-
-      const verdict = document.getElementById('p1BeingVerdict');
-      verdict.textContent = isCorrect
-        ? `🎉 Chuẩn tai! Cụm khóa: "${item.highlight}"`
-        : `💡 Suýt sập bẫy! Cụm khóa: "${item.highlight}"`;
-      verdict.style.color = isCorrect ? 'var(--correct)' : 'var(--wrong)';
-
-      const safeSent = escapeHtml(item.sentence).replace(
-        escapeHtml(item.highlight),
-        `<span class="th-chip">${escapeHtml(item.highlight)}</span>`
-      );
-      document.getElementById('p1BeingSentenceEn').innerHTML = `"${safeSent}"`;
-      document.getElementById('p1BeingSentenceVi').textContent = `↳ ${item.vi}`;
-      document.getElementById('p1BeingNote').innerHTML = `⚠️ <strong>Giải thích:</strong> ${escapeHtml(item.note)}`;
-      document.getElementById('p1BeingReveal')?.classList.add('show');
-    }
-
-    function nextP1Being() {
-      stopP1Audio();
-      p1BeingIdx++;
-      renderP1BeingQuestion();
-    }
-
-    // ==================== PART 1 LISTENING REFLEX QUIZ (CHỌN NGHĨA ĐỘNG TỪ — KHÔNG LỘ QUA DANH TỪ) ====================
-    function setP1QuizAccent(pref) {
-      p1QuizAccentPref = pref;
-      document.getElementById('p1QAccMix')?.classList.toggle('active', pref === 'mix');
-      document.getElementById('p1QAccUS')?.classList.toggle('active', pref === 'US');
-      document.getElementById('p1QAccUK')?.classList.toggle('active', pref === 'UK');
-      document.getElementById('p1QAccAU')?.classList.toggle('active', pref === 'AU');
-      if (p1Mode === 'quiz' && !p1QuizAnswered) {
-        replayP1Quiz(pref, p1Speed);
-      }
-    }
-
-    function toggleP1QuizTier() {
-      p1QuizCoreOnly = !p1QuizCoreOnly;
-      const btn = document.getElementById('p1QTierCore');
-      if (btn) {
-        btn.classList.toggle('active', p1QuizCoreOnly);
-        btn.textContent = p1QuizCoreOnly ? '🔥 Chỉ Lõi 450+' : '⭐ Tất cả (Gồm 550+)';
-      }
-      renderPart1GroupPills();
-      startP1QuizSession();
-    }
-
-    function setP1QuizGroup(grp) {
-      p1QuizGroup = grp;
-      renderPart1GroupPills();
-      startP1QuizSession();
-    }
-
-    function startP1QuizSession() {
-      stopP1Audio();
-      const base = p1QuizCoreOnly ? getP1TierPool('core') : (window.PART1_VOCAB || []);
-      const filtered = (p1QuizGroup === 'all') ? base : base.filter(x => x.group === p1QuizGroup);
-      p1QuizPool = shuffleNoAdjacentGroup(filtered, x => x.group);
-      p1QuizIndex = 0;
-      p1QuizCorrect = 0;
-      p1QuizWrong = 0;
-      p1QuizStreak = 0;
-      document.getElementById('p1QuizCard').style.display = 'flex';
-      document.getElementById('p1QuizSummary').style.display = 'none';
-      updateP1QuizStats();
-      renderP1QuizQuestion();
-    }
-
-    function updateP1QuizStats() {
-      document.getElementById('p1QCorrect').textContent = p1QuizCorrect;
-      document.getElementById('p1QWrong').textContent = p1QuizWrong;
-      document.getElementById('p1QStreak').textContent = p1QuizStreak;
-    }
-
-    function renderP1QuizQuestion() {
-      if (p1QuizPool.length === 0) return;
-      if (p1QuizIndex >= p1QuizPool.length) {
-        document.getElementById('p1QuizCard').style.display = 'none';
-        document.getElementById('p1QuizSummary').style.display = 'flex';
-        const pct = Math.round((p1QuizCorrect / p1QuizPool.length) * 100);
-        document.getElementById('p1QuizFinalPct').textContent = `${pct}%`;
-        document.getElementById('p1QuizFinalCounts').textContent = `Đúng ${p1QuizCorrect} / ${p1QuizPool.length} câu (Sai ${p1QuizWrong} câu)`;
-        return;
-      }
-
-      p1QuizAnswered = false;
-      const item = p1QuizPool[p1QuizIndex];
-      p1QuizCurrentSpeaker = pickEtsSpeaker(p1QuizAccentPref);
-      p1QuizCurrentAccent = p1QuizCurrentSpeaker.accent;
-
-      document.getElementById('p1QuizCounterTag').textContent = `Nghe phản xạ Part 1 • Câu ${p1QuizIndex + 1} / ${p1QuizPool.length} (${getP1GroupShort(item.group)})`;
-      document.getElementById('p1QuizAccentBadge').textContent = `🔊 Đang phát: ${p1QuizCurrentSpeaker.badge}`;
-
-      // Hiển thị opt.meaning (nghĩa động từ / trạng thái cốt lõi) thay vì dịch cả câu để ép tai bắt đúng động từ!
-      const all = window.PART1_VOCAB || [];
-      let distractors = shuffleArray(all.filter(x => x.id !== item.id && x.group === item.group)).slice(0, 3);
-      if (distractors.length < 3) {
-        const extra = shuffleArray(all.filter(x => x.id !== item.id && !distractors.includes(x))).slice(0, 3 - distractors.length);
-        distractors = [...distractors, ...extra];
-      }
-      p1QuizOptionsList = shuffleArray([item, ...distractors]);
-
-      const container = document.getElementById('p1QuizOptions');
-      const keys = ['A', 'B', 'C', 'D'];
-      container.innerHTML = p1QuizOptionsList.map((opt, idx) => `
-        <button type="button" class="option-item" id="p1QOpt_${idx}" onclick="onSelectP1QuizOption(${idx})">
-          <span class="option-key">${keys[idx]}</span>
-          <span class="option-text">${escapeHtml(opt.meaning)}</span>
-        </button>
-      `).join('');
-
-      document.getElementById('p1QuizReveal')?.classList.remove('show');
-      document.getElementById('btnP1QuizNext').textContent = (p1QuizIndex === p1QuizPool.length - 1) ? 'Xem kết quả 🏁' : 'Câu nghe tiếp theo ▶';
-
-      speakP1Text(item.example, p1QuizCurrentSpeaker, p1Speed);
-    }
-
-    function replayP1Quiz(accentOrSpeaker, rate) {
-      unlockSharedAudio();
-      const item = p1QuizPool[p1QuizIndex];
-      if (!item) return;
-      const opts = (accentOrSpeaker === 'mix' && p1QuizCurrentSpeaker)
-        ? { excludeAccent: p1QuizCurrentSpeaker.accent, excludeKey: p1QuizCurrentSpeaker.key }
-        : {};
-      const sp = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
-        ? accentOrSpeaker
-        : pickEtsSpeaker(accentOrSpeaker || 'mix', opts);
-      p1QuizCurrentSpeaker = sp;
-      p1QuizCurrentAccent = sp.accent;
-      document.getElementById('p1QuizAccentBadge').textContent = `🔊 ${sp.badge} • ${rate}x`;
-      speakP1Text(item.example, sp, rate);
-    }
-
-    function onSelectP1QuizOption(idx) {
-      if (p1QuizAnswered) return;
-      const item = p1QuizPool[p1QuizIndex];
-      const chosen = p1QuizOptionsList[idx];
-      if (!item || !chosen) return;
-
-      p1QuizAnswered = true;
-      const isCorrect = (chosen.id === item.id);
-      if (isCorrect) {
-        p1QuizCorrect++;
-        p1QuizStreak++;
-        playSound('correct');
-      } else {
-        p1QuizWrong++;
-        p1QuizStreak = 0;
-        playSound('wrong');
-      }
-      updateP1QuizStats();
-
-      p1QuizOptionsList.forEach((opt, i) => {
-        const btn = document.getElementById(`p1QOpt_${i}`);
-        if (!btn) return;
-        btn.disabled = true;
-        if (opt.id === item.id) btn.classList.add('show-correct');
-        if (i === idx) btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
-      });
-
-      const verdict = document.getElementById('p1QuizVerdict');
-      verdict.textContent = isCorrect
-        ? `🎉 Chính xác! Cụm khóa: "${item.phrase}"`
-        : `💡 Chưa đúng! Cụm khóa: "${item.phrase}"`;
-      verdict.style.color = isCorrect ? 'var(--correct)' : 'var(--wrong)';
-
-      document.getElementById('p1QuizLinking').textContent = `👂 ${item.linking}`;
-      document.getElementById('p1QuizSentenceEn').textContent = `"${item.example}"`;
-      document.getElementById('p1QuizSentenceVi').textContent = `↳ ${item.exampleVi}`;
-      document.getElementById('p1QuizTrap').innerHTML = `⚠️ <strong>Mẹo / Bẫy ETS:</strong> ${escapeHtml(item.trap)}`;
-      document.getElementById('p1QuizReveal')?.classList.add('show');
-    }
-
-    function nextP1QuizQuestion() {
-      stopP1Audio();
-      p1QuizIndex++;
-      renderP1QuizQuestion();
-    }
-
-    // ==================== PART 2 Q&A LISTENING ENGINE ====================
-    let p2Mode = 'practice'; // 'practice' | 'cue' | 'passive' | 'guide'
+    // ==================== PART 2 PASSIVE LISTENING ENGINE ====================
+    let p2Mode = 'passive'; // 'passive' | 'guide'
     let p2AccentPref = 'mix'; // 'mix' | 'US' | 'UK' | 'AU'
-    let p2CurrentAccent = 'US';
-    let p2CurrentQSpeaker = null;
-    let p2CurrentAnsSpeaker = null;
     let p2Speed = 1.0;
-
-    // Practice A/B/C state
-    let p2Tier = 'core'; // 'core' | 'all'
-    let p2GroupFilter = 'all';
-    let p2Pool = [];
-    let p2Index = 0;
-    let p2Answered = false;
-    let p2PeekVisible = false;
-    let p2StruckSet = new Set();
-    let p2Correct = 0;
-    let p2Wrong = 0;
-    let p2Streak = 0;
-    let p2WrongIds = new Set();
-
-    // Cue (2-first-words) Drill state
-    let p2CuePool = [];
-    let p2CueIdx = 0;
-    let p2CueChoices = [];
-    let p2CueAnswered = false;
-    let p2CueCorrect = 0;
-    let p2CueWrong = 0;
-    let p2CueStreak = 0;
 
     // Passive Q&A state
     let p2PasStyle = 'podcast'; // 'podcast' | 'quick'
     let p2ThinkSec = 3;
-    let p2PasTier = 'core';
     let p2PasGroup = 'all';
     let p2PasOrderMode = 'random'; // 'random' | 'seq'
     let p2PasShuffledList = [];
@@ -6465,21 +5607,10 @@
 
     function initPart2Studio() {
       if (!window.PART2_QUESTIONS) return;
-      const totalCnt = window.PART2_QUESTIONS.length;
-      const coreCnt = window.PART2_QUESTIONS.filter(x => x.core !== false).length;
-      const tCore = document.getElementById('p2TierCore');
-      if (tCore) tCore.textContent = `🔥 Lõi 450+ (${coreCnt} câu)`;
-      const tAll = document.getElementById('p2TierAll');
-      if (tAll) tAll.textContent = `⭐ Tất cả (${totalCnt} câu)`;
-      const pCore = document.getElementById('p2PasCore');
-      if (pCore) pCore.textContent = `🔥 Lõi 450+ (${coreCnt} câu)`;
-      const pAll = document.getElementById('p2PasAll');
-      if (pAll) pAll.textContent = `⭐ Tất cả (${totalCnt} câu)`;
       renderPart2Rules();
       renderPart2GroupPills();
       renderPart2PassiveCards();
       renderPart2Guide();
-      startP2PracticeSession(false);
     }
 
     function stopP2Audio() {
@@ -6490,7 +5621,6 @@
         clearTimeout(p2ChainTimer);
         p2ChainTimer = null;
       }
-      setP2StagePill(null);
       highlightP2PassiveCard(null);
       // Dừng engine audio dùng chung mà không vòng lặp vô hạn
       p1AudioRunToken++;
@@ -6525,13 +5655,7 @@
       }, delay);
     }
 
-    function setP2StagePill(stage) {
-      ['Q', 'A', 'B', 'C'].forEach(s => {
-        document.getElementById(`p2Pill${s}`)?.classList.toggle('active', s === stage);
-      });
-    }
-
-    function togglePart2Rules() {
+        function togglePart2Rules() {
       const drawer = document.getElementById('p2RulesDrawer');
       const btn = document.getElementById('btnP2RulesToggle');
       const bar = document.getElementById('p2RulesCompactBar');
@@ -6557,17 +5681,12 @@
     function setPart2Mode(mode) {
       stopP2Audio();
       p2Mode = mode;
-      document.getElementById('p2PracticeView').style.display = (mode === 'practice') ? 'flex' : 'none';
-      document.getElementById('p2CueView').style.display = (mode === 'cue') ? 'flex' : 'none';
       document.getElementById('p2PassiveView').style.display = (mode === 'passive') ? 'flex' : 'none';
       document.getElementById('p2GuideView').style.display = (mode === 'guide') ? 'flex' : 'none';
 
-      document.getElementById('btnP2ModePractice')?.classList.toggle('btn-primary', mode === 'practice');
-      document.getElementById('btnP2ModeCue')?.classList.toggle('btn-primary', mode === 'cue');
       document.getElementById('btnP2ModePassive')?.classList.toggle('btn-primary', mode === 'passive');
       document.getElementById('btnP2ModeGuide')?.classList.toggle('btn-primary', mode === 'guide');
 
-      if (mode === 'cue' && p2CuePool.length === 0) startP2CueDrill();
       if (mode === 'passive') renderPart2PassiveCards();
     }
 
@@ -6577,13 +5696,6 @@
       document.getElementById('p2AccUS')?.classList.toggle('active', acc === 'US');
       document.getElementById('p2AccUK')?.classList.toggle('active', acc === 'UK');
       document.getElementById('p2AccAU')?.classList.toggle('active', acc === 'AU');
-      p2CurrentQSpeaker = pickEtsSpeaker(acc);
-      p2CurrentAnsSpeaker = (acc === 'mix')
-        ? pickEtsSpeaker('mix', { excludeAccent: p2CurrentQSpeaker.accent, excludeKey: p2CurrentQSpeaker.key })
-        : pickEtsSpeaker(acc, { excludeKey: p2CurrentQSpeaker.key });
-      p2CurrentAccent = p2CurrentQSpeaker.accent;
-      const badge = document.getElementById('p2AccentBadge');
-      if (badge) badge.textContent = `Q: ${p2CurrentQSpeaker.badge} → A/B/C: ${p2CurrentAnsSpeaker.badge}`;
     }
 
     function setP2Speed(spd) {
@@ -6593,25 +5705,9 @@
       document.getElementById('p2Spd110')?.classList.toggle('active', spd === 1.1);
     }
 
-    function getP2TierQuestions(tier) {
-      const all = window.PART2_QUESTIONS || [];
-      return tier === 'core' ? all.filter(x => x.core !== false) : all;
-    }
-
     function renderPart2GroupPills() {
       const groups = window.PART2_GROUPS || [];
-      const pracPool = getP2TierQuestions(p2Tier);
-      const pracEl = document.getElementById('p2GroupPills');
-      if (pracEl) {
-        const pills = [`<button type="button" class="p1-pill ${p2GroupFilter === 'all' ? 'active' : ''}" onclick="setP2Group('all')">Tất cả (${pracPool.length})</button>`];
-        groups.forEach(g => {
-          const cnt = pracPool.filter(x => x.group === g.id).length;
-          pills.push(`<button type="button" class="p1-pill ${p2GroupFilter === g.id ? 'active' : ''}" onclick="setP2Group('${g.id}')">${escapeHtml(g.short)} (${cnt})</button>`);
-        });
-        pracEl.innerHTML = pills.join('');
-      }
-
-      const pasPool = getP2TierQuestions(p2PasTier);
+      const pasPool = window.PART2_QUESTIONS || [];
       const pasEl = document.getElementById('p2PasGroupPills');
       if (pasEl) {
         const pills = [`<button type="button" class="p1-pill ${p2PasGroup === 'all' ? 'active' : ''}" onclick="setP2PassiveGroup('all')">Tất cả (${pasPool.length})</button>`];
@@ -6623,404 +5719,9 @@
       }
     }
 
-    function setP2Tier(tier) {
-      p2Tier = tier;
-      document.getElementById('p2TierCore')?.classList.toggle('active', tier === 'core');
-      document.getElementById('p2TierAll')?.classList.toggle('active', tier === 'all');
-      document.getElementById('p2BtnMiniTest')?.classList.remove('active');
-      renderPart2GroupPills();
-      startP2PracticeSession(true);
-    }
-
-    function setP2Group(grp) {
-      p2GroupFilter = grp;
-      document.getElementById('p2BtnMiniTest')?.classList.remove('active');
-      renderPart2GroupPills();
-      startP2PracticeSession(true);
-    }
-
-    function startP2PracticeSession(autoPlay = true) {
-      stopP2Audio();
-      document.getElementById('p2BtnMiniTest')?.classList.remove('active');
-      const base = getP2TierQuestions(p2Tier);
-      const filtered = p2GroupFilter === 'all' ? base : base.filter(x => x.group === p2GroupFilter);
-      p2Pool = shuffleNoAdjacentGroup(filtered, x => x.group);
-      p2Index = 0;
-      p2Correct = 0;
-      p2Wrong = 0;
-      p2Streak = 0;
-      document.getElementById('p2PracticeCard').style.display = 'flex';
-      document.getElementById('p2PracticeSummary').style.display = 'none';
-      updateP2Stats();
-      renderP2PracticeQuestion(autoPlay);
-    }
-
-    function startP2MiniTest() {
-      stopP2Audio();
-      document.getElementById('p2BtnMiniTest')?.classList.add('active');
-      const all = shuffleNoAdjacentGroup(getP2TierQuestions(p2Tier), x => x.group);
-      p2Pool = all.slice(0, Math.min(25, all.length));
-      p2Index = 0;
-      p2Correct = 0;
-      p2Wrong = 0;
-      p2Streak = 0;
-      document.getElementById('p2PracticeCard').style.display = 'flex';
-      document.getElementById('p2PracticeSummary').style.display = 'none';
-      updateP2Stats();
-      renderP2PracticeQuestion(true);
-    }
-
-    function startP2ReviewWrong() {
-      if (p2WrongIds.size === 0) return;
-      stopP2Audio();
-      document.getElementById('p2BtnMiniTest')?.classList.remove('active');
-      const all = window.PART2_QUESTIONS || [];
-      p2Pool = shuffleNoAdjacentGroup(all.filter(x => p2WrongIds.has(x.id)), x => x.group);
-      p2Index = 0;
-      p2Correct = 0;
-      p2Wrong = 0;
-      p2Streak = 0;
-      document.getElementById('p2PracticeCard').style.display = 'flex';
-      document.getElementById('p2PracticeSummary').style.display = 'none';
-      updateP2Stats();
-      renderP2PracticeQuestion(true);
-    }
-
-    function updateP2Stats() {
-      document.getElementById('p2StatCorrect').textContent = p2Correct;
-      document.getElementById('p2StatWrong').textContent = p2Wrong;
-      document.getElementById('p2StatStreak').textContent = p2Streak;
-      const wBtn = document.getElementById('p2BtnReviewWrong');
-      const wCnt = document.getElementById('p2WrongBtnCnt');
-      if (wCnt) wCnt.textContent = p2WrongIds.size;
-      if (wBtn) wBtn.style.display = p2WrongIds.size > 0 ? 'inline-flex' : 'none';
-    }
-
-    function renderP2PracticeQuestion(autoPlay = true) {
-      if (p2Index >= p2Pool.length) {
-        stopP2Audio();
-        document.getElementById('p2PracticeCard').style.display = 'none';
-        document.getElementById('p2PracticeSummary').style.display = 'flex';
-        const pct = p2Pool.length ? Math.round((p2Correct / p2Pool.length) * 100) : 0;
-        document.getElementById('p2FinalPct').textContent = `${pct}%`;
-        document.getElementById('p2FinalCounts').textContent = `Đúng ${p2Correct} / ${p2Pool.length} câu`;
-        const sumWrong = document.getElementById('p2SumReviewWrongBtn');
-        if (sumWrong) sumWrong.style.display = p2WrongIds.size > 0 ? 'inline-flex' : 'none';
-        return;
-      }
-
-      p2Answered = false;
-      p2PeekVisible = false;
-      p2StruckSet = new Set();
-      const q = p2Pool[p2Index];
-
-      p2CurrentQSpeaker = pickEtsSpeaker(p2AccentPref);
-      p2CurrentAnsSpeaker = (p2AccentPref === 'mix')
-        ? pickEtsSpeaker('mix', { excludeAccent: p2CurrentQSpeaker.accent, excludeKey: p2CurrentQSpeaker.key })
-        : pickEtsSpeaker(p2AccentPref, { excludeKey: p2CurrentQSpeaker.key });
-      p2CurrentAccent = p2CurrentQSpeaker.accent;
-      document.getElementById('p2CounterTag').textContent = `Part 2 • Câu ${p2Index + 1} / ${p2Pool.length}`;
-      document.getElementById('p2AccentBadge').textContent = `Q: ${p2CurrentQSpeaker.badge} → A/B/C: ${p2CurrentAnsSpeaker.badge}`;
-
-      const peekBtn = document.getElementById('btnP2PeekText');
-      if (peekBtn) peekBtn.textContent = '👁 Hé chữ';
-      const peekBox = document.getElementById('p2PeekQuestionBox');
-      if (peekBox) {
-        peekBox.style.display = 'none';
-        peekBox.textContent = `Q: "${q.question}"`;
-      }
-
-      const listEl = document.getElementById('p2ChoiceList');
-      listEl.innerHTML = q.options.map(opt => `
-        <div class="p2-choice-row" id="p2Row_${opt.key}">
-          <button type="button" class="p2-choice-main" id="p2Opt_${opt.key}" onclick="onSelectP2Option('${opt.key}')">
-            <span class="option-key">${opt.key}</span>
-            <span class="option-text" id="p2OptTxt_${opt.key}" style="font-weight:700; color:var(--text-muted);">
-              Chọn đáp án (${opt.key}) — bấm nghe để phán đoán
-            </span>
-          </button>
-          <button type="button" class="p2-opt-play-btn" onclick="playP2SingleOption('${opt.key}')" title="Nghe lại riêng câu ${opt.key}">🔊</button>
-          <button type="button" class="p2-strike-btn" id="p2Strike_${opt.key}" onclick="toggleP2Strike('${opt.key}')" title="Kỹ thuật 3 ngón tay: gạch bỏ đáp án bẫy">✕ Gạch</button>
-        </div>
-      `).join('');
-
-      document.getElementById('p2PracticeReveal')?.classList.remove('show');
-      document.getElementById('btnP2Next').textContent = (p2Index === p2Pool.length - 1) ? 'Xem kết quả 🏁' : 'Câu tiếp theo ▶';
-
-      if (autoPlay && currentPart === 2 && p2Mode === 'practice') {
-        playP2FullQuestion(p2Speed);
-      }
-    }
-
-    function toggleP2PeekTranscript() {
-      const q = p2Pool[p2Index];
-      if (!q) return;
-      p2PeekVisible = !p2PeekVisible;
-      const peekBtn = document.getElementById('btnP2PeekText');
-      const peekBox = document.getElementById('p2PeekQuestionBox');
-      if (peekBtn) peekBtn.textContent = p2PeekVisible ? '🙈 Ẩn chữ' : '👁 Hé chữ';
-      if (peekBox) peekBox.style.display = p2PeekVisible ? 'block' : 'none';
-
-      q.options.forEach(opt => {
-        const txt = document.getElementById(`p2OptTxt_${opt.key}`);
-        if (!txt) return;
-        if (p2PeekVisible || p2Answered) {
-          txt.textContent = opt.text;
-          txt.style.color = 'var(--text-main)';
-        } else {
-          txt.textContent = `Chọn đáp án (${opt.key}) — bấm nghe để phán đoán`;
-          txt.style.color = 'var(--text-muted)';
-        }
-      });
-    }
-
-    function toggleP2Strike(key) {
-      if (p2Answered) return;
-      if (p2StruckSet.has(key)) p2StruckSet.delete(key);
-      else p2StruckSet.add(key);
-      document.getElementById(`p2Row_${key}`)?.classList.toggle('is-struck', p2StruckSet.has(key));
-    }
-
-    function playP2FullQuestion(rate = p2Speed) {
-      unlockSharedAudio();
-      const q = p2Pool[p2Index];
-      if (!q) return;
-      stopP2Audio();
-      const token = p2RunToken;
-      const qSp = p2CurrentQSpeaker || pickEtsSpeaker(p2AccentPref);
-      const ansSp = p2CurrentAnsSpeaker || pickEtsSpeaker(p2AccentPref, { excludeAccent: qSp.accent, excludeKey: qSp.key });
-
-      setP2StagePill('Q');
-      speakP1Text(q.question, qSp, rate, () => {
-        if (token !== p2RunToken) return;
-        scheduleP2Step(token, () => {
-          setP2StagePill('A');
-          speakP1Text(`A. ${q.options[0].text}`, ansSp, rate, () => {
-            if (token !== p2RunToken) return;
-            scheduleP2Step(token, () => {
-              setP2StagePill('B');
-              speakP1Text(`B. ${q.options[1].text}`, ansSp, rate, () => {
-                if (token !== p2RunToken) return;
-                scheduleP2Step(token, () => {
-                  setP2StagePill('C');
-                  speakP1Text(`C. ${q.options[2].text}`, ansSp, rate, () => {
-                    if (token !== p2RunToken) return;
-                    setP2StagePill(null);
-                  });
-                }, 520);
-              });
-            }, 520);
-          });
-        }, 680);
-      });
-    }
-
-    function playP2OnlyQuestion(rate = p2Speed) {
-      const q = p2Pool[p2Index];
-      if (!q) return;
-      stopP2Audio();
-      const token = p2RunToken;
-      setP2StagePill('Q');
-      speakP1Text(q.question, p2CurrentQSpeaker || p2CurrentAccent, rate, () => {
-        if (token === p2RunToken) setP2StagePill(null);
-      });
-    }
-
-    function playP2SingleOption(key) {
-      const q = p2Pool[p2Index];
-      if (!q) return;
-      const opt = q.options.find(o => o.key === key);
-      if (!opt) return;
-      stopP2Audio();
-      const token = p2RunToken;
-      const ansSp = p2CurrentAnsSpeaker || pickEtsSpeaker(p2AccentPref);
-      setP2StagePill(key);
-      speakP1Text(`${key}. ${opt.text}`, ansSp, p2Speed, () => {
-        if (token === p2RunToken) setP2StagePill(null);
-      });
-    }
-
-    function onSelectP2Option(chosenKey) {
-      if (p2Answered) return;
-      const q = p2Pool[p2Index];
-      if (!q) return;
-
-      stopP2Audio();
-      p2Answered = true;
-      const isCorrect = (chosenKey === q.answer);
-      if (isCorrect) {
-        p2Correct++;
-        p2Streak++;
-        p2WrongIds.delete(q.id);
-        playSound('correct');
-      } else {
-        p2Wrong++;
-        p2Streak = 0;
-        p2WrongIds.add(q.id);
-        playSound('wrong');
-      }
-      updateP2Stats();
-
-      q.options.forEach(opt => {
-        const btn = document.getElementById(`p2Opt_${opt.key}`);
-        const txt = document.getElementById(`p2OptTxt_${opt.key}`);
-        if (txt) {
-          txt.textContent = opt.text;
-          txt.style.color = 'var(--text-main)';
-        }
-        if (btn) {
-          btn.disabled = true;
-          if (opt.key === q.answer) btn.classList.add('show-correct');
-          if (opt.key === chosenKey) btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
-        }
-      });
-
-      const verdict = document.getElementById('p2Verdict');
-      verdict.textContent = isCorrect
-        ? `🎉 Chuẩn xác! Đáp án đúng là (${q.answer})`
-        : `💡 Chưa đúng! Đáp án đúng là (${q.answer})`;
-      verdict.style.color = isCorrect ? 'var(--correct)' : 'var(--wrong)';
-
-      document.getElementById('p2RuleTag').textContent = `📌 ${q.tag}`;
-      document.getElementById('p2RevQEn').textContent = `Q: ${q.question}`;
-      document.getElementById('p2RevQVi').textContent = `↳ ${q.questionVi}`;
-
-      document.getElementById('p2RevOptions').innerHTML = q.options.map(opt => `
-        <div class="p2-transcript-item ${opt.key === q.answer ? 'is-answer' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:var(--text-main); font-size:0.9rem;">(${opt.key}) ${escapeHtml(opt.text)}</strong>
-            <button type="button" class="p1-mini-btn" onclick="playP2SingleOption('${opt.key}')">🔊</button>
-          </div>
-          <div style="font-size:0.83rem; color:var(--text-muted);">↳ ${escapeHtml(opt.vi)}</div>
-          <div class="p2-trap-pill">${escapeHtml(opt.trapTag)}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('p2RevTip').innerHTML = `💡 <strong>Mẹo 450+:</strong> ${escapeHtml(q.tip)}`;
-      document.getElementById('p2PracticeReveal')?.classList.add('show');
-    }
-
-    function nextP2Practice() {
-      stopP2Audio();
-      p2Index++;
-      renderP2PracticeQuestion(true);
-    }
-
-    // ==================== PART 2 MODE 2: PHẢN XẠ 2 CHỮ ĐẦU ====================
-    function startP2CueDrill() {
-      stopP2Audio();
-      // Chỉ lấy nhóm Lõi 450+ (100% có từ hỏi/dấu hiệu đầu câu rõ ràng, loại câu Trần thuật thuần 550+)
-      const coreQs = (window.PART2_QUESTIONS || []).filter(x => x.core !== false);
-      const all = shuffleNoAdjacentGroup(coreQs, x => x.cueKey || x.group);
-      p2CuePool = all.slice(0, Math.min(25, all.length));
-      p2CueIdx = 0;
-      p2CueCorrect = 0;
-      p2CueWrong = 0;
-      p2CueStreak = 0;
-      document.getElementById('p2CueCard').style.display = 'flex';
-      document.getElementById('p2CueSummary').style.display = 'none';
-      updateP2CueStats();
-      renderP2CueQuestion();
-    }
-
-    function updateP2CueStats() {
-      document.getElementById('p2CueCorrect').textContent = p2CueCorrect;
-      document.getElementById('p2CueWrong').textContent = p2CueWrong;
-      document.getElementById('p2CueStreak').textContent = p2CueStreak;
-    }
-
-    function renderP2CueQuestion() {
-      if (p2CueIdx >= p2CuePool.length) {
-        stopP2Audio();
-        document.getElementById('p2CueCard').style.display = 'none';
-        document.getElementById('p2CueSummary').style.display = 'flex';
-        document.getElementById('p2CueFinalScore').textContent = `${p2CueCorrect} / ${p2CuePool.length}`;
-        return;
-      }
-
-      p2CueAnswered = false;
-      const q = p2CuePool[p2CueIdx];
-      document.getElementById('p2CueCounterTag').textContent = `⚡ Phản xạ 2 chữ đầu • Câu ${p2CueIdx + 1} / ${p2CuePool.length}`;
-
-      const allCues = window.PART2_CUE_CHOICES || [];
-      const correctCue = allCues.find(c => c.key === q.cueKey) || allCues[0];
-      const wrongCues = shuffleArray(allCues.filter(c => c.key !== correctCue.key)).slice(0, 3);
-      p2CueChoices = shuffleArray([correctCue, ...wrongCues]);
-
-      document.getElementById('p2CueOptions').innerHTML = p2CueChoices.map((c, idx) => `
-        <button type="button" class="option-item" id="p2CueOpt_${idx}" onclick="onSelectP2Cue(${idx})" style="flex-direction:column; align-items:flex-start; gap:3px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="option-key">${idx + 1}</span>
-            <span class="option-text" style="font-weight:700;">${escapeHtml(c.label)}</span>
-          </div>
-          <span style="font-size:0.78rem; color:var(--text-muted); margin-left:38px;">${escapeHtml(c.sub)}</span>
-        </button>
-      `).join('');
-
-      document.getElementById('p2CueReveal')?.classList.remove('show');
-      document.getElementById('btnP2CueNext').textContent = (p2CueIdx === p2CuePool.length - 1) ? 'Xem kết quả 🏁' : 'Câu tiếp theo ▶';
-
-      if (currentPart === 2 && p2Mode === 'cue') {
-        replayP2Cue('full');
-      }
-    }
-
-    function replayP2Cue(kind) {
-      const q = p2CuePool[p2CueIdx];
-      if (!q) return;
-      stopP2Audio();
-      const sp = pickEtsSpeaker(p2AccentPref);
-      const isTagQ = /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't|wouldn't|shouldn't|couldn't|haven't|hasn't|have|has|is|are|was|were|do|does|did|will|can|right)\b[^?]*\?$/i.test(q.question);
-      if (kind === 'short' && q.cueKey !== 'choice' && !isTagQ) {
-        speakP1Text(q.firstWords.replace(/\.\.\.$/, ''), sp, p2Speed);
-      } else if (kind === 'slow') {
-        speakP1Text(q.question, sp, 0.78);
-      } else {
-        speakP1Text(q.question, sp, p2Speed);
-      }
-    }
-
-    function onSelectP2Cue(idx) {
-      if (p2CueAnswered) return;
-      const q = p2CuePool[p2CueIdx];
-      const chosen = p2CueChoices[idx];
-      if (!q || !chosen) return;
-      p2CueAnswered = true;
-      const isCorrect = (chosen.key === q.cueKey);
-
-      if (isCorrect) { p2CueCorrect++; p2CueStreak++; playSound('correct'); }
-      else { p2CueWrong++; p2CueStreak = 0; playSound('wrong'); }
-      updateP2CueStats();
-
-      p2CueChoices.forEach((c, i) => {
-        const btn = document.getElementById(`p2CueOpt_${i}`);
-        if (!btn) return;
-        btn.disabled = true;
-        if (c.key === q.cueKey) btn.classList.add('show-correct');
-        if (i === idx) btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
-      });
-
-      const best = q.options.find(o => o.key === q.answer);
-      const verdict = document.getElementById('p2CueVerdict');
-      verdict.textContent = isCorrect ? '🎉 Phản xạ siêu nhanh! Bắt đúng tín hiệu!' : '💡 Hơi nhầm loại câu hỏi — xem 2 chữ đầu nhé!';
-      verdict.style.color = isCorrect ? 'var(--correct)' : 'var(--wrong)';
-      document.getElementById('p2CueFirstChip').textContent = `👂 "${q.firstWords}" • ${q.tag}`;
-      document.getElementById('p2CueFullQ').textContent = `Q: "${q.question}"`;
-      document.getElementById('p2CueFullQVi').textContent = `↳ ${q.questionVi}`;
-      document.getElementById('p2CueBestAns').innerHTML = `✅ <strong>Đáp án chuẩn (${q.answer}):</strong> "${escapeHtml(best.text)}" <br><span style="color:var(--text-muted);">↳ ${escapeHtml(best.vi)}</span>`;
-      document.getElementById('p2CueTip').innerHTML = `💡 <strong>Mẹo 450+:</strong> ${escapeHtml(q.tip)}`;
-      document.getElementById('p2CueReveal')?.classList.add('show');
-    }
-
-    function nextP2Cue() {
-      stopP2Audio();
-      p2CueIdx++;
-      renderP2CueQuestion();
-    }
-
-    // ==================== PART 2 MODE 3: NGHE THỤ ĐỘNG Q → ĐÁP ÁN → DỊCH ====================
+        // ==================== PART 2 MODE 3: NGHE THỤ ĐỘNG Q → ĐÁP ÁN → DỊCH ====================
     function rebuildP2PassiveList() {
-      const base = getP2TierQuestions(p2PasTier);
+      const base = window.PART2_QUESTIONS || [];
       const filtered = p2PasGroup === 'all' ? base : base.filter(x => x.group === p2PasGroup);
       p2PasShuffledList = (p2PasOrderMode === 'random')
         ? shuffleNoAdjacentGroup(filtered, x => x.group)
@@ -7051,16 +5752,6 @@
       document.getElementById('p2PasOrdRandom')?.classList.add('active');
       document.getElementById('p2PasOrdSeq')?.classList.remove('active');
       rebuildP2PassiveList();
-      renderPart2PassiveCards();
-    }
-
-    function setP2PassiveTier(tier) {
-      stopP2Audio();
-      p2PasTier = tier;
-      document.getElementById('p2PasCore')?.classList.toggle('active', tier === 'core');
-      document.getElementById('p2PasAll')?.classList.toggle('active', tier === 'all');
-      rebuildP2PassiveList();
-      renderPart2GroupPills();
       renderPart2PassiveCards();
     }
 
