@@ -2097,7 +2097,7 @@
         min-width: 0;
       }
 
-      .brand > div:last-child {
+      .brand>div:last-child {
         min-width: 0;
       }
 
@@ -2124,7 +2124,7 @@
         display: contents;
       }
 
-      .header-actions > .btn-icon {
+      .header-actions>.btn-icon {
         order: 2;
         width: 34px;
         height: 34px;
@@ -2133,7 +2133,7 @@
         flex-shrink: 0;
       }
 
-      .header-actions > .btn:last-child {
+      .header-actions>.btn:last-child {
         order: 3;
         height: 34px;
         min-height: 34px;
@@ -2195,13 +2195,13 @@
         gap: 8px;
       }
 
-      .panel-row-top > div:last-child {
+      .panel-row-top>div:last-child {
         display: grid !important;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
 
-      .panel-row-top > div:last-child .btn {
+      .panel-row-top>div:last-child .btn {
         width: 100%;
         padding: 8px 8px;
         font-size: 0.8rem;
@@ -2469,13 +2469,13 @@
         font-size: 0.85rem;
       }
 
-      .p2-formula-table td:not(.p2-col-num) + td {
+      .p2-formula-table td:not(.p2-col-num)+td {
         border-top: 1px dashed rgba(148, 163, 184, 0.24);
         padding-top: 7px;
         margin-top: 4px;
       }
 
-      [data-theme="light"] .p2-formula-table td:not(.p2-col-num) + td {
+      [data-theme="light"] .p2-formula-table td:not(.p2-col-num)+td {
         border-top-color: rgba(100, 116, 139, 0.35);
       }
 
@@ -2768,11 +2768,13 @@
               🖼️ Giả sử bức tranh <strong>KHÔNG CÓ NGƯỜI</strong> — nghe băng và quyết định trong 2 giây!
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP1Being('mix', p1Speed)">🔀 Nghe giọng khác</button>
+              <button type="button" class="btn btn-primary" onclick="replayP1Being('mix', p1Speed)">🔀 Nghe giọng
+                khác</button>
               <button type="button" class="btn" onclick="replayP1Being('US', p1Speed)">🇺🇸 Mỹ (US)</button>
               <button type="button" class="btn" onclick="replayP1Being('UK', p1Speed)">🇬🇧 Anh (UK)</button>
               <button type="button" class="btn" onclick="replayP1Being('AU', p1Speed)">🇦🇺 Úc (AU)</button>
-              <button type="button" class="btn" onclick="replayP1Being(p1BeingSpeaker || p1BeingAccent, 0.78)">🐢 Nghe chậm 0.78x</button>
+              <button type="button" class="btn" onclick="replayP1Being(p1BeingSpeaker || p1BeingAccent, 0.78)">🐢 Nghe
+                chậm 0.78x</button>
             </div>
           </div>
 
@@ -2811,7 +2813,8 @@
           <div class="summary-score" id="p1BeingFinalScore">0 / 28</div>
           <p style="color:var(--text-muted); font-size:0.9rem;">Luyện 1 lượt 2 phút mỗi ngày trước khi thi để tai tự
             động gạch <strong>being + V3</strong> mà KHÔNG loại nhầm <strong>V-ing tĩnh</strong>!</p>
-          <button type="button" class="btn btn-primary" id="btnP1BeingRestart" onclick="startP1BeingDrill()">🔄 Xáo trộn luyện lại 28
+          <button type="button" class="btn btn-primary" id="btnP1BeingRestart" onclick="startP1BeingDrill()">🔄 Xáo trộn
+            luyện lại 28
             câu</button>
         </div>
       </div>
@@ -2854,11 +2857,13 @@
                 lõi</strong>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-              <button type="button" class="btn btn-primary" onclick="replayP1Quiz('mix', p1Speed)">🔀 Đổi giọng ngẫu nhiên</button>
+              <button type="button" class="btn btn-primary" onclick="replayP1Quiz('mix', p1Speed)">🔀 Đổi giọng ngẫu
+                nhiên</button>
               <button type="button" class="btn" onclick="replayP1Quiz('US', p1Speed)">🇺🇸 Mỹ (US)</button>
               <button type="button" class="btn" onclick="replayP1Quiz('UK', p1Speed)">🇬🇧 Anh (UK)</button>
               <button type="button" class="btn" onclick="replayP1Quiz('AU', p1Speed)">🇦🇺 Úc (AU)</button>
-              <button type="button" class="btn" onclick="replayP1Quiz(p1QuizCurrentSpeaker || p1QuizCurrentAccent, 0.78)">🐢 Nghe chậm
+              <button type="button" class="btn"
+                onclick="replayP1Quiz(p1QuizCurrentSpeaker || p1QuizCurrentAccent, 0.78)">🐢 Nghe chậm
                 0.78x</button>
             </div>
           </div>
@@ -2910,7 +2915,8 @@
               🎧 Luyện nghe & Phản xạ TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              Mặc định <strong>🔥 Lõi 450+ (62 câu siêu tinh gọn, 100% thuần mẹo)</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No & lặp từ</strong> • Bắt <strong>20 Keyword vạn năng</strong> (KHÔNG loãng, KHÔNG cần nghe hiểu cả câu!)
+              Mặc định <strong>🔥 Lõi 450+ (73 câu làm thuần bằng mẹo)</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch
+              <strong>Yes/No & lặp từ</strong> • Bắt <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu hết câu!)
             </div>
           </div>
 
@@ -2938,7 +2944,8 @@
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart2Rules()">
           ⚡ <strong>Nhớ nhanh Part 2:</strong> Bắt <strong>2 chữ đầu</strong> • Câu <strong>Wh- / A or B</strong> gặp
-          <strong>Yes/No/Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>) • Lặp từ / Đa nghĩa / Gần âm = <strong>85% bẫy</strong> • Bí quá ưu tiên
+          <strong>Yes/No/Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>) • Lặp từ / Đa nghĩa /
+          Gần âm = <strong>85% bẫy</strong> • Bí quá ưu tiên
           <strong>Câu Vạn năng</strong>. <span style="color:var(--accent); font-weight:700;">(Xem 4 mẹo ▸)</span>
         </div>
 
@@ -2956,7 +2963,8 @@
             <button type="button" class="p1-pill" id="p2AccUS" onclick="setP2Accent('US')">🇺🇸 Mỹ (US)</button>
             <button type="button" class="p1-pill" id="p2AccUK" onclick="setP2Accent('UK')">🇬🇧 Anh (UK)</button>
             <button type="button" class="p1-pill" id="p2AccAU" onclick="setP2Accent('AU')">🇦🇺 Úc (AU)</button>
-            <button type="button" class="p1-mini-btn" onclick="testEtsRandomVoice()" title="Nghe thử 1 giọng ngẫu nhiên trong bộ đa giọng ETS">🎲
+            <button type="button" class="p1-mini-btn" onclick="testEtsRandomVoice()"
+              title="Nghe thử 1 giọng ngẫu nhiên trong bộ đa giọng ETS">🎲
               Thử đa giọng</button>
             <button type="button" class="p1-mini-btn" onclick="testP1ViVoice()" title="Nghe thử giọng tiếng Việt">🇻🇳
               Thử giọng Việt</button>
@@ -2975,7 +2983,7 @@
         <div class="p1-panel" style="gap:10px;">
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (62
+              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (73
                 câu)</button>
               <button type="button" class="p1-pill" id="p2TierAll" onclick="setP2Tier('all')">⭐ Tất cả (90 câu)</button>
               <button type="button" class="p1-pill" id="p2BtnMiniTest" onclick="startP2MiniTest()"
@@ -2997,7 +3005,7 @@
 
         <div class="p1-quiz-card" id="p2PracticeCard">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 62</div>
+            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 73</div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent); font-weight:700;"
                 id="p2AccentBadge">🇺🇸 Giọng Mỹ (US)</span>
@@ -3156,7 +3164,7 @@
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="p1-pill active" id="p2PasCore" onclick="setP2PassiveTier('core')">🔥 Lõi 450+
-                (62 câu)</button>
+                (73 câu)</button>
               <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (90
                 câu)</button>
               <button type="button" class="p1-pill active" id="p2PasOrdRandom" onclick="setP2PassiveOrder('random')"
@@ -3179,7 +3187,8 @@
 
           <div
             style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted); padding:7px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast: Ngẫu nhiên không trùng dạng • Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ 3s
+            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast: Ngẫu nhiên không trùng dạng
+              • Số câu → Q (Giọng 1) → A/B/C (Giọng 2) → Chờ 3s
               → Chốt đáp án + Dịch + Giải thích vì sao & bẫy 2 câu sai</strong>
             <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; width:100%;">
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
@@ -3234,9 +3243,13 @@
             🎯 Tinh giản Part 2 cho mục tiêu 450+ — CHỈ cần đúng 3 phản xạ này (không cần dịch cả câu!)
           </div>
           <div style="font-size:0.84rem; color:var(--text-main); line-height:1.65;">
-            <strong>① Bắt 2 chữ đầu:</strong> Nghe <em>Who / Where / When / Why / How / Or / Do-Is-Can / Please / Why don't we</em> để khoanh vùng ngay kiểu đáp án.<br>
-            <strong>② Gạch 1 giây:</strong> Câu <em>Wh- / Or</em> gặp <strong>Yes / No / Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>). Đáp án <strong>lặp từ / na ná âm</strong> câu hỏi → <strong>GẠCH</strong> (không cần học thuộc bảng đa nghĩa hay đồng âm!).<br>
-            <strong>③ Chốt bằng 20 Keyword vạn năng bên dưới:</strong> Không nghe kịp nội dung → nghe trúng <em>would know, takes care of, have to ask, Let me check, Actually, still waiting, Not before...</em> là chọn!
+            <strong>① Bắt 2 chữ đầu:</strong> Nghe <em>Who / Where / When / Why / How / Or / Do-Is-Can / Please / Why
+              don't we</em> để khoanh vùng ngay kiểu đáp án.<br>
+            <strong>② Gạch 1 giây:</strong> Câu <em>Wh- / Or</em> gặp <strong>Yes / No / Sure → GẠCH NGAY</strong> (trừ
+            gợi ý <em>Why don't we / How about</em>). Đáp án <strong>lặp từ / na ná âm</strong> câu hỏi →
+            <strong>GẠCH</strong> (không cần học thuộc bảng đa nghĩa hay đồng âm!).<br>
+            <strong>③ Chốt bằng 20 Keyword vạn năng bên dưới:</strong> Không nghe kịp nội dung → nghe trúng <em>would
+              know, takes care of, have to ask, Let me check, Actually, still waiting, Not before...</em> là chọn!
           </div>
         </div>
 
@@ -3245,7 +3258,9 @@
             🛟 Kho 20 Câu "Vạn năng" & Keyword bắt âm chốt nhanh (Đúng 80–100% ở câu hỏi!)
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted);">
-            Không cần nghe hiểu hết cả câu — chỉ cần tai bắt trúng <strong>🔑 Keyword màu xanh</strong> (bấm 🇺🇸 / 🇬🇧 để nghe quen âm). <strong>⚠️ Lưu ý:</strong> Chỉ áp dụng khi đề là <strong>CÂU HỎI thật</strong> (không dùng mẹo <em>Check with / website</em> cho câu trần thuật kể chuyện!).
+            Không cần nghe hiểu hết cả câu — chỉ cần tai bắt trúng <strong>🔑 Keyword màu xanh</strong> (bấm 🇺🇸 / 🇬🇧
+            để nghe quen âm). <strong>⚠️ Lưu ý:</strong> Chỉ áp dụng khi đề là <strong>CÂU HỎI thật</strong> (không dùng
+            mẹo <em>Check with / website</em> cho câu trần thuật kể chuyện!).
           </div>
           <div class="p2-guide-grid" id="p2UniversalGrid"></div>
         </div>
@@ -3253,8 +3268,10 @@
         <div id="p2FormulasContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
 
         <details class="p1-panel" style="cursor:pointer;">
-          <summary style="font-size:0.9rem; font-weight:700; color:var(--text-muted); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <span>📂 Tham khảo thêm (KHÔNG cần học thuộc cho 450+): Ví dụ 28 cặp gần âm & 18 từ đa nghĩa để hiểu vì sao đáp án lặp từ bị sai</span>
+          <summary
+            style="font-size:0.9rem; font-weight:700; color:var(--text-muted); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span>📂 Tham khảo thêm (KHÔNG cần học thuộc cho 450+): Ví dụ 28 cặp gần âm & 18 từ đa nghĩa để hiểu vì sao
+              đáp án lặp từ bị sai</span>
             <span style="color:var(--accent); font-weight:700; white-space:nowrap;">Bấm mở ▸</span>
           </summary>
           <div style="display:flex; flex-direction:column; gap:16px; margin-top:14px; cursor:default;">
