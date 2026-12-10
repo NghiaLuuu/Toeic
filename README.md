@@ -11,6 +11,6 @@
    Sau đó mở `http://localhost:3000`.
 
 ## 📚 Nội dung ôn tập (Chuẩn mục tiêu 450+)
-- **🎧 Part 1 (111 thẻ + 16 câu Mini-drill):** 5 nhóm từ vựng & giới từ vị trí chuẩn ETS, tách đọc từng từ, 2 giọng Mỹ (US) / Anh (UK) + Nghe thụ động A–Z.
-- **🎧 Part 2 (60 câu hỏi–đáp A/B/C):** Luyện nghe chuẩn phòng thi (kỹ thuật 3 ngón tay gạch loại trừ), Phản xạ 2 chữ đầu, Podcast tự giải đề hands-free, Kho 16 câu vạn năng & Bẫy đa nghĩa/gần âm.
-- **📖 Part 5 (222 câu) & Part 6 (74 câu):** Bộ đề phân tầng `🔥 Lõi 450+`, Mini-test chuẩn đề thi, Ôn câu sai & Sổ tay lý thuyết rút gọn.
+- **🎧 Part 1 (111 thẻ + 16 câu Mini-drill):** 5 nhóm từ vựng & giới từ vị trí chuẩn ETS, tách đọc từng từ, đa giọng ETS (🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA) + Nghe thụ động A–Z.
+- **🎧 Part 2 (90 câu tinh tuyển — 80 Lõi 450+ / 10 Mở rộng):** Lọc từ 10 đề Study4 & ETS không trùng lặp, trộn ngẫu nhiên 0% trùng dạng liền nhau, đa giọng ETS, kỹ thuật 3 ngón tay, Phản xạ 2 chữ đầu, Podcast tự giải đề hands-free, Kho 16 câu vạn năng, 18 bẫy đa nghĩa & 28 bộ từ gần âm.
+- **📖 Part 5 (258 câu) & Part 6 (75 câu):** Bộ đề phân tầng `🔥 Lõi 450+`, xáo trộn cả câu lẫn đáp án, Mini-test chuẩn đề thi, Ôn câu sai & Sổ tay tra nhanh `TRƯỚC ___ SAU` (18 mẫu) + 22 quy tắc lõi + 4 đặc sản Part 6.

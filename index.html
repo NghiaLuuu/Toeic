@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>Luyện Thi TOEIC 450+ | Part 1, Part 2, Part 5 & Part 6</title>
   <script src="part1_data.js"></script>
@@ -84,17 +84,19 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
 
     .header-inner {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -124,6 +126,12 @@
       -webkit-text-fill-color: transparent;
     }
 
+    [data-theme="light"] .brand-title {
+      background: linear-gradient(135deg, #0369a1, #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .brand-subtitle {
       font-size: 0.76rem;
       color: var(--text-muted);
@@ -134,6 +142,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Part Selector Tabs */
@@ -775,7 +784,7 @@
       margin-bottom: 22px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 721px) {
       .options-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -1309,6 +1318,12 @@
       -webkit-text-fill-color: transparent;
     }
 
+    [data-theme="light"] .summary-title {
+      background: linear-gradient(135deg, #0369a1, #15803d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .summary-score {
       font-size: 2.2rem;
       font-weight: 800;
@@ -1342,47 +1357,6 @@
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 4px;
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      .header-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-
-      .header-actions {
-        justify-content: space-between;
-      }
-
-      .question-card {
-        padding: 20px;
-      }
-
-      .question-statement {
-        font-size: 1.08rem;
-      }
-
-      .option-item {
-        padding: 13px 15px;
-        font-size: 0.95rem;
-      }
-
-      .panel-row-bottom {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .stats-cluster {
-        margin-left: 0;
-        justify-content: space-between;
-        width: 100%;
-      }
-
-      .select-custom {
-        max-width: 100%;
-      }
     }
 
     /* ==================== PART 1 LISTENING & VOCAB STUDIO ==================== */
@@ -1971,14 +1945,14 @@
     }
 
     .p2-strike-btn:hover {
-      border-color: #ef4444;
-      color: #f87171;
+      border-color: var(--wrong);
+      color: var(--wrong);
     }
 
     .p2-choice-row.is-struck .p2-strike-btn {
       background: rgba(239, 68, 68, 0.16);
-      border-color: #ef4444;
-      color: #f87171;
+      border-color: var(--wrong);
+      color: var(--wrong);
     }
 
     .p2-opt-play-btn {
@@ -2096,7 +2070,7 @@
     /* ==================== MOBILE RESPONSIVE (PHONE LYING-IN-BED STUDY MODE) ==================== */
     html,
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -2222,7 +2196,7 @@
       }
 
       .panel-row-top > div:last-child {
-        display: grid;
+        display: grid !important;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
@@ -2446,11 +2420,21 @@
 
       #p1NowPlayingBar,
       #p2NowPlayingBar {
-        position: sticky;
-        bottom: 8px;
-        z-index: 30;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-        backdrop-filter: blur(8px);
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        z-index: 35;
+        background: rgba(24, 35, 60, 0.96) !important;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      [data-theme="light"] #p1NowPlayingBar,
+      [data-theme="light"] #p2NowPlayingBar {
+        background: rgba(240, 249, 255, 0.97) !important;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
       }
 
       .p2-guide-grid,
@@ -2485,10 +2469,14 @@
         font-size: 0.85rem;
       }
 
-      .p2-formula-table td + td {
-        border-top: 1px dashed rgba(148, 163, 184, 0.18);
+      .p2-formula-table td:not(.p2-col-num) + td {
+        border-top: 1px dashed rgba(148, 163, 184, 0.24);
         padding-top: 7px;
         margin-top: 4px;
+      }
+
+      [data-theme="light"] .p2-formula-table td:not(.p2-col-num) + td {
+        border-top-color: rgba(100, 116, 139, 0.35);
       }
 
       .p2-formula-table td[data-label]::before {
@@ -2653,7 +2641,7 @@
           <div
             style="margin-top:10px; font-size:0.82rem; color:var(--text-muted); padding:9px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
             💡 <strong>Mẹo luyện 15 phút/ngày:</strong> Chọn <strong>🔥 Lõi 450+ → Nhóm 1</strong> → bật <strong>🙈 Ẩn
-              chữ luyện tai</strong> → bấm <strong>▶ Shadowing tự động (US → UK)</strong> và nhại to theo băng!
+              chữ luyện tai</strong> → bấm <strong>▶ Shadowing (Đa giọng ETS)</strong> và nhại to theo băng!
           </div>
         </div>
 
@@ -2736,7 +2724,7 @@
               <button type="button" class="p1-mini-btn" id="btnP1SkipNext" onclick="skipP1NextItem()"
                 style="color:var(--accent); border-color:var(--accent);">⏭ Từ tiếp</button>
               <button type="button" class="p1-mini-btn" onclick="stopP1Audio()"
-                style="color:#f87171; border-color:rgba(239,68,68,0.5);">⏹ Dừng</button>
+                style="color:var(--wrong); border-color:rgba(239,68,68,0.5);">⏹ Dừng</button>
             </div>
           </div>
           <div class="p1-filter-row" id="p1GroupPills"></div>
@@ -2951,7 +2939,7 @@
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart2Rules()">
           ⚡ <strong>Nhớ nhanh Part 2:</strong> Bắt <strong>2 chữ đầu</strong> • Câu <strong>Wh- / A or B</strong> gặp
-          <strong>Yes/No → GẠCH NGAY</strong> • Lặp từ / Đa nghĩa / Gần âm = <strong>85% bẫy</strong> • Bí quá ưu tiên
+          <strong>Yes/No/Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>) • Lặp từ / Đa nghĩa / Gần âm = <strong>85% bẫy</strong> • Bí quá ưu tiên
           <strong>Câu Vạn năng</strong>. <span style="color:var(--accent); font-weight:700;">(Xem 4 mẹo ▸)</span>
         </div>
 
@@ -3225,7 +3213,7 @@
               <button type="button" class="p1-mini-btn" onclick="skipP2PassiveNext()"
                 style="color:var(--accent); border-color:var(--accent);">⏭ Câu tiếp</button>
               <button type="button" class="p1-mini-btn" onclick="stopP2Audio()"
-                style="color:#f87171; border-color:rgba(239,68,68,0.5);">⏹ Dừng</button>
+                style="color:var(--wrong); border-color:rgba(239,68,68,0.5);">⏹ Dừng</button>
             </div>
           </div>
 
@@ -3991,7 +3979,7 @@
       if (bookmarkedList.length === 0) return;
 
       readingMode = 'bookmarks';
-      playlist = shuffleArray(bookmarkedList);
+      playlist = shuffleArray(bookmarkedList).map(q => ({ ...q, options: shuffleArray(q.options) }));
       currentIndex = 0;
       sessionAnswers = {};
       currentStreak = 0;
@@ -4015,9 +4003,9 @@
       }
 
       if (reshuffle) {
-        playlist = shuffleArray(pool);
+        playlist = shuffleArray(pool).map(q => ({ ...q, options: shuffleArray(q.options) }));
       } else {
-        playlist = [...pool];
+        playlist = pool.map(q => ({ ...q, options: shuffleArray(q.options) }));
       }
 
       if (readingMode === 'mini') {
@@ -4270,7 +4258,7 @@
       if (wrongList.length === 0) return;
 
       readingMode = 'wrong';
-      playlist = shuffleArray(wrongList);
+      playlist = shuffleArray(wrongList).map(q => ({ ...q, options: shuffleArray(q.options) }));
       currentIndex = 0;
       sessionAnswers = {};
       currentStreak = 0;
@@ -4886,7 +4874,6 @@
     let p1Speed = 1.0;
     let p1Mastered = new Set();
     let p1Starred = new Set();
-    let p1UkVoiceIndex = 0;
 
     // Multi-Accent ETS Voice Engine (US / UK / AU / CA + All Device Voices + Google Online MP3 Fallback + VI)
     const ETS_ACCENT_META = {
@@ -4898,8 +4885,6 @@
     const ETS_NOVELTY_VOICE_RE = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Hysterical|Jester|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
     const ETS_VOICE_PRIORITY_RE = /Google|Natural|Neural|Online|Enhanced|Premium|Siri|Aria|Guy|Jenny|Andrew|Ava|Sonia|Ryan|Libby|Natasha|William|Clara|Liam|Samantha|Daniel|Karen/i;
 
-    let p1VoiceUS = null;
-    let p1VoicesUK = [];
     let p1VoicePools = { US: [], UK: [], AU: [], CA: [] };
     let p1AllEnSpeakers = [];
     let p1LastSpeakerKey = null;
@@ -4912,8 +4897,70 @@
     let p1ChainTimer = null;
     let p1SkipCallback = null;
     let p1CurrentAudio = null;
+    let p1SharedAudio = null;
+    let p1AudioUnlocked = false;
     let p1AudioRunToken = 0;
+    let p1WatchdogTimer = null;
+    let p1TestVoiceTimer = null;
     window._p1ActiveUtterance = null;
+    // 1-sample silent WAV dùng để mở khóa Audio trên iOS Safari ngay trong cử chỉ chạm đầu tiên
+    const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+    function hasNativeSpeech() {
+      return typeof window !== 'undefined'
+        && 'speechSynthesis' in window
+        && !!window.speechSynthesis
+        && typeof window.SpeechSynthesisUtterance === 'function';
+    }
+
+    function clearAudioWatchdog() {
+      if (p1WatchdogTimer) {
+        clearTimeout(p1WatchdogTimer);
+        p1WatchdogTimer = null;
+      }
+    }
+
+    function ensureSharedAudio() {
+      if (!p1SharedAudio && typeof Audio === 'function') {
+        p1SharedAudio = new Audio();
+        p1SharedAudio.preload = 'auto';
+      }
+      return p1SharedAudio;
+    }
+
+    function unlockSharedAudio() {
+      if (p1AudioUnlocked) return;
+      const audio = ensureSharedAudio();
+      if (!audio || p1CurrentAudio) return;
+      const unlockToken = p1AudioRunToken;
+      try {
+        audio.muted = true;
+        audio.src = SILENT_WAV_DATA_URI;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            p1AudioUnlocked = true;
+            if (p1AudioRunToken === unlockToken && !p1CurrentAudio) {
+              try { audio.pause(); } catch (e) { }
+              audio.muted = false;
+            }
+          }).catch(() => {
+            audio.muted = false;
+          });
+        } else {
+          p1AudioUnlocked = true;
+          audio.muted = false;
+        }
+      } catch (e) {
+        try { audio.muted = false; } catch (_) { }
+      }
+    }
+
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+        document.addEventListener(evt, () => unlockSharedAudio(), { passive: true, once: true });
+      });
+    }
 
     // Part 1 Being vs Been Mini-Drill State
     let p1BeingPool = [];
@@ -4942,8 +4989,8 @@
     function initPart1Studio() {
       loadP1Progress();
       loadP1Voices();
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = loadP1Voices;
+      if (hasNativeSpeech()) {
+        try { window.speechSynthesis.onvoiceschanged = loadP1Voices; } catch (e) { }
       }
       // Fallback tránh kẹt chữ "Đang tải giọng đọc..." nếu trình duyệt không bắn onvoiceschanged
       setTimeout(() => {
@@ -4987,11 +5034,13 @@
       return String(name || '')
         .replace(/Microsoft\s+/i, '')
         .replace(/Google\s+/i, 'Google ')
+        .replace(/\b(US|UK|AU|CA)\s+English\b/i, '$1')
         .replace(/\s+Online\s*\(Natural\)/i, '')
         .replace(/\s*-\s*English\s*\([^)]+\)/i, '')
         .replace(/\s*\([^)]+\)/g, '')
+        .replace(/\s+/g, ' ')
         .trim()
-        .slice(0, 22);
+        .slice(0, 26);
     }
 
     function buildEtsSpeakerCatalog() {
@@ -5080,19 +5129,6 @@
       addAccentSpeakers('AU', p1VoicePools.AU);
       addAccentSpeakers('CA', p1VoicePools.CA);
 
-      // Nếu thiết bị có ít tổng giọng (< 4 giọng thật), bổ sung thêm Google AU & UK Online MP3 vào pool trộn cho phong phú
-      if (!speakers.some(s => s.key === 'AU:gtts:en-AU') && p1VoicePools.AU.length === 0) {
-        speakers.push({
-          key: 'AU:gtts:en-AU',
-          accent: 'AU',
-          voice: null,
-          useGoogleTTS: true,
-          gttsLang: 'en-AU',
-          pitch: 1.0,
-          rateJitter: 1.0,
-          badge: '🇦🇺 AU • Google Úc'
-        });
-      }
       p1AllEnSpeakers = speakers;
     }
 
@@ -5136,27 +5172,31 @@
     }
 
     function loadP1Voices() {
-      if (!window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') {
+      if (!hasNativeSpeech() || typeof window.speechSynthesis.getVoices !== 'function') {
         buildEtsSpeakerCatalog();
         updateP1VoiceStatusBadge();
         return;
       }
-      const voices = window.speechSynthesis.getVoices() || [];
+      let voices = [];
+      try {
+        voices = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        voices = [];
+      }
       if (voices.length === 0) {
         buildEtsSpeakerCatalog();
         return;
       }
 
-      const cleanEn = voices.filter(v => /^en[-_]/i.test(v.lang) && !ETS_NOVELTY_VOICE_RE.test(v.name));
-      const usVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_]US/i.test(v.lang)));
+      const cleanEn = voices.filter(v => /^en([-_]|$)/i.test(v.lang) && !ETS_NOVELTY_VOICE_RE.test(v.name));
+      const usExplicit = sortVoicesByQuality(cleanEn.filter(v => /^en[-_]US/i.test(v.lang)));
+      const bareEn = sortVoicesByQuality(cleanEn.filter(v => /^en$/i.test(v.lang)));
+      const usVoices = [...usExplicit, ...bareEn];
       const gbVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_](GB|IE|ZA)/i.test(v.lang)));
       const auVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_](AU|NZ)/i.test(v.lang)));
       const caVoices = sortVoicesByQuality(cleanEn.filter(v => /^en[-_]CA/i.test(v.lang)));
 
       p1VoicePools = { US: usVoices, UK: gbVoices, AU: auVoices, CA: caVoices };
-      p1VoiceUS = usVoices[0] || null;
-      p1VoicesUK = gbVoices;
-      if (p1UkVoiceIndex >= p1VoicesUK.length) p1UkVoiceIndex = 0;
 
       const viVoices = voices.filter(v => /^vi([-_]|$)/i.test(v.lang));
       p1VoiceVI =
@@ -5188,7 +5228,20 @@
       }
     }
 
+    function restoreTestVoiceBadges() {
+      if (p1TestVoiceTimer) {
+        clearTimeout(p1TestVoiceTimer);
+        p1TestVoiceTimer = null;
+      }
+      updateP1VoiceStatusBadge();
+      const p2Badge = document.getElementById('p2AccentBadge');
+      if (p2Badge && p2CurrentQSpeaker && p2CurrentAnsSpeaker) {
+        p2Badge.textContent = `Q: ${p2CurrentQSpeaker.badge} → A/B/C: ${p2CurrentAnsSpeaker.badge}`;
+      }
+    }
+
     function testEtsRandomVoice() {
+      unlockSharedAudio();
       stopP1Audio();
       if (typeof stopP2Audio === 'function') stopP2Audio();
       const sp = pickEtsSpeaker('mix');
@@ -5203,16 +5256,17 @@
       const st = document.getElementById('p1VoiceStatus');
       if (st && currentPart === 1) {
         st.innerHTML = `🎲 <strong>Đang thử:</strong> ${escapeHtml(sp.badge)}`;
-        setTimeout(updateP1VoiceStatusBadge, 4000);
       }
       const p2Badge = document.getElementById('p2AccentBadge');
       if (p2Badge && currentPart === 2) {
         p2Badge.textContent = `🎲 Thử: ${sp.badge}`;
       }
-      speakP1Text(line, sp, baseRate);
+      p1TestVoiceTimer = setTimeout(restoreTestVoiceBadges, 6500);
+      speakP1Text(line, sp, baseRate, restoreTestVoiceBadges);
     }
 
     function testP1ViVoice() {
+      unlockSharedAudio();
       stopP1Audio();
       if (typeof stopP2Audio === 'function') stopP2Audio();
       const baseRate = (currentPart === 2) ? p2Speed : p1Speed;
@@ -5266,11 +5320,12 @@
     }
 
     function clearCurrentHtmlAudio() {
+      clearAudioWatchdog();
       if (p1CurrentAudio) {
         p1CurrentAudio.onended = null;
         p1CurrentAudio.onerror = null;
+        p1CurrentAudio.onloadedmetadata = null;
         try { p1CurrentAudio.pause(); } catch (e) { }
-        p1CurrentAudio.src = '';
         p1CurrentAudio = null;
       }
     }
@@ -5283,6 +5338,7 @@
       }
       const myRun = ++p1AudioRunToken;
       let cIdx = 0;
+      const targetRate = Math.max(0.65, Math.min(rate || 1.0, 1.65));
 
       function playChunk(useDirectFallback = false) {
         if (myRun !== p1AudioRunToken) return;
@@ -5297,27 +5353,33 @@
           ? `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(langCode)}&q=${encodeURIComponent(chunk)}`
           : buildGoogleTtsUrl(chunk, langCode);
 
-        const audio = new Audio(url);
-        audio.playbackRate = Math.max(0.65, Math.min(rate || 1.0, 1.65));
+        const audio = ensureSharedAudio();
+        if (!audio) {
+          if (onEnd) onEnd();
+          return;
+        }
         p1CurrentAudio = audio;
+        audio.muted = false;
+        audio.src = url;
+        audio.playbackRate = targetRate;
 
-        audio.onended = () => {
+        let settled = false;
+        const finishChunk = (nextAction) => {
+          if (settled || myRun !== p1AudioRunToken || p1CurrentAudio !== audio) return;
+          settled = true;
+          clearAudioWatchdog();
+          nextAction();
+        };
+
+        audio.onloadedmetadata = () => {
           if (myRun !== p1AudioRunToken || p1CurrentAudio !== audio) return;
+          try { audio.playbackRate = targetRate; } catch (e) { }
+        };
+        audio.onended = () => finishChunk(() => {
           cIdx++;
           playChunk(false);
-        };
-        audio.onerror = () => {
-          if (myRun !== p1AudioRunToken || p1CurrentAudio !== audio) return;
-          // Nếu đang gọi qua /tts mà lỗi thì thử fallback trực tiếp sang Google TTS 1 lần
-          if (!useDirectFallback && url.startsWith('/tts?')) {
-            playChunk(true);
-            return;
-          }
-          clearCurrentHtmlAudio();
-          if (onEnd) onEnd();
-        };
-        audio.play().catch(() => {
-          if (myRun !== p1AudioRunToken || p1CurrentAudio !== audio) return;
+        });
+        audio.onerror = () => finishChunk(() => {
           if (!useDirectFallback && url.startsWith('/tts?')) {
             playChunk(true);
             return;
@@ -5325,6 +5387,37 @@
           clearCurrentHtmlAudio();
           if (onEnd) onEnd();
         });
+
+        // Watchdog chống treo mạng / Google TTS đứng im không bắn onended
+        const maxChunkMs = Math.max(10000, Math.min(28000, Math.ceil((chunk.length / Math.max(targetRate, 0.65)) * 140) + 8000));
+        p1WatchdogTimer = setTimeout(() => {
+          finishChunk(() => {
+            clearCurrentHtmlAudio();
+            cIdx++;
+            playChunk(false);
+          });
+        }, maxChunkMs);
+
+        try {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              p1AudioUnlocked = true;
+            }).catch(() => finishChunk(() => {
+              if (!useDirectFallback && url.startsWith('/tts?')) {
+                playChunk(true);
+                return;
+              }
+              clearCurrentHtmlAudio();
+              if (onEnd) onEnd();
+            }));
+          }
+        } catch (e) {
+          finishChunk(() => {
+            clearCurrentHtmlAudio();
+            if (onEnd) onEnd();
+          });
+        }
       }
       playChunk(false);
     }
@@ -5338,38 +5431,65 @@
         clearTimeout(p1SpeakTimer);
         p1SpeakTimer = null;
       }
-      p1AudioRunToken++;
+      const myRun = ++p1AudioRunToken;
       clearCurrentHtmlAudio();
       window._p1ActiveUtterance = null;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (hasNativeSpeech()) {
+        try { window.speechSynthesis.cancel(); } catch (e) { }
+      }
+
+      const runNativeUtterance = (utterText, voiceObj, langStr, effRate, pitchVal) => {
+        p1SpeakTimer = setTimeout(() => {
+          p1SpeakTimer = null;
+          if (myRun !== p1AudioRunToken) return;
+          let utter;
+          try {
+            utter = new SpeechSynthesisUtterance(utterText);
+          } catch (e) {
+            if (onEnd) onEnd();
+            return;
+          }
+          window._p1ActiveUtterance = utter;
+          utter.lang = langStr;
+          if (voiceObj) utter.voice = voiceObj;
+          utter.rate = effRate;
+          utter.pitch = pitchVal;
+
+          let done = false;
+          const finishOnce = (fromWatchdog = false) => {
+            if (done || myRun !== p1AudioRunToken) return;
+            done = true;
+            clearAudioWatchdog();
+            if (window._p1ActiveUtterance === utter) window._p1ActiveUtterance = null;
+            if (fromWatchdog && hasNativeSpeech()) {
+              try { window.speechSynthesis.cancel(); } catch (e) { }
+            }
+            if (onEnd) onEnd();
+          };
+
+          utter.onend = () => finishOnce(false);
+          utter.onerror = () => finishOnce(false);
+
+          // Watchdog chống treo Chrome/Edge/iOS cloud voice khi onend không bắn
+          const maxMs = Math.max(9000, Math.min(30000, Math.ceil((utterText.length / Math.max(effRate, 0.65)) * 130) + 7000));
+          p1WatchdogTimer = setTimeout(() => finishOnce(true), maxMs);
+
+          try {
+            window.speechSynthesis.speak(utter);
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          } catch (e) {
+            finishOnce(false);
+          }
+        }, 40);
+      };
 
       // Tiếng Việt: CHỈ dùng SpeechSynthesis khi máy THẬT SỰ có giọng vi-VN; ngược lại dùng Google Tiếng Việt Online MP3
       if (accentOrSpeaker === 'VI') {
-        if (!p1VoiceVI || !('speechSynthesis' in window)) {
+        if (!p1VoiceVI || !hasNativeSpeech()) {
           speakViaGoogleTTS(text, 'vi', rate, onEnd);
           return;
         }
-        p1SpeakTimer = setTimeout(() => {
-          p1SpeakTimer = null;
-          const utter = new SpeechSynthesisUtterance(text);
-          window._p1ActiveUtterance = utter;
-          utter.lang = 'vi-VN';
-          utter.voice = p1VoiceVI;
-          utter.rate = rate;
-          utter.pitch = 1.0;
-          utter.onend = () => {
-            if (window._p1ActiveUtterance !== utter) return;
-            window._p1ActiveUtterance = null;
-            if (onEnd) onEnd();
-          };
-          utter.onerror = () => {
-            if (window._p1ActiveUtterance !== utter) return;
-            window._p1ActiveUtterance = null;
-            if (onEnd) onEnd();
-          };
-          window.speechSynthesis.speak(utter);
-          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        }, 40);
+        runNativeUtterance(text, p1VoiceVI, 'vi-VN', rate || 1.0, 1.0);
         return;
       }
 
@@ -5379,34 +5499,14 @@
         : pickEtsSpeaker(accentOrSpeaker || 'mix');
 
       const effectiveRate = Math.max(0.65, Math.min((rate || 1.0) * (speaker.rateJitter || 1.0), 1.55));
-      if (speaker.useGoogleTTS || !speaker.voice || !('speechSynthesis' in window)) {
+      if (speaker.useGoogleTTS || !speaker.voice || !hasNativeSpeech()) {
         const gttsLang = speaker.gttsLang || (ETS_ACCENT_META[speaker.accent]?.gtts) || 'en-US';
         speakViaGoogleTTS(text, gttsLang, effectiveRate, onEnd);
         return;
       }
 
-      p1SpeakTimer = setTimeout(() => {
-        p1SpeakTimer = null;
-        const utter = new SpeechSynthesisUtterance(text);
-        // Giữ tham chiếu toàn cục chống Chromium GC làm treo onend khi Shadowing
-        window._p1ActiveUtterance = utter;
-        utter.rate = effectiveRate;
-        utter.pitch = speaker.pitch || 1.0;
-        utter.voice = speaker.voice;
-        utter.lang = speaker.voice.lang || (ETS_ACCENT_META[speaker.accent]?.lang) || 'en-US';
-        utter.onend = () => {
-          if (window._p1ActiveUtterance !== utter) return;
-          window._p1ActiveUtterance = null;
-          if (onEnd) onEnd();
-        };
-        utter.onerror = () => {
-          if (window._p1ActiveUtterance !== utter) return;
-          window._p1ActiveUtterance = null;
-          if (onEnd) onEnd();
-        };
-        window.speechSynthesis.speak(utter);
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-      }, 40);
+      const langStr = speaker.voice.lang || (ETS_ACCENT_META[speaker.accent]?.lang) || 'en-US';
+      runNativeUtterance(text, speaker.voice, langStr, effectiveRate, speaker.pitch || 1.0);
     }
 
     function stopP1Audio() {
@@ -5415,6 +5515,9 @@
       p1ShadowToken++;
       p1AudioRunToken++;
       p1SkipCallback = null;
+      if (p1TestVoiceTimer) {
+        restoreTestVoiceBadges();
+      }
       if (p1SpeakTimer) {
         clearTimeout(p1SpeakTimer);
         p1SpeakTimer = null;
@@ -5425,7 +5528,9 @@
       }
       clearCurrentHtmlAudio();
       window._p1ActiveUtterance = null;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (hasNativeSpeech()) {
+        try { window.speechSynthesis.cancel(); } catch (e) { }
+      }
       highlightP1PlayingCard(null);
       const btnShadow = document.getElementById('btnP1ShadowPlay');
       if (btnShadow) {
@@ -5445,6 +5550,13 @@
         .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
         .replace(/\/tʃt\//g, ' chớt ')
         .replace(/\/([a-z]{1,2})\//gi, ' $1 ')
+        .replace(/\.{2,}/g, ', ')
+        .replace(/\$(\d+(?:[,.]\d+)*)/g, '$1 đô la')
+        .replace(/\bVD\s*:/gi, 'ví dụ:')
+        .replace(/\bVD\b/g, 'ví dụ')
+        .replace(/\bV-ing\b/g, 'vê inh')
+        .replace(/\bV3\b/g, 'vê ba')
+        .replace(/\bWh-(?=\s|$|[.,!?:;])/gi, 'đúp liu hát')
         .replace(/(\d+)\+/g, '$1 cộng')
         .replace(/\s*\+\s*/g, ' cộng ')
         .replace(/≠/g, ', khác với ')
@@ -5455,12 +5567,15 @@
         .replace(/→/g, ', suy ra ')
         .replace(/[—–]/g, ', ')
         .replace(/\|/g, '. ')
-        .replace(/['"`]/g, ' ')
+        .replace(/["`]/g, ' ')
+        .replace(/(^|[^A-Za-z])'+|'+([^A-Za-z]|$)/g, '$1 $2')
         .replace(/\s+\/\s+/g, ', hoặc ')
         .replace(/\//g, ', ')
         .replace(/\(/g, ', ')
         .replace(/\)/g, ' ')
         .replace(/\s+([,.;:!?])/g, '$1')
+        .replace(/([!?])\s*\./g, '$1')
+        .replace(/\.\s*,/g, ',')
         .replace(/,\s*,+/g, ', ')
         .replace(/,\s*\./g, '.')
         .replace(/\.{2,}/g, '.')
@@ -5803,6 +5918,7 @@
         stopP1Audio();
         return;
       }
+      unlockSharedAudio();
       stopP1Audio();
       const list = getFilteredP1Vocab();
       if (list.length === 0) return;
@@ -5876,12 +5992,13 @@
       runNext();
     }
 
-    // Nghe thụ động A–Z: Từ tiếng Anh (US) → Câu mẫu (US, tùy chọn thêm UK) → Giải thích tiếng Việt (VI)
+    // Nghe thụ động A–Z: Từ (nhanh → chậm) → Nghĩa Việt → Câu (chậm → nhanh, đa giọng ETS) → Dịch Việt → Nghe lại câu
     function toggleP1PassiveAZ() {
       if (p1PassiveActive) {
         stopP1Audio();
         return;
       }
+      unlockSharedAudio();
       stopP1Audio();
       const rawList = getFilteredP1Vocab();
       if (rawList.length === 0) return;
@@ -6036,11 +6153,15 @@
     }
 
     function replayP1Being(accentOrSpeaker, rate) {
+      unlockSharedAudio();
       const item = p1BeingPool[p1BeingIdx];
       if (!item) return;
+      const opts = (accentOrSpeaker === 'mix' && p1BeingSpeaker)
+        ? { excludeAccent: p1BeingSpeaker.accent, excludeKey: p1BeingSpeaker.key }
+        : {};
       const sp = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
         ? accentOrSpeaker
-        : pickEtsSpeaker(accentOrSpeaker || 'mix');
+        : pickEtsSpeaker(accentOrSpeaker || 'mix', opts);
       p1BeingSpeaker = sp;
       p1BeingAccent = sp.accent;
       document.getElementById('p1BeingCounterTag').textContent = `⚡ Bẫy being vs tĩnh • Câu ${p1BeingIdx + 1} / ${p1BeingPool.length} (${sp.badge} • ${rate}x)`;
@@ -6189,11 +6310,15 @@
     }
 
     function replayP1Quiz(accentOrSpeaker, rate) {
+      unlockSharedAudio();
       const item = p1QuizPool[p1QuizIndex];
       if (!item) return;
+      const opts = (accentOrSpeaker === 'mix' && p1QuizCurrentSpeaker)
+        ? { excludeAccent: p1QuizCurrentSpeaker.accent, excludeKey: p1QuizCurrentSpeaker.key }
+        : {};
       const sp = (accentOrSpeaker && typeof accentOrSpeaker === 'object')
         ? accentOrSpeaker
-        : pickEtsSpeaker(accentOrSpeaker || 'mix');
+        : pickEtsSpeaker(accentOrSpeaker || 'mix', opts);
       p1QuizCurrentSpeaker = sp;
       p1QuizCurrentAccent = sp.accent;
       document.getElementById('p1QuizAccentBadge').textContent = `🔊 ${sp.badge} • ${rate}x`;
@@ -6325,10 +6450,15 @@
       highlightP2PassiveCard(null);
       // Dừng engine audio dùng chung mà không vòng lặp vô hạn
       p1AudioRunToken++;
+      if (p1TestVoiceTimer) {
+        restoreTestVoiceBadges();
+      }
       if (p1SpeakTimer) { clearTimeout(p1SpeakTimer); p1SpeakTimer = null; }
       clearCurrentHtmlAudio();
       window._p1ActiveUtterance = null;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (hasNativeSpeech()) {
+        try { window.speechSynthesis.cancel(); } catch (e) { }
+      }
 
       const btnPas = document.getElementById('btnP2PassivePlay');
       if (btnPas) {
@@ -6467,6 +6597,7 @@
 
     function startP2PracticeSession(autoPlay = true) {
       stopP2Audio();
+      document.getElementById('p2BtnMiniTest')?.classList.remove('active');
       const base = getP2TierQuestions(p2Tier);
       const filtered = p2GroupFilter === 'all' ? base : base.filter(x => x.group === p2GroupFilter);
       p2Pool = shuffleNoAdjacentGroup(filtered, x => x.group);
@@ -6498,6 +6629,7 @@
     function startP2ReviewWrong() {
       if (p2WrongIds.size === 0) return;
       stopP2Audio();
+      document.getElementById('p2BtnMiniTest')?.classList.remove('active');
       const all = window.PART2_QUESTIONS || [];
       p2Pool = shuffleNoAdjacentGroup(all.filter(x => p2WrongIds.has(x.id)), x => x.group);
       p2Index = 0;
@@ -6606,6 +6738,7 @@
     }
 
     function playP2FullQuestion(rate = p2Speed) {
+      unlockSharedAudio();
       const q = p2Pool[p2Index];
       if (!q) return;
       stopP2Audio();
@@ -7099,6 +7232,7 @@
     }
 
     function playP2SinglePodcast(id) {
+      unlockSharedAudio();
       const list = getP2PassiveList();
       const idx = list.findIndex(x => x.id === id);
       const q = idx >= 0 ? list[idx] : (window.PART2_QUESTIONS || []).find(x => x.id === id);
@@ -7152,6 +7286,7 @@
         stopP2Audio();
         return;
       }
+      unlockSharedAudio();
       stopP2Audio();
       let list = getP2PassiveList();
       if (list.length === 0) return;
@@ -7259,7 +7394,7 @@
         `).join('');
       }
 
-      // 2. 12 Bộ từ gần âm
+      // 2. 28 Bộ từ gần âm / đồng âm
       const sndEl = document.getElementById('p2SimilarSoundsGrid');
       if (sndEl && window.PART2_SIMILAR_SOUNDS) {
         sndEl.innerHTML = window.PART2_SIMILAR_SOUNDS.map(s => {
@@ -7273,7 +7408,7 @@
         }).join('');
       }
 
-      // 3. Bảng 9 từ đa nghĩa
+      // 3. Bảng 18 từ đa nghĩa
       const polyEl = document.getElementById('p2PolysemyTable');
       if (polyEl && window.PART2_POLYSEMY) {
         polyEl.innerHTML = `

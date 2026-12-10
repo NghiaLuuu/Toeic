@@ -12,7 +12,7 @@ const PART2_RULES = [
     badge: "🚫 VŨ KHÍ #2",
     type: "trap",
     title: "Quy tắc Yes/No — Gạch sai trong 1 giây",
-    body: "Câu hỏi Wh- (Who/Where/When/Why/What/Which/How) hoặc Lựa chọn (A or B?) → GẠCH NGAY đáp án có Yes / No / Sure / Of course (100% sai). Câu Trợ động từ (Do/Did/Has/Will/Can/Isn't...) → ưu tiên Yes/No."
+    body: "Câu hỏi thông tin Wh- (Who/Where/When/Why/What/Which/How) hoặc Lựa chọn (A or B?) → GẠCH NGAY đáp án có Yes / No / Sure / Of course (100% sai). Ngoại lệ duy nhất: lời gợi ý 'Why don't we...' / 'How about...' ĐƯỢC dùng Sure/Good idea và KHÔNG dùng Because! Câu Trợ động từ (Do/Did/Has/Will/Can/Isn't...) → ưu tiên Yes/No."
   },
   {
     badge: "⚠️ BẪY #3",
@@ -40,12 +40,12 @@ const PART2_FORMULAS = [
   {
     group: "p2_wh",
     title: "1. Câu hỏi Wh- cơ bản (Who, Where, When, Why, What, Which)",
-    rule: "GẠCH NGAY mọi đáp án mở đầu bằng Yes / No / Sure / Of course!",
+    rule: "GẠCH NGAY mọi đáp án mở đầu bằng Yes / No / Sure / Of course! (Ngoại lệ duy nhất: lời gợi ý 'Why don't we...' ở Nhóm 5!)",
     rows: [
       { cue: "WHO (Ai)", direct: "Tên riêng (Ms. Park), chức danh (the manager), phòng ban (HR, accounting), đại từ (I did, nobody)", indirect: "Chỉ nơi chứa thông tin (Check the schedule) / Chưa phân công (It hasn't been assigned yet)", sampleQ: "Who's leading the workshop?", sampleA: "Ms. Chen from Marketing." },
       { cue: "WHERE (Ở đâu)", direct: "Giới từ nơi chốn (in, on, at, next to, by, across from, upstairs), tên phòng/khu vực (lobby, top drawer)", indirect: "Chỉ người đang giữ vật (Ask Mark, he had it last) / Không cần tìm nữa", sampleQ: "Where did you put the invoices?", sampleA: "In the top drawer." },
       { cue: "WHEN (Khi nào)", direct: "Giới từ thời gian (at, on, in, by, until, before, after), trạng từ (tomorrow, next week, right after...)", indirect: "Báo điều kiện/đang sửa (They're still replacing the tiles) / Đã hoãn (It's been postponed)", sampleQ: "When will the pool reopen?", sampleA: "They're still replacing the tile around the edge." },
-      { cue: "WHY (Tại sao)", direct: "Because..., Since..., Due to..., To + V (để làm gì), For + Danh từ", indirect: "Nêu thẳng sự cố/nguyên nhân (bỏ luôn chữ Because) / Không biết lý do", sampleQ: "Why was the flight delayed?", sampleA: "Because of the heavy fog." },
+      { cue: "WHY (Tại sao)", direct: "Because..., Since..., Due to..., To + V (để làm gì), For + Danh từ", indirect: "Nêu thẳng sự cố/nguyên nhân (bỏ luôn chữ Because) / Không biết lý do • CẢNH GIÁC: 'Why don't we...' = lời gợi ý (KHÔNG chọn Because, ĐƯỢC chọn Sure!)", sampleQ: "Why was the flight delayed?", sampleA: "Because of the heavy fog." },
       { cue: "WHAT (Cái gì)", direct: "Bắt danh từ ngay sau What: What time (giờ), What kind (loại), What color/size (màu/cỡ)", indirect: "What do you think of...? → khen/chê (It's impressive) / What happened? → kể sự cố", sampleQ: "What did you think of the keynote speech?", sampleA: "It was really inspiring." },
       { cue: "WHICH (Cái nào)", direct: "The + Danh từ (The blue one, the ballad), Either / Neither / Both", indirect: "Nhường lựa chọn (Whichever is cheaper) / Đang cân nhắc (I'm still comparing them)", sampleQ: "Which song did you want me to mix first?", sampleA: "The ballad we recorded yesterday." }
     ]
@@ -53,7 +53,7 @@ const PART2_FORMULAS = [
   {
     group: "p2_how",
     title: "2. Các biến thể của HOW (Bắt buộc nghe dính 2 chữ đầu!)",
-    rule: "Bỏ lỡ chữ ngay sau 'How' là dính bẫy ngay (VD: How long ≠ When). Vẫn GẠCH Yes/No!",
+    rule: "Bỏ lỡ chữ ngay sau 'How' là dính bẫy ngay (VD: How long ≠ When). Vẫn GẠCH Yes/No! (Trừ lời gợi ý 'How about / What about'!)",
     rows: [
       { cue: "HOW (Cách làm / Cảm nhận)", direct: "By + V-ing / By train / You'll need to... (hướng dẫn) • Hoặc khen/chê (Pretty good, I skipped it)", indirect: "Chỉ người hỗ trợ (The information desk can help with that)", sampleQ: "How do I print my boarding pass?", sampleA: "You'll need to scan your passport first." },
       { cue: "HOW LONG (Bao lâu)", direct: "Khoảng thời gian: For + (3 days), About/Around + (20 minutes), Since Monday, Until Friday", indirect: "CẢNH GIÁC BẪY: Đáp án ghi mốc giờ cố định (At 3 PM) → SAI (đó là When)!", sampleQ: "How long will the inspection take?", sampleA: "About forty-five minutes." },
@@ -62,7 +62,7 @@ const PART2_FORMULAS = [
       { cue: "HOW SOON (Bao lâu nữa xong)", direct: "In + khoảng thời gian (in ten minutes), By Friday, Right away, As soon as possible", indirect: "Chờ yếu tố khác (As soon as the manager signs off)", sampleQ: "How soon can you finish the layout?", sampleA: "I should have it ready by noon." },
       { cue: "HOW FAR (Bao xa)", direct: "Khoảng cách (two miles, three blocks away) hoặc thời gian đi bộ/lái xe (a ten-minute walk)", indirect: "Ngay gần đây (Just across the street)", sampleQ: "How far is the train station from here?", sampleA: "It's about a ten-minute walk." },
       { cue: "HOW COME (= WHY)", direct: "Hỏi lý do kiểu thân mật! Đáp án nêu nguyên nhân/sự cố giống hệt Why", indirect: "Không có chữ Because nhưng nêu trực tiếp tình huống", sampleQ: "How come the lights are still on?", sampleA: "The cleaning crew is still working." },
-      { cue: "HOW ABOUT / WHAT ABOUT", direct: "Lời gợi ý rủ rê → Đồng ý (That sounds great / Good idea) hoặc Từ chối kèm lý do", indirect: "Đề xuất phương án khác (Let's try Thursday instead)", sampleQ: "How about grabbing lunch after the meeting?", sampleA: "Sounds great, I'm starving." }
+      { cue: "HOW ABOUT / WHAT ABOUT", direct: "Lời gợi ý rủ rê → Đồng ý (Sure / That sounds great / Good idea) hoặc Từ chối kèm lý do", indirect: "Đề xuất phương án khác (Let's try Thursday instead)", sampleQ: "How about grabbing lunch after the meeting?", sampleA: "Sounds great, I'm starving." }
     ]
   },
   {
@@ -94,7 +94,8 @@ const PART2_FORMULAS = [
     rows: [
       { cue: "Nêu sự cố / Than phiền", direct: "Đưa ra giải pháp ngay (I'll call a technician / There's a restroom past the elevators)", indirect: "Trấn an (Don't worry, it's already fixed)", sampleQ: "The self-checkout machine is jammed again.", sampleA: "I'll go find a technician right now." },
       { cue: "Thông báo tin tức / Kế hoạch", direct: "Nhận xét cảm xúc (He'll be hard to replace / We won't pay as much) hoặc liên hệ bản thân", indirect: "Hỏi thêm chi tiết thực tế", sampleQ: "Our copy editor is leaving next month.", sampleA: "He'll be hard to replace." },
-      { cue: "Đề nghị / Gợi ý (We should / Why don't we)", direct: "Đồng tình (I was going to suggest the same thing / Good idea) hoặc Từ chối khéo kèm lý do", indirect: "Đề xuất thời điểm hoặc phương án khác", sampleQ: "Why don't we take a short break?", sampleA: "Good idea—I could use some coffee." }
+      { cue: "Đề nghị / Gợi ý (We should / Why don't we)", direct: "Đồng tình (Sure / Good idea / That works for me / I was going to suggest the same thing) hoặc Từ chối khéo kèm lý do • Ngoại lệ: 'Why don't we...' ĐƯỢC dùng Sure, GẠCH Because!", indirect: "Báo đã làm rồi (Actually, I've already started on that) hoặc đề xuất phương án khác", sampleQ: "Why don't we take a short break?", sampleA: "Good idea—I could use some coffee." },
+      { cue: "Yêu cầu / Nhờ vả (Please + V)", direct: "Đồng ý thực hiện ngay (Sure / No problem / I'll take care of that / Right away)", indirect: "Từ chối khéo kèm lý do bận (Sorry, I'm with a client right now)", sampleQ: "Please water the plants before you leave for the weekend.", sampleA: "Sure, I'll take care of them." }
     ]
   }
 ];
@@ -1376,10 +1377,10 @@ const PART2_CUE_CHOICES = [
   { key: "wh_time",     label: "⏰ Săn Thời gian / Khoảng thời gian / Tần suất", sub: "GẠCH NGAY Yes/No!" },
   { key: "wh_person",   label: "👤 Săn Người / Chức danh / Phòng ban", sub: "GẠCH NGAY Yes/No!" },
   { key: "wh_reason",   label: "❓ Săn Lý do (Because / To+V / Sự cố)", sub: "GẠCH NGAY Yes/No!" },
-  { key: "wh_how_info", label: "🔧 Săn Cách làm / Số lượng / Vật cụ thể", sub: "GẠCH NGAY Yes/No!" },
+  { key: "wh_how_info", label: "🔧 Săn Cách làm / Giá / Số lượng / Khoảng cách / Cảm nhận / Vật cụ thể", sub: "GẠCH NGAY Yes/No!" },
   { key: "choice",      label: "🔀 Chọn 1 trong 2 / Either / Neither / Up to you", sub: "Câu có OR → GẠCH Yes/No!" },
   { key: "yesno",       label: "✅ Ưu tiên Yes / No / Sure / Từ chối gián tiếp", sub: "Trợ động từ / Phủ định / Đuôi" },
-  { key: "stmt",        label: "💬 Trần thuật / Gợi ý → Săn Giải pháp / Đồng tình", sub: "Không có từ hỏi → GẠCH lặp từ!" }
+  { key: "stmt",        label: "💬 Trần thuật / Please / Gợi ý → Săn Giải pháp / Đồng tình", sub: "Trần thuật, Please, Why don't we / How about → GẠCH lặp từ!" }
 ];
 
 window.PART2_RULES = PART2_RULES;
