@@ -2841,8 +2841,8 @@
 
           <div
             style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted); padding:7px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast (Không dịch nghĩa): Số câu
-              → Q (Giọng 1) → Đáp án (Giọng 2) → Chờ 3s → Chốt đáp án + Nhấn từ hỏi + Chỉ giải thích MẸO chốt & loại</strong>
+            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast (Việt đọc Việt • Anh đọc Anh): Số câu
+              → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ 3s → Chốt + Giải thích MẸO → Đọc lại Q + Đáp án đúng</strong>
             <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; width:100%;">
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasUK" checked style="accent-color:var(--accent);" />
@@ -2859,7 +2859,7 @@
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasRepeat">
                 <input type="checkbox" id="chkP2PasRepeat" checked style="accent-color:var(--accent);" />
-                <span>🔁 Nhắc lại đáp án đúng (EN)</span>
+                <span>🔁 Đọc lại Q + Đáp án đúng sau giải thích (EN)</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasTip" checked style="accent-color:var(--accent);" />
@@ -5141,6 +5141,185 @@
         .trim();
     }
 
+    // Tách câu giải thích song ngữ thành các đoạn VI / EN riêng để giọng Việt CHỈ đọc từ Việt, giọng Anh đọc chuẩn từ Anh
+    const BILINGUAL_EN_WORDS = new Set([
+      'where','when','who','why','what','which','how','or','yes','no','sure','course',
+      'because','actually','either','neither','both','choice','often','many','much','long','soon','far',
+      'not','yet','still','wait','until','before','after','within','about','around','over','under',
+      'on','in','at','by','near','beside','next','against','along','across','between','behind','front','inside','outside','onto','into','through',
+      'the','this','that','these','those','there','here','is','are','was','were','be','been','being',
+      'have','has','had','will','would','can','could','should','may','might','must','did','does',
+      'rachel','bernard','foster','mr','ms','mrs','dr',
+      'production','manager','accounting','department','facilities','attendant','information','desk',
+      'fourth','four','two','three','five','six','seven','eight','nine','ten','one',
+      'days','hours','weeks','months','years','minutes','time','times','annual','manual',
+      'haul','hall','wall','soup','cold','ladder','leaning','bridge','water','window','spans',
+      'broom','typing','writing','wiping','sweeping','mopping','vacuuming','crossing','street',
+      'entering','exiting','chairs','facing','screen','checking','examining','inspecting',
+      'lowered','raised','closed','lamps','buildings','table','edge','part','full',
+      'free','complimentary','copy','coffee','ferry','fare','plants','plans','leave','leaf',
+      'left','already','settled','decided','heard','know','ask','check','take','care','works',
+      'she','he','they','we','you','it','them','him','her','me','my','our','your','their',
+      'from','for','with','without','of','to','up','down','out','off','back','away','right',
+      'coach','practice','guests','tide','store','stall','box','plate','crate','aisle','cart','pushing',
+      'shelf','shelves','server','shopper','square','driveway','highway','blinds','trunk','garage',
+      'person','people','apron','wearing','putting','hedge','fence','trimming','trimmed','pallet','forklift',
+      'ceiling','floor','doorway','downstairs','upstairs','middle','corner','side','rows','row',
+      'stacked','piled','lined','arranged','displayed','hanging','hung','suspended','mounted','attached',
+      'propped','parked','folded','rolled','scattered','laid','set','covered','filled','occupied','placed','positioned',
+      'holding','reaching','picking','carrying','lifting','pulling','handing','pouring','cleaning','adjusting','operating','loading','unloading',
+      'seated','sitting','standing','bending','kneeling','crouching','strolling','walking','boarding','gazing','looking','pointing','trying','conversing','chatting',
+      'surrounding','overlooking','blocking','stretching','leading','resting','lying','passing','painting'
+    ]);
+    const BILINGUAL_AMBIG_OUTSIDE = new Set(['to','in','a','an','do','can','at','of','by','on','no','he','me','my','be','we','up','so','go','us','uk','it','hr','or']);
+
+    function isBilingualEnglishToken(word, inQuote, prevIsEn, nextIsEn) {
+      if (!word || /[^\x00-\x7F]/.test(word) || /^\d+$/.test(word)) return false;
+      const low = word.toLowerCase();
+      if (!inQuote && /^[A-D]$/.test(word) && !prevIsEn && !nextIsEn) return false;
+      if (inQuote) {
+        if (word === 'V') return false;
+        return /^[A-Za-z][A-Za-z'-]*$/.test(word);
+      }
+      if (/^[A-Za-z]+'[A-Za-z]+$/.test(word)) return true;
+      if (word === 'VD' || word === 'ETS' || word === 'US' || word === 'UK' || word === 'IT' || word === 'HR') return false;
+      if (low === 'part') return true;
+      if (BILINGUAL_EN_WORDS.has(low)) {
+        if (BILINGUAL_AMBIG_OUTSIDE.has(low)) {
+          if (word === 'No' || word === 'NO' || low === 'or') return true;
+          return !!(prevIsEn || nextIsEn);
+        }
+        return true;
+      }
+      if (/[fjwzFJWZ]/.test(word) && /^[A-Za-z][A-Za-z'-]*$/.test(word)) return true;
+      return false;
+    }
+
+    function cleanSpeechChunk(s) {
+      return String(s || '')
+        .replace(/\s+([,.;:!?])/g, '$1')
+        .replace(/[,;:]+\s*([.!?])/g, '$1')
+        .replace(/([!?])\s*[.,]/g, '$1')
+        .replace(/\.\s*,/g, ',')
+        .replace(/,\s*,+/g, ', ')
+        .replace(/\.{2,}/g, '.')
+        .replace(/\s+/g, ' ')
+        .replace(/^[,;:\s]+/, '')
+        .replace(/[,;:\s]+$/, '')
+        .trim();
+    }
+
+    function splitBilingualSpeech(rawStr) {
+      const s = String(rawStr || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
+        .replace(/\/tʃt\//g, ' chớt ')
+        .replace(/\/vz\//g, ' vơ dờ ')
+        .replace(/\/([a-z]{1,2})\//gi, ' $1 ')
+        .replace(/\$(\d+(?:[,.]\d+)*)/g, '$1 đô la')
+        .replace(/\bVD\s*:/gi, 'ví dụ:')
+        .replace(/\bVD\b/g, 'ví dụ')
+        .replace(/\bV-ing\b/g, 'vê inh')
+        .replace(/['"`]?-ing['"`]?(?=$|[\s).,;:!?])/gi, ' đuôi inh ')
+        .replace(/['"`]?-s['"`]?(?=$|[\s).,;:!?])/gi, ' đuôi ét ')
+        .replace(/(^|\s)đuôi\s+đuôi(?=\s|$)/gi, '$1đuôi')
+        .replace(/\bV3\b/g, 'vê ba')
+        .replace(/\bWh-(?=\s|$|[.,!?:;])/gi, 'đúp liu hát')
+        .replace(/(\d+)\+/g, '$1 cộng')
+        .replace(/\.{2,}/g, ', ')
+        .replace(/\bvs\.?(?=\s|$)/gi, ' với ')
+        .replace(/["`]/g, ' ');
+
+      const rawSegs = [];
+      let buf = '';
+      let inQ = false;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === "'") {
+          const prev = i > 0 ? s[i - 1] : '';
+          const next = i + 1 < s.length ? s[i + 1] : '';
+          const isContraction = /[A-Za-z]/.test(prev) && /[A-Za-z]/.test(next);
+          if (!isContraction) {
+            if (buf) rawSegs.push({ quoted: inQ, text: buf });
+            buf = '';
+            inQ = !inQ;
+            continue;
+          }
+        }
+        buf += ch;
+      }
+      if (buf) rawSegs.push({ quoted: inQ, text: buf });
+
+      const items = [];
+      const glueMap = { '+': 'cộng', '↔': 'và', '&': 'và', '≠': ', khác với', '≈': 'gần giống với', '=': 'nghĩa là', '→': ', suy ra', '/': 'hoặc' };
+
+      for (const seg of rawSegs) {
+        const parts = seg.text.split(/([+↔&≠≈=→/()—–|])/);
+        for (const part of parts) {
+          if (!part) continue;
+          if (glueMap[part]) { items.push({ lang: 'VI', text: glueMap[part] }); continue; }
+          if (part === '(' || part === ')' || part === '—' || part === '–') { items.push({ lang: 'PUNCT', text: ',' }); continue; }
+          if (part === '|') { items.push({ lang: 'PUNCT', text: '.' }); continue; }
+          if (seg.quoted && /[^\x00-\x7F]/.test(part)) {
+            const cleaned = cleanSpeechChunk(part);
+            if (cleaned) items.push({ lang: 'VI', text: cleaned });
+            continue;
+          }
+          const toks = part.match(/[\p{L}\p{N}'-]+|[^\p{L}\p{N}'-]+/gu) || [];
+          const wordToks = toks.map(t => ({ raw: t, isWord: /[\p{L}\p{N}]/u.test(t) }));
+          const flags = wordToks.map(wt => wt.isWord ? isBilingualEnglishToken(wt.raw, seg.quoted, false, false) : null);
+          for (let k = 0; k < wordToks.length; k++) {
+            if (!wordToks[k].isWord || flags[k]) continue;
+            let prevEn = false, nextEn = false;
+            for (let p = k - 1; p >= 0; p--) { if (wordToks[p].isWord) { prevEn = !!flags[p]; break; } }
+            for (let n = k + 1; n < wordToks.length; n++) { if (wordToks[n].isWord) { nextEn = !!flags[n]; break; } }
+            if (isBilingualEnglishToken(wordToks[k].raw, seg.quoted, prevEn, nextEn)) flags[k] = true;
+          }
+          for (let k = 0; k < wordToks.length; k++) {
+            const wt = wordToks[k];
+            if (!wt.isWord) {
+              if (/[.,;:!?]/.test(wt.raw)) items.push({ lang: 'PUNCT', text: wt.raw.trim() });
+              continue;
+            }
+            if (wt.raw === 'V' && seg.quoted) { items.push({ lang: 'VI', text: 'động từ' }); continue; }
+            items.push({ lang: flags[k] ? 'EN' : 'VI', text: wt.raw });
+          }
+        }
+      }
+
+      const chunks = [];
+      for (const it of items) {
+        if (it.lang === 'PUNCT') {
+          if (chunks.length > 0 && it.text) chunks[chunks.length - 1].text += it.text;
+          continue;
+        }
+        if (chunks.length > 0 && chunks[chunks.length - 1].lang === it.lang) {
+          chunks[chunks.length - 1].text += ' ' + it.text;
+        } else {
+          chunks.push({ lang: it.lang, text: it.text });
+        }
+      }
+      return chunks
+        .map(c => ({ lang: c.lang, text: cleanSpeechChunk(c.text) }))
+        .filter(c => c.text && /[\p{L}\p{N}]/u.test(c.text));
+    }
+
+    function pushBilingualSteps(steps, rawStr, baseLabel, enSpeaker, viRate, enRate, finalPause, mode = 'p2') {
+      const chunks = splitBilingualSpeech(rawStr);
+      chunks.forEach((ch, idx) => {
+        const isLast = (idx === chunks.length - 1);
+        const isEn = (ch.lang === 'EN');
+        const gap = isLast ? finalPause : 55;
+        const lbl = isEn
+          ? `${baseLabel} (${enSpeaker && enSpeaker.badge ? enSpeaker.badge : 'EN'})`
+          : `${baseLabel} (🇻🇳 Việt)`;
+        if (mode === 'p1') {
+          steps.push({ label: lbl, text: ch.text, accent: isEn ? enSpeaker : 'VI', rate: isEn ? enRate : viRate, pauseAfter: gap });
+        } else {
+          steps.push({ label: lbl, text: ch.text, acc: isEn ? enSpeaker : 'VI', rate: isEn ? enRate : viRate, pause: gap });
+        }
+      });
+    }
+
     function updateP1NowPlayingBar(text) {
       const bar = document.getElementById('p1NowPlayingBar');
       const lbl = document.getElementById('p1NowPlayingText');
@@ -5519,22 +5698,19 @@
           const exEn = p.ex || item.example;
           const exVi = p.exVi || item.exampleVi;
 
-          let viExText = `${cleanViForSpeech(exVi)}.`;
-          if (isLastPair && includeTrap && item.trap) {
-            viExText += ` Lưu ý: ${cleanViForSpeech(item.trap)}.`;
-          }
-
           const spPrimary = useMultiVoice ? pickEtsSpeaker('mix') : pickEtsSpeaker('US');
           const spAlt = useMultiVoice
             ? pickEtsSpeaker('mix', { excludeAccent: spPrimary.accent, excludeKey: spPrimary.key })
             : spPrimary;
+          const p1EnNoteRate = Math.min(Math.max(p1Speed, 0.9), 1.08);
 
           steps.push({ label: `Từ nhanh${tag} (${spPrimary.badge} ${fastRate.toFixed(2)}x)`, text: p.en, accent: spPrimary, rate: fastRate, pauseAfter: 300 });
           steps.push({ label: `Từ chậm${tag} (${spPrimary.badge} ${slowRate.toFixed(2)}x)`, text: p.en, accent: spPrimary, rate: slowRate, pauseAfter: 340 });
           steps.push({ label: `Nghĩa từ${tag} (🇻🇳 Việt nhanh)`, text: `${cleanViForSpeech(p.vi)}.`, accent: 'VI', rate: viRate, pauseAfter: 440 });
           steps.push({ label: `Câu chậm${tag} (${spPrimary.badge} ${slowRate.toFixed(2)}x)`, text: exEn, accent: spPrimary, rate: slowRate, pauseAfter: 360 });
           steps.push({ label: `Câu nhanh${tag} (${spAlt.badge} ${fastRate.toFixed(2)}x)`, text: exEn, accent: spAlt, rate: fastRate, pauseAfter: 380 });
-          steps.push({ label: `Nghĩa câu${tag} (🇻🇳 Việt nhanh)`, text: viExText, accent: 'VI', rate: viRate, pauseAfter: 400 });
+          const rawViEx = (isLastPair && includeTrap && item.trap) ? `${exVi}. Lưu ý: ${item.trap}` : `${exVi}.`;
+          pushBilingualSteps(steps, rawViEx, `Nghĩa câu${tag}`, spPrimary, viRate, p1EnNoteRate, 400, 'p1');
           steps.push({ label: `Nghe lại câu${tag} (${spAlt.badge} ${p1Speed.toFixed(2)}x)`, text: exEn, accent: spAlt, rate: p1Speed, pauseAfter: isLastPair ? 900 : 650 });
         });
 
@@ -5800,7 +5976,7 @@
           return `
                   <div class="p2-transcript-item ${isAns ? 'is-answer' : ''}" style="padding:8px 10px; ${isSkippedFiller ? 'opacity:0.42; border-style:dashed;' : ''}">
                     <div class="p1-example-en ${maskCls}" style="font-size:0.87rem; color:${isAns ? 'var(--correct)' : 'var(--text-main)'};">
-                      <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} (${opt.key})</strong> ${escapeHtml(opt.text)}
+                      <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} (${opt.key}).</strong> ${escapeHtml(opt.text)}
                       ${isSkippedFiller ? `<span style="font-size:0.72rem; font-weight:600; color:var(--text-muted); margin-left:6px;">(Bỏ qua khi nghe thụ động — không có mẹo loại)</span>` : ''}
                     </div>
                     <div class="p2-trap-pill ${maskCls}" style="font-size:0.76rem;">${escapeHtml(opt.trapTag)}</div>
@@ -5855,12 +6031,12 @@
       if (thinkWrap) thinkWrap.style.display = (style === 'podcast') ? 'flex' : 'none';
       if (lblTrickOnly) lblTrickOnly.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (lblTraps) lblTraps.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
-      if (lblRepeat) lblRepeat.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
+      if (lblRepeat) lblRepeat.style.display = 'inline-flex';
       if (hint) {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
         hint.textContent = (style === 'podcast')
-          ? `🎙️ Nhịp Podcast (${ordTxt} • Không dịch nghĩa): Số câu → Q (Giọng 1) → Đáp án (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Nhấn từ hỏi + Chỉ giải thích MẸO chốt & loại`
-          : `⚡ Nhịp siêu nhanh (${ordTxt} • Không dịch nghĩa): Q (Giọng 1) → Nhấn từ khóa đầu câu (chậm) → Đáp án đúng (chậm → nhanh) → Chỉ đọc MẸO chốt`;
+          ? `🎙️ Nhịp Podcast (${ordTxt} • Việt đọc Việt, Anh đọc Anh): Số câu → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt + Mẹo chốt & loại → Đọc lại Q + Đáp án đúng`
+          : `⚡ Nhịp siêu nhanh (${ordTxt} • Việt đọc Việt, Anh đọc Anh): Q (Giọng 1) → Nhấn từ hỏi (chậm) → Đáp án đúng (chậm → nhanh) → Mẹo chốt → Đọc lại Q + Đáp án đúng`;
       }
       const btnPas = document.getElementById('btnP2PassivePlay');
       if (btnPas) {
@@ -5879,7 +6055,7 @@
       const hint = document.getElementById('p2PasCadenceHint');
       if (hint && p2PasStyle === 'podcast') {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
-        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • Không dịch nghĩa): Số câu → Q (Giọng 1) → Đáp án (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt đáp án + Nhấn từ hỏi + Chỉ giải thích MẸO chốt & loại`;
+        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • Việt đọc Việt, Anh đọc Anh): Số câu → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt + Mẹo chốt & loại → Đọc lại Q + Đáp án đúng`;
       }
     }
 
@@ -5905,11 +6081,12 @@
 
       // Rút gọn cụm từ hỏi đầu câu cần ghim vào tai (bỏ dấu '...')
       const cueSpeech = String(q.firstWords || '').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+      const enExplainRate = Math.min(Math.max(p2Speed, 0.9), 1.08);
 
       if (styleOverride === 'quick') {
-        const trickText = (readTip && q.tip)
-          ? `Mẹo: ${cleanViForSpeech(q.tip)}.`
-          : `${cleanViForSpeech(best.trapTag)}.`;
+        const rawTrickText = (readTip && q.tip)
+          ? `Mẹo: ${q.tip}`
+          : `${best.trapTag}`;
         const quickSteps = [
           { label: `Câu hỏi (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 340 }
         ];
@@ -5918,9 +6095,15 @@
         }
         quickSteps.push(
           { label: `Đáp án đúng chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 340 },
-          { label: `Đáp án đúng nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 380 },
-          { label: 'Mẹo chốt 450+ (🇻🇳 Việt nhanh)', text: trickText, acc: 'VI', rate: viRate, pause: 850 }
+          { label: `Đáp án đúng nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 380 }
         );
+        pushBilingualSteps(quickSteps, rawTrickText, 'Mẹo chốt 450+', ansSp, viRate, enExplainRate, repeatBest ? 420 : 850, 'p2');
+        if (repeatBest) {
+          quickSteps.push(
+            { label: `Nghe lại Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 460 },
+            { label: `Nghe lại Đáp án đúng (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 900 }
+          );
+        }
         return quickSteps;
       }
 
@@ -5937,12 +6120,20 @@
 
       activeOptions.forEach((opt, i) => {
         const isLastOpt = (i === activeOptions.length - 1);
+        // Tách riêng chữ cái A / B / C thành 1 nhịp đọc riêng + nghỉ 360ms để TTS không đọc nối dính vào câu trả lời
         steps.push({
-          label: `Đọc đáp án ${opt.key} (${ansSp.badge})`,
-          text: `${opt.key}. ${opt.text}`,
+          label: `Đọc chữ cái (${opt.key}). (${ansSp.badge})`,
+          text: `${opt.key}.`,
+          acc: ansSp,
+          rate: Math.min(p2Speed, 0.95),
+          pause: 360
+        });
+        steps.push({
+          label: `Đọc đáp án (${opt.key}). (${ansSp.badge})`,
+          text: opt.text,
           acc: ansSp,
           rate: p2Speed,
-          pause: isLastOpt ? p2ThinkSec * 1000 : 500,
+          pause: isLastOpt ? p2ThinkSec * 1000 : 520,
           chimeAfter: isLastOpt
         });
       });
@@ -5966,24 +6157,28 @@
         });
       }
 
-      if (repeatBest) {
-        steps.push({ label: `Nghe lại Đáp án ${q.answer} (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 380 });
-      }
-
-      // CHỈ giải thích MẸO chốt đáp án & mẹo loại câu sai (0 dịch nghĩa dài dòng!)
+      // CHỈ giải thích MẸO chốt đáp án & mẹo loại câu sai — tách giọng Việt / Anh riêng!
       const explainParts = [];
       if (readTip && q.tip) {
-        explainParts.push(`Mẹo: ${cleanViForSpeech(q.tip)}.`);
+        explainParts.push(`Mẹo: ${q.tip}.`);
       } else {
-        explainParts.push(`Chốt ${q.answer}: ${cleanViForSpeech(best.trapTag)}.`);
+        explainParts.push(`Chốt ${q.answer}: ${best.trapTag}.`);
       }
       if (readTraps) {
         const wrongs = activeOptions.filter(o => o.key !== q.answer);
         wrongs.forEach(w => {
-          explainParts.push(`Loại ${w.key}: ${cleanViForSpeech(w.trapTag)}.`);
+          explainParts.push(`Loại ${w.key}: ${w.trapTag}.`);
         });
       }
-      steps.push({ label: 'Giải thích Mẹo chốt & Bẫy (🇻🇳 Việt)', text: explainParts.join(' '), acc: 'VI', rate: viRate, pause: 1000 });
+      pushBilingualSteps(steps, explainParts.join(' '), 'Giải thích Mẹo', ansSp, viRate, enExplainRate, repeatBest ? 420 : 1000, 'p2');
+
+      // Sau khi giải thích xong: đọc lại Câu hỏi + Đáp án đúng để ghim vào tai!
+      if (repeatBest) {
+        steps.push(
+          { label: `Nghe lại Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 480 },
+          { label: `Nghe lại Đáp án (${q.answer}). (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 1000 }
+        );
+      }
       return steps;
     }
 
