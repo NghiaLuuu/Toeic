@@ -2586,7 +2586,7 @@
           </button>
           <button class="tab-btn" id="tabPart2" onclick="selectPart(2)">
             <span>🎧 Part 2</span>
-            <small id="tabPart2Count" style="opacity:0.8;">(60 câu)</small>
+            <small id="tabPart2Count" style="opacity:0.8;">(90 câu)</small>
           </button>
           <button class="tab-btn active" id="tabPart5" onclick="selectPart(5)">
             <span>Part 5</span>
@@ -2923,7 +2923,7 @@
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
               Bắt dính <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No</strong> trong 1 giây • Né bẫy lặp từ, đa nghĩa
-              & gần âm • Đủ 60 câu chuẩn ETS
+              & gần âm • Đủ <span id="p2SubtitleTotal">90</span> câu tinh tuyển từ 10 đề Study4 & ETS
             </div>
           </div>
 
@@ -2988,9 +2988,9 @@
         <div class="p1-panel" style="gap:10px;">
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (50
+              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (80
                 câu)</button>
-              <button type="button" class="p1-pill" id="p2TierAll" onclick="setP2Tier('all')">⭐ Tất cả (60 câu)</button>
+              <button type="button" class="p1-pill" id="p2TierAll" onclick="setP2Tier('all')">⭐ Tất cả (90 câu)</button>
               <button type="button" class="p1-pill" id="p2BtnMiniTest" onclick="startP2MiniTest()"
                 title="Làm 1 đề 25 câu y như thi thật TOEIC Part 2">🎯 Mini-test 25 câu</button>
               <button type="button" class="p1-pill" id="p2BtnReviewWrong" onclick="startP2ReviewWrong()"
@@ -3010,7 +3010,7 @@
 
         <div class="p1-quiz-card" id="p2PracticeCard">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 50</div>
+            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 80</div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent); font-weight:700;"
                 id="p2AccentBadge">🇺🇸 Giọng Mỹ (US)</span>
@@ -3169,8 +3169,8 @@
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="p1-pill active" id="p2PasCore" onclick="setP2PassiveTier('core')">🔥 Lõi 450+
-                (50 câu)</button>
-              <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (60
+                (80 câu)</button>
+              <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (90
                 câu)</button>
               <button type="button" class="p1-pill active" id="p2PasOrdRandom" onclick="setP2PassiveOrder('random')"
                 title="Xáo trộn ngẫu nhiên toàn bộ câu, tránh 2 câu cùng loại đứng liền nhau">🔀 Ngẫu nhiên</button>
@@ -3250,14 +3250,14 @@
 
         <div class="p1-panel">
           <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
-            🔊 Bẫy 12 Bộ từ Đồng âm / Phát âm na ná nhau (Bấm để nghe tai phân biệt!)
+            🔊 Bẫy 28 Bộ từ Đồng âm / Phát âm na ná nhau (Bấm để nghe tai phân biệt!)
           </div>
           <div class="p2-sound-grid" id="p2SimilarSoundsGrid"></div>
         </div>
 
         <div class="p1-panel">
           <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
-            🎭 Bẫy 9 Từ Đa nghĩa kinh điển trong Part 2 (Đừng dịch từng chữ!)
+            🎭 Bẫy 18 Từ Đa nghĩa kinh điển trong Part 2 (Đừng dịch từng chữ!)
           </div>
           <div style="overflow-x:auto;">
             <table class="p2-formula-table" id="p2PolysemyTable"></table>
@@ -6294,6 +6294,18 @@
 
     function initPart2Studio() {
       if (!window.PART2_QUESTIONS) return;
+      const totalCnt = window.PART2_QUESTIONS.length;
+      const coreCnt = window.PART2_QUESTIONS.filter(x => x.core !== false).length;
+      const subEl = document.getElementById('p2SubtitleTotal');
+      if (subEl) subEl.textContent = totalCnt;
+      const tCore = document.getElementById('p2TierCore');
+      if (tCore) tCore.textContent = `🔥 Lõi 450+ (${coreCnt} câu)`;
+      const tAll = document.getElementById('p2TierAll');
+      if (tAll) tAll.textContent = `⭐ Tất cả (${totalCnt} câu)`;
+      const pCore = document.getElementById('p2PasCore');
+      if (pCore) pCore.textContent = `🔥 Lõi 450+ (${coreCnt} câu)`;
+      const pAll = document.getElementById('p2PasAll');
+      if (pAll) pAll.textContent = `⭐ Tất cả (${totalCnt} câu)`;
       renderPart2Rules();
       renderPart2GroupPills();
       renderPart2PassiveCards();
@@ -6779,7 +6791,7 @@
       if (!q) return;
       stopP2Audio();
       const sp = pickEtsSpeaker(p2AccentPref);
-      const isTagQ = /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't)\s+\w+\?$/i.test(q.question);
+      const isTagQ = /,\s*(?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't|wouldn't|shouldn't|couldn't|haven't|hasn't|have|has|is|are|was|were|do|does|did|will|can|right)\b[^?]*\?$/i.test(q.question);
       if (kind === 'short' && q.cueKey !== 'choice' && !isTagQ) {
         speakP1Text(q.firstWords.replace(/\.\.\.$/, ''), sp, p2Speed);
       } else if (kind === 'slow') {

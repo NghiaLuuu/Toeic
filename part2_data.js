@@ -1,5 +1,5 @@
 // Dữ liệu Luyện nghe & Cẩm nang TOEIC Part 2 (Mục tiêu 450+ — Chuẩn format ETS)
-// Gồm: 4 quy tắc sống còn, 5 nhóm công thức, 16 câu trả lời vạn năng, Bẫy đa nghĩa & gần âm, và 60 câu hỏi-đáp A/B/C thực chiến.
+// Gồm: 4 quy tắc sống còn, 5 nhóm công thức, 16 câu trả lời vạn năng, Bẫy đa nghĩa & gần âm, và 90 câu hỏi-đáp A/B/C tinh tuyển từ 10 đề Study4 & ETS (80 Lõi 450+ / 10 Mở rộng 550+).
 
 const PART2_RULES = [
   {
@@ -139,15 +139,24 @@ const PART2_UNIVERSAL = [
 ];
 
 const PART2_POLYSEMY = [
-  { word: "floor",  m1: "Mặt bằng (floor plan)", m2: "Tầng lầu (come up to this floor)" },
+  { word: "floor", m1: "Mặt bằng (floor plan)", m2: "Tầng lầu (come up to this floor)" },
   { word: "change", m1: "Thay đồ / Thay đổi", m2: "Tiền lẻ / Tiền thừa (got change)" },
-  { word: "panel",  m1: "Tấm pin (solar panel)", m2: "Hội đồng / Ban giám khảo (the panel meets)" },
-  { word: "book",   m1: "Đặt chỗ (book a flight/room)", m2: "Quyển sách (read a book)" },
-  { word: "check",  m1: "Kiểm tra (check the report)", m2: "Tờ séc / Hóa đơn (pay by check)" },
+  { word: "panel", m1: "Tấm pin (solar panel)", m2: "Hội đồng / Ban giám khảo (the panel meets)" },
+  { word: "book", m1: "Đặt chỗ (book a flight/room)", m2: "Quyển sách (read a book)" },
+  { word: "check", m1: "Kiểm tra (check the report)", m2: "Tờ séc / Hóa đơn (pay by check)" },
   { word: "charge", m1: "Phụ trách (in charge of)", m2: "Sạc pin / Tính phí (charge the battery)" },
-  { word: "order",  m1: "Đơn đặt hàng (place an order)", m2: "Hư hỏng / Trật tự (out of order)" },
-  { word: "board",  m1: "Lên máy bay (boarding pass)", m2: "Ban giám đốc (board of directors)" },
-  { word: "sign",   m1: "Ký tên (sign the contract)", m2: "Biển báo (a road sign)" }
+  { word: "order", m1: "Đơn đặt hàng (place an order)", m2: "Hư hỏng / Trật tự (out of order)" },
+  { word: "board", m1: "Lên máy bay (boarding pass)", m2: "Ban giám đốc (board of directors)" },
+  { word: "sign", m1: "Ký tên (sign the contract)", m2: "Biển báo (a road sign)" },
+  { word: "course", m1: "Món chính / Khóa học (main course)", m2: "Tất nhiên rồi (Of course!)" },
+  { word: "stock", m1: "Xếp hàng lên kệ / Kho (restocking, out of stock)", m2: "Cổ phiếu (stocks dropped)" },
+  { word: "moving", m1: "Chuyển nhà / Dời lịch (moving in, moved)", m2: "Cảm động (really moving)" },
+  { word: "record", m1: "Ghi hình / Ghi âm (being recorded)", m2: "Kỷ lục (sales record)" },
+  { word: "glasses", m1: "Ly uống nước (tasting glasses)", m2: "Kính đeo mắt (reading glasses)" },
+  { word: "coach", m1: "Huấn luyện viên (Coach Delaney)", m2: "Xe khách đưa đón (the coach picks us up)" },
+  { word: "present", m1: "Dẫn chương trình / Thuyết trình (presenting)", m2: "Món quà (a present)" },
+  { word: "show", m1: "Buổi biểu diễn (feeding show)", m2: "Dẫn đường / Chỉ chỗ (show you to your seats)" },
+  { word: "report", m1: "Bản báo cáo (monthly report)", m2: "Đưa tin / Trình diện (report on / report to)" }
 ];
 
 const PART2_SIMILAR_SOUNDS = [
@@ -162,28 +171,31 @@ const PART2_SIMILAR_SOUNDS = [
   { words: "file ↔ flight ↔ find", speak: "file, flight, find", vi: "hồ sơ ↔ chuyến bay ↔ tìm thấy" },
   { words: "price ↔ prize", speak: "price, prize", vi: "giá cả ↔ giải thưởng" },
   { words: "ship ↔ shift ↔ sheet", speak: "ship, shift, sheet", vi: "giao hàng/tàu ↔ ca làm ↔ tờ giấy" },
-  { words: "plan ↔ plant ↔ plane", speak: "plan, plant, plane", vi: "kế hoạch ↔ nhà máy/cây ↔ máy bay" }
+  { words: "plan ↔ plant ↔ plane", speak: "plan, plant, plane", vi: "kế hoạch ↔ nhà máy/cây ↔ máy bay" },
+  { words: "new ↔ knew", speak: "new, knew", vi: "mới ↔ đã biết (đồng âm 100%)" },
+  { words: "made ↔ maid", speak: "made, maid", vi: "làm / đóng ↔ người dọn phòng (đồng âm)" },
+  { words: "sale ↔ sailed", speak: "sale, sailed", vi: "mở bán ↔ đi thuyền buồm" },
+  { words: "matte ↔ mats", speak: "matte, mats", vi: "lớp sơn mờ ↔ tấm thảm" },
+  { words: "biked ↔ baked", speak: "biked, baked", vi: "đạp xe ↔ nướng bánh" },
+  { words: "ferry ↔ fare", speak: "ferry, fare", vi: "chuyến phà ↔ giá vé" },
+  { words: "tried ↔ tired", speak: "tried, tired", vi: "đã thử ↔ mệt mỏi" },
+  { words: "trays ↔ trains", speak: "trays, trains", vi: "khay đồ ăn ↔ tàu hỏa" },
+  { words: "haul ↔ hall", speak: "haul, hall", vi: "kéo lên ↔ hội trường (đồng âm 100%)" },
+  { words: "lunch ↔ launch", speak: "lunch, launch", vi: "bữa trưa ↔ buổi ra mắt / khởi chạy" },
+  { words: "flavor ↔ favor", speak: "flavor, favor", vi: "hương vị ↔ sự giúp đỡ" },
+  { words: "annual ↔ manual", speak: "annual, manual", vi: "hằng năm ↔ sách hướng dẫn" },
+  { words: "lenses ↔ license", speak: "lenses, license", vi: "tròng kính ↔ giấy phép / bằng lái" },
+  { words: "glasses ↔ classes", speak: "glasses, classes", vi: "kính đeo mắt ↔ lớp học" },
+  { words: "computer ↔ commuter", speak: "computer, commuter", vi: "máy tính ↔ người đi làm hằng ngày" },
+  { words: "cone ↔ phone", speak: "cone, phone", vi: "ốc quế ↔ điện thoại" }
 ];
 
-// 60 câu luyện nghe Part 2 chuẩn ETS (50 Lõi 450+ / 10 Mở rộng 550+)
+// 90 câu luyện nghe Part 2 tinh tuyển từ 10 đề Study4 Collection 1 & chuẩn ETS (80 Lõi 450+ không trùng lặp / 10 Mở rộng 550+)
 // cueKey dùng cho Mode "Phản xạ 2 chữ đầu": 'wh_place' | 'wh_time' | 'wh_person' | 'wh_reason' | 'wh_how_info' | 'choice' | 'yesno' | 'stmt'
 const PART2_QUESTIONS = [
-  // ==================== NHÓM 1: WH- CƠ BẢN (14 CÂU) ====================
+  // ==================== NHÓM 1: WH- CƠ BẢN (24 LÕI + 2 MỞ RỘNG) ====================
   {
     id: "p2_1", group: "p2_wh", core: true, tag: "Where (Ở đâu)", cueKey: "wh_place",
-    firstWords: "Where did Bridget...",
-    question: "Where did Bridget put the floor plans for the client meeting?",
-    questionVi: "Bridget đã để các bản vẽ mặt bằng cho cuộc họp khách hàng ở đâu?",
-    options: [
-      { key: "A", text: "She stacked them on the drafting table.", vi: "Cô ấy xếp chúng trên bàn vẽ.", trapTag: "✅ Trả lời thẳng bằng giới từ nơi chốn 'on the drafting table'" },
-      { key: "B", text: "So the client could review the layout.", vi: "Để khách hàng có thể xem bố cục.", trapTag: "🚫 Nhầm từ hỏi: 'So...' trả lời cho Why (tại sao) + lặp 'client'" },
-      { key: "C", text: "A long line at the print room.", vi: "Một hàng dài ở phòng in.", trapTag: "🚫 Bẫy ngữ cảnh văn phòng (print room), không trả lời vị trí đặt bản vẽ" }
-    ],
-    answer: "A",
-    tip: "Nghe 'Where' → bật ra-đa săn giới từ nơi chốn ('on the drafting table'). Loại B vì trả lời mục đích (Why)."
-  },
-  {
-    id: "p2_2", group: "p2_wh", core: true, tag: "Where (Ở đâu)", cueKey: "wh_place",
     firstWords: "Where do we leave...",
     question: "Where do we leave the outgoing packages for pickup?",
     questionVi: "Chúng ta để các gói hàng chờ gửi đi ở đâu?",
@@ -196,33 +208,150 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'Where' → gạch ngay C (có 'Yes') và A (lặp 'picks up' + nói giờ). Chốt ngay B ('On the shelf')."
   },
   {
-    id: "p2_3", group: "p2_wh", core: true, tag: "Where (Gián tiếp)", cueKey: "wh_place",
-    firstWords: "Where did you put...",
-    question: "Where did you put the quarterly invoices?",
-    questionVi: "Bạn đã để các hóa đơn theo quý ở đâu rồi?",
+    id: "p2_2", source: "C1-T5Q8", group: "p2_wh", core: true, tag: "Where (Ở đâu — Bẫy đa nghĩa)", cueKey: "wh_place",
+    firstWords: "Where can I find...",
+    question: "Where can I find the floor manager later this afternoon?",
+    questionVi: "Chiều nay tôi có thể tìm quản lý tầng ở đâu?",
     options: [
-      { key: "A", text: "About two hundred dollars.", vi: "Khoảng hai trăm đô la.", trapTag: "🚫 Nhầm từ hỏi: trả lời giá tiền (How much)" },
-      { key: "B", text: "I handed them to Sarah.", vi: "Tôi đã đưa chúng cho Sarah rồi.", trapTag: "✅ Đáp án gián tiếp chuẩn ETS: chỉ người đang giữ đồ vật" },
-      { key: "C", text: "No, they aren't due until Friday.", vi: "Không, đến thứ Sáu mới đến hạn.", trapTag: "🚫 Gạch ngay: Câu hỏi Where không trả lời 'No'!" }
+      { key: "A", text: "To mop the floor before we close.", vi: "Để lau sàn trước khi chúng ta đóng cửa.", trapTag: "🚫 Nhầm từ hỏi: 'To + V' trả lời cho Why + bẫy đa nghĩa 'floor (tầng) ↔ floor (sàn)'" },
+      { key: "B", text: "No, around four o'clock.", vi: "Không, khoảng bốn giờ.", trapTag: "🚫 Gạch ngay 1 giây: Where không trả lời 'No' + nhầm sang giờ (When) + gần âm 'floor ↔ four'" },
+      { key: "C", text: "She'll be over by the loading dock.", vi: "Cô ấy sẽ ở bên khu bốc dỡ hàng.", trapTag: "✅ Chuẩn 100%: Giới từ chỉ nơi chốn 'over by the loading dock'" }
+    ],
+    answer: "C",
+    tip: "Nghe 'Where' → gạch ngay B ('No' + giờ) và A ('To + V' = Why, lặp 'floor'). Chốt C ('over by the loading dock')!"
+  },
+  {
+    id: "p2_3", source: "C1-T3Q7", group: "p2_wh", core: true, tag: "Where (Đẩy nguồn hỗ trợ)", cueKey: "wh_place",
+    firstWords: "Where can I pick up...",
+    question: "Where can I pick up my conference badge?",
+    questionVi: "Tôi có thể nhận thẻ hội nghị ở đâu?",
+    options: [
+      { key: "A", text: "It only takes a couple of minutes.", vi: "Chỉ mất vài phút thôi.", trapTag: "🚫 Nhầm từ hỏi: trả lời khoảng thời gian (How long)" },
+      { key: "B", text: "Yes, they're printing the badges now.", vi: "Vâng, họ đang in thẻ ngay bây giờ.", trapTag: "🚫 Gạch ngay 1 giây: câu hỏi Where không trả lời 'Yes' + lặp từ 'badges'" },
+      { key: "C", text: "The greeter near the entrance can point you there.", vi: "Người đón tiếp gần lối vào có thể chỉ đường cho bạn.", trapTag: "✅ Câu Vạn năng đẩy nguồn hỗ trợ + có vị trí 'near the entrance'" }
+    ],
+    answer: "C",
+    tip: "Nghe 'Where' → gạch ngay B (có 'Yes' + lặp 'badges') và A (thời gian). Chốt C kiểu Vạn năng chỉ người hướng dẫn!"
+  },
+  {
+    id: "p2_4", source: "C1-T9Q12", group: "p2_wh", core: true, tag: "Where (Ở đâu — Gạch No & lặp từ)", cueKey: "wh_place",
+    firstWords: "Where's the staff...",
+    question: "Where's the staff awards ceremony being held this year?",
+    questionVi: "Lễ trao giải nhân viên năm nay được tổ chức ở đâu?",
+    options: [
+      { key: "A", text: "No, she hasn't won an award yet.", vi: "Không, cô ấy chưa giành được giải thưởng nào.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi Where không trả lời 'No' + bẫy lặp từ 'awards ↔ award'" },
+      { key: "B", text: "Sometime in the second week of March.", vi: "Vào khoảng tuần thứ hai của tháng Ba.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" },
+      { key: "C", text: "In the main banquet hall downstairs.", vi: "Ở sảnh tiệc chính dưới lầu.", trapTag: "✅ Chuẩn 100% cho Where: giới từ chỉ nơi chốn 'In the main banquet hall downstairs'" }
+    ],
+    answer: "C",
+    tip: "Nghe 'Where' → gạch ngay A ('No' + lặp 'award') và B (tháng Ba = When). Chốt C có giới từ nơi chốn 'In ... downstairs'!"
+  },
+  {
+    id: "p2_5", source: "C1-T5Q28", group: "p2_wh", core: true, tag: "Where (Vạn năng — Đẩy trách nhiệm)", cueKey: "wh_place",
+    firstWords: "Where's the new...",
+    question: "Where's the new touch tank going to be installed?",
+    questionVi: "Bể thủy sinh chạm tay mới sẽ được lắp đặt ở đâu?",
+    options: [
+      { key: "A", text: "Probably next week.", vi: "Có lẽ vào tuần tới.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" },
+      { key: "B", text: "You'd have to ask Bernard.", vi: "Bạn phải hỏi Bernard mới biết.", trapTag: "✅ Câu trả lời Vạn năng kinh điển: 'You'd have to ask + Tên người'!" },
+      { key: "C", text: "The installation looks great.", vi: "Việc lắp đặt trông rất tuyệt.", trapTag: "🚫 Bẫy lặp gốc từ 'installed ↔ installation'" }
     ],
     answer: "B",
-    tip: "Where không có giới từ in/on/at? Loại C ('No') và A (tiền) → chốt B (đưa cho người khác giữ)."
+    tip: "Không cần biết 'touch tank' là gì! Gạch A (trả lời When) và C (lặp 'installed/installation') → câu Vạn năng 'ask Bernard' thắng tuyệt đối!"
   },
   {
-    id: "p2_4", group: "p2_wh", core: true, tag: "Who (Ai)", cueKey: "wh_person",
-    firstWords: "Who's in charge of...",
-    question: "Who's in charge of booking the guest interviews?",
-    questionVi: "Ai phụ trách việc đặt lịch phỏng vấn khách mời?",
+    id: "p2_6", source: "C1-T2Q15", group: "p2_wh", core: true, tag: "When (Bẫy đồng âm 'new/knew')", cueKey: "wh_time",
+    firstWords: "When are the new...",
+    question: "When are the new laptops being handed out to everyone?",
+    questionVi: "Khi nào những chiếc laptop mới được phát cho mọi người?",
     options: [
-      { key: "A", text: "Ms. Ferreira takes care of that.", vi: "Bà Ferreira lo việc đó.", trapTag: "✅ Chuẩn 100%: Tên riêng (Ms. Ferreira) + 'takes care of' = 'in charge of'" },
-      { key: "B", text: "Usually right before the morning show.", vi: "Thường ngay trước chương trình buổi sáng.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" },
-      { key: "C", text: "The studio's booked all afternoon.", vi: "Phòng thu đã được đặt kín cả chiều.", trapTag: "🚫 Bẫy lặp từ 'booked' (booking ↔ booked)" }
+      { key: "A", text: "Sometime next week, I heard.", vi: "Tôi nghe nói khoảng tuần tới.", trapTag: "✅ Chuẩn When: mốc thời gian tương lai ('Sometime next week')" },
+      { key: "B", text: "Because the shipment got delayed.", vi: "Vì lô hàng bị trễ.", trapTag: "🚫 Nhầm từ hỏi: 'Because...' trả lời cho Why (tại sao)" },
+      { key: "C", text: "No, I already knew about it.", vi: "Không, tôi đã biết chuyện đó rồi.", trapTag: "🚫 Gạch ngay: 'When' không trả lời 'No' + bẫy đồng âm 100% 'new ↔ knew'!" }
     ],
     answer: "A",
-    tip: "Nghe 'Who' → bắt ngay tên riêng 'Ms. Ferreira'. Loại C vì lặp từ 'booked', loại B vì trả lời giờ."
+    tip: "Nghe 'When' → săn mốc thời gian ('next week'). Loại B ('Because') và C ('No' + đồng âm 'new ↔ knew')!"
   },
   {
-    id: "p2_5", group: "p2_wh", core: true, tag: "Who (Phòng ban)", cueKey: "wh_person",
+    id: "p2_7", source: "C1-T3Q24", group: "p2_wh", core: true, tag: "When (Mãi đến... — Gần âm)", cueKey: "wh_time",
+    firstWords: "When do advance tickets...",
+    question: "When do advance tickets for the new film go on sale?",
+    questionVi: "Khi nào vé đặt trước cho bộ phim mới được mở bán?",
+    options: [
+      { key: "A", text: "We sailed along the coast last month.", vi: "Chúng tôi đã đi thuyền dọc bờ biển tháng trước.", trapTag: "🚫 Bẫy gần âm kinh điển: 'sale (mở bán) ↔ sailed (đi thuyền)'!" },
+      { key: "B", text: "Not until this weekend, apparently.", vi: "Dường như mãi đến cuối tuần này.", trapTag: "✅ Mẫu kinh điển cho When: 'Not until + mốc thời gian' ('this weekend')!" },
+      { key: "C", text: "Yes, right by the main entrance.", vi: "Vâng, ngay cạnh lối vào chính.", trapTag: "🚫 Gạch ngay 1 giây: When không trả lời 'Yes' + nhầm sang nơi chốn (Where)" }
+    ],
+    answer: "B",
+    tip: "Nghe 'When' → bắt ngay 'Not until + thời gian' ('this weekend'). Loại thẳng A (gần âm 'sale ↔ sailed') và C ('Yes')!"
+  },
+  {
+    id: "p2_8", source: "C1-T5Q21", group: "p2_wh", core: true, tag: "When (As soon as...)", cueKey: "wh_time",
+    firstWords: "When are we heading...",
+    question: "When are we heading over to the exhibit hall?",
+    questionVi: "Khi nào chúng ta sẽ sang hội trường triển lãm?",
+    options: [
+      { key: "A", text: "As soon as the morning session ends.", vi: "Ngay khi phiên buổi sáng kết thúc.", trapTag: "✅ Mẫu chuẩn When: mệnh đề thời gian 'As soon as...'" },
+      { key: "B", text: "Yes, everyone's already registered.", vi: "Vâng, mọi người đều đã đăng ký rồi.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi When không bao giờ trả lời 'Yes'!" },
+      { key: "C", text: "They just painted the back wall.", vi: "Họ vừa sơn lại bức tường phía sau.", trapTag: "🚫 Bẫy gần âm 'hall (hội trường) ↔ wall (bức tường)' + lạc đề" }
+    ],
+    answer: "A",
+    tip: "Gặp 'When' → ngoài giờ giấc/ngày tháng, cụm 'As soon as...' (ngay khi...) cực hay là đáp án đúng! Gạch B ('Yes') và C ('hall/wall')."
+  },
+  {
+    id: "p2_9", source: "C1-T7Q14", group: "p2_wh", core: true, tag: "When (Not for another... — Bẫy Yes)", cueKey: "wh_time",
+    firstWords: "When does the...",
+    question: "When does the evening spin class begin?",
+    questionVi: "Lớp đạp xe trong nhà (spin) buổi tối bắt đầu khi nào?",
+    options: [
+      { key: "A", text: "Not for another twenty minutes.", vi: "Còn hai mươi phút nữa mới bắt đầu.", trapTag: "✅ Mẫu chuẩn When: 'Not for another + khoảng thời gian'" },
+      { key: "B", text: "Yes, she's just a beginner.", vi: "Vâng, cô ấy chỉ mới là người mới bắt đầu.", trapTag: "🚫 Gạch 1 giây: câu When không đáp 'Yes' + bẫy gần âm 'begin' ↔ 'beginner'" },
+      { key: "C", text: "In the studio downstairs.", vi: "Ở phòng tập dưới lầu.", trapTag: "🚫 Nhầm từ hỏi: trả lời nơi chốn (Where)" }
+    ],
+    answer: "A",
+    tip: "Nghe 'When' → gạch B trong 1 giây (có 'Yes' + bẫy 'begin/beginner'), gạch C (nơi chốn). Thuộc lòng cụm 'Not for another + thời gian' = còn bao lâu nữa."
+  },
+  {
+    id: "p2_10", source: "C1-T1Q22", group: "p2_wh", core: true, tag: "When (Câu Vạn năng — Đẩy nguồn tin)", cueKey: "wh_time",
+    firstWords: "When's the deadline...",
+    question: "When's the deadline for renewing our parking permit?",
+    questionVi: "Hạn chót gia hạn giấy phép đỗ xe của chúng ta là khi nào?",
+    options: [
+      { key: "A", text: "The facilities team would know that.", vi: "Đội cơ sở vật chất sẽ biết điều đó.", trapTag: "✅ Câu Vạn năng kiểu đẩy nguồn tin: chỉ người/bộ phận biết câu trả lời!" },
+      { key: "B", text: "In the newer parking structure.", vi: "Trong nhà để xe mới hơn.", trapTag: "🚫 Nhầm từ hỏi: trả lời nơi chốn (Where) + lặp 'parking' & gần âm 'renewing ↔ newer'" },
+      { key: "C", text: "Yes, I renewed mine last month.", vi: "Vâng, tôi đã gia hạn của tôi tháng trước.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi When không trả lời 'Yes' + lặp từ 'renewed'!" }
+    ],
+    answer: "A",
+    tip: "Nghe 'When' → gạch C ('Yes' + lặp 'renewed') và gạch B (địa điểm + lặp 'parking') → chốt ngay câu Vạn năng A ('...would know that')!"
+  },
+  {
+    id: "p2_11", source: "C1-T5Q7", group: "p2_wh", core: true, tag: "Who (Tổ chức / Xưởng — Bẫy đồng âm)", cueKey: "wh_person",
+    firstWords: "Who made this...",
+    question: "Who made this dining table?",
+    questionVi: "Ai đã đóng chiếc bàn ăn này vậy?",
+    options: [
+      { key: "A", text: "A small workshop out in Portland.", vi: "Một xưởng nhỏ ở ngoài Portland.", trapTag: "✅ Chuẩn Who: Tên đơn vị/xưởng sản xuất ('A small workshop') trả lời cho Ai làm" },
+      { key: "B", text: "The maid dusts it every morning.", vi: "Người dọn phòng lau bụi nó mỗi sáng.", trapTag: "🚫 BẪY ĐỒNG ÂM 100%: 'made (làm)' ↔ 'maid (người dọn phòng)'!" },
+      { key: "C", text: "Yes, that table's on sale now.", vi: "Vâng, cái bàn đó đang giảm giá.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi Who không trả lời 'Yes' + lặp 'table'" }
+    ],
+    answer: "A",
+    tip: "Nghe 'Who made...' → gạch ngay C ('Yes') và B (bẫy đồng âm kinh điển 'made ↔ maid'). Đáp án Who có thể là xưởng/công ty!"
+  },
+  {
+    id: "p2_12", source: "C1-T1Q17", group: "p2_wh", core: true, tag: "Who (Ai)", cueKey: "wh_person",
+    firstWords: "Who has to approve...",
+    question: "Who has to approve the final proof before we start printing?",
+    questionVi: "Ai phải duyệt bản in thử cuối cùng trước khi chúng ta bắt đầu in?",
+    options: [
+      { key: "A", text: "Right after lunch, probably.", vi: "Có lẽ là ngay sau bữa trưa.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" },
+      { key: "B", text: "Yes, it's already been printed.", vi: "Vâng, nó đã được in rồi.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi Who không trả lời 'Yes' + lặp từ 'printing ↔ printed'!" },
+      { key: "C", text: "Rachel, the production manager.", vi: "Rachel, quản lý sản xuất.", trapTag: "✅ Chuẩn Who 100%: tên riêng (Rachel) + chức danh (production manager)" }
+    ],
+    answer: "C",
+    tip: "Nghe 'Who' → săn tên riêng hoặc chức danh ('Rachel, the production manager'). Loại ngay B ('Yes' + lặp 'printed') và A (thời gian)."
+  },
+  {
+    id: "p2_13", group: "p2_wh", core: true, tag: "Who (Phòng ban)", cueKey: "wh_person",
     firstWords: "Who should I contact...",
     question: "Who should I contact about repairing the office printer?",
     questionVi: "Tôi nên liên hệ với ai về việc sửa máy in văn phòng?",
@@ -235,59 +364,46 @@ const PART2_QUESTIONS = [
     tip: "Đáp án cho 'Who' ngoài tên riêng còn hay là chức danh hoặc phòng ban (IT, HR, Accounting)."
   },
   {
-    id: "p2_6", group: "p2_wh", core: false, tag: "Who (Gián tiếp / Vạn năng)", cueKey: "wh_person",
-    firstWords: "Who's leading tomorrow's...",
-    question: "Who's leading tomorrow's safety training?",
-    questionVi: "Ai sẽ chủ trì buổi tập huấn an toàn ngày mai?",
+    id: "p2_14", source: "C1-T8Q25", group: "p2_wh", core: true, tag: "Who (Ai — Bẫy đa nghĩa 'present')", cueKey: "wh_person",
+    firstWords: "Who's presenting the...",
+    question: "Who's presenting the station's new evening program?",
+    questionVi: "Ai sẽ dẫn chương trình buổi tối mới của đài?",
     options: [
-      { key: "A", text: "In the main conference room.", vi: "Ở phòng hội nghị chính.", trapTag: "🚫 Nhầm từ hỏi: trả lời nơi chốn (Where)" },
-      { key: "B", text: "It hasn't been decided yet.", vi: "Việc đó vẫn chưa được quyết định.", trapTag: "✅ Câu trả lời Vạn năng ('It hasn't been decided yet')!" },
-      { key: "C", text: "Sure, I'll attend the session.", vi: "Chắc rồi, tôi sẽ tham gia buổi đó.", trapTag: "🚫 Gạch ngay: Câu hỏi Who không mở đầu bằng 'Sure'!" }
+      { key: "A", text: "A present for the top listener.", vi: "Một món quà cho thính giả hàng đầu.", trapTag: "🚫 Bẫy lặp từ đa nghĩa: 'presenting' (dẫn chương trình) ↔ 'a present' (món quà)" },
+      { key: "B", text: "Bernard's been picked for it.", vi: "Bernard đã được chọn đảm nhận việc đó.", trapTag: "✅ Chuẩn 100%: Bắt trúng tên riêng ('Bernard') trả lời cho 'Who'" },
+      { key: "C", text: "Every weekday at seven.", vi: "Mỗi ngày trong tuần lúc bảy giờ.", trapTag: "🚫 Nhầm từ hỏi: Trả lời tần suất/giờ (When / How often)" }
     ],
     answer: "B",
-    tip: "Hỏi 'Who' mà không nghe thấy tên người → câu Vạn năng 'It hasn't been decided yet' là đáp án chuẩn!"
+    tip: "Nghe 'Who' → bắt ngay tên riêng 'Bernard' (B). Gạch A (bẫy đa nghĩa presenting ↔ a present) và C (trả lời giờ)."
   },
   {
-    id: "p2_7", group: "p2_wh", core: true, tag: "When (Khi nào)", cueKey: "wh_time",
-    firstWords: "When is tomorrow's...",
-    question: "When is tomorrow's town-hall meeting supposed to start?",
-    questionVi: "Cuộc họp thị trấn ngày mai dự kiến bắt đầu khi nào?",
+    id: "p2_15", source: "C1-T9Q29", group: "p2_wh", core: true, tag: "Who (Câu Vạn năng — Gạch Sure)", cueKey: "wh_person",
+    firstWords: "Who's going to...",
+    question: "Who's going to lead the new guided brewery tours?",
+    questionVi: "Ai sẽ dẫn các chuyến tham quan nhà máy bia có hướng dẫn mới?",
     options: [
-      { key: "A", text: "The deputy mayor will be leading it.", vi: "Phó thị trưởng sẽ chủ trì cuộc họp.", trapTag: "🚫 Nhầm từ hỏi: trả lời người (Who)" },
-      { key: "B", text: "I met the organizers yesterday.", vi: "Tôi đã gặp ban tổ chức hôm qua.", trapTag: "🚫 Bẫy gần âm/cùng gốc 'meeting ↔ met' + lệch thì quá khứ" },
-      { key: "C", text: "It's actually been rescheduled for next week.", vi: "Thực ra nó đã được dời sang tuần sau rồi.", trapTag: "✅ Chuẩn When: mốc thời gian 'next week' + báo dời lịch" }
-    ],
-    answer: "C",
-    tip: "Nghe 'When' → săn mốc thời gian tương lai ('next week'). Loại A (người) và B (quá khứ 'yesterday')."
-  },
-  {
-    id: "p2_8", group: "p2_wh", core: false, tag: "When (Gián tiếp — Bẫy giờ)", cueKey: "wh_time",
-    firstWords: "When will the...",
-    question: "When will the swimming pool reopen?",
-    questionVi: "Khi nào hồ bơi sẽ mở cửa trở lại?",
-    options: [
-      { key: "A", text: "They're still replacing the tile around the edge.", vi: "Họ vẫn đang thay gạch xung quanh thành bể.", trapTag: "✅ Trả lời gián tiếp chuẩn ETS: báo vẫn đang sửa nên chưa mở lại được" },
-      { key: "B", text: "Would you like a schedule of our fitness classes?", vi: "Bạn có muốn lịch các lớp thể dục không?", trapTag: "🚫 Lạc đề sang lớp thể dục" },
-      { key: "C", text: "The main doors open at six each morning.", vi: "Cửa chính mở lúc sáu giờ mỗi sáng.", trapTag: "🚫 Bẫy lặp từ 'reopen ↔ open' + nói giờ mở cửa hàng ngày (each morning)" }
+      { key: "A", text: "That hasn't been settled yet.", vi: "Việc đó vẫn chưa được quyết định.", trapTag: "✅ Câu trả lời Vạn năng kinh điển: 'hasn't been settled yet' = 'hasn't been decided yet'" },
+      { key: "B", text: "Sure, put my name down for one.", vi: "Chắc rồi, ghi tên tôi vào một suất nhé.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi Who không bao giờ mở đầu bằng 'Sure'!" },
+      { key: "C", text: "They pour pretty generous samples.", vi: "Họ rót mẫu thử khá hào phóng.", trapTag: "🚫 Đánh lạc hướng bằng ngữ cảnh nhà máy bia ('brewery ↔ pour samples')" }
     ],
     answer: "A",
-    tip: "Cảnh giác bẫy When kiểu mới: Câu C bẫy chữ 'open at six each morning' (lịch cố định hàng ngày ≠ ngày mở cửa lại sau sửa chữa)."
+    tip: "Nghe 'Who' mà không thấy tên người → săn ngay Câu Vạn năng 'hasn't been settled yet' (= chưa quyết định) và gạch B ('Sure') trong 1 giây!"
   },
   {
-    id: "p2_9", group: "p2_wh", core: true, tag: "Why (Tại sao — Because)", cueKey: "wh_reason",
-    firstWords: "Why did Ramona...",
-    question: "Why did Ramona move up the start time for today's delivery shift?",
-    questionVi: "Tại sao Ramona dời sớm giờ bắt đầu ca giao hàng hôm nay?",
+    id: "p2_16", source: "C1-T2Q23", group: "p2_wh", core: true, tag: "Why (Bẫy Yes/No kép + To + V)", cueKey: "wh_reason",
+    firstWords: "Why's the lobby...",
+    question: "Why's the lobby fountain switched off this morning?",
+    questionVi: "Tại sao đài phun nước ở sảnh lại bị tắt sáng nay?",
     options: [
-      { key: "A", text: "Because a big client needs an early drop-off.", vi: "Vì một khách hàng lớn cần giao hàng sớm.", trapTag: "✅ Ăn chắc 100%: 'Because...' trả lời thẳng cho Why" },
-      { key: "B", text: "She shifted the boxes to the back.", vi: "Cô ấy đã chuyển các hộp ra phía sau.", trapTag: "🚫 Bẫy đa nghĩa/lặp từ 'shift (ca làm) ↔ shifted (chuyển)'" },
-      { key: "C", text: "The van wouldn't start this morning.", vi: "Xe van không nổ máy sáng nay.", trapTag: "🚫 Bẫy lặp từ 'start (bắt đầu ca) ↔ start (nổ máy)' + trái logic dời sớm" }
+      { key: "A", text: "No, I haven't found it anywhere.", vi: "Không, tôi tìm khắp nơi vẫn chưa thấy nó.", trapTag: "🚫 Gạch ngay 1 giây: 'Why' không trả lời 'No' + bẫy gần âm 'fountain ↔ found it'!" },
+      { key: "B", text: "The maintenance crew is draining it to clean the filter.", vi: "Đội bảo trì đang xả nước để vệ sinh bộ lọc.", trapTag: "✅ Chuẩn Why không cần 'Because': nêu trực tiếp lý do + 'to clean'" },
+      { key: "C", text: "Yes, the water was really cold.", vi: "Vâng, nước lạnh thật sự.", trapTag: "🚫 Gạch ngay 1 giây: 'Why' không trả lời 'Yes' + bẫy ngữ cảnh 'fountain ↔ water'" }
     ],
-    answer: "A",
-    tip: "Nghe 'Why' → bắt ngay 'Because...'. Loại B (lặp 'shift') và C (lặp 'start')."
+    answer: "B",
+    tip: "Siêu dễ ăn điểm 450+: nghe 'Why' → gạch sạch A ('No') và C ('Yes') trong 1 giây, chốt ngay B mà không cần hiểu hết từ vựng!"
   },
   {
-    id: "p2_10", group: "p2_wh", core: true, tag: "Why (Tại sao — To + V)", cueKey: "wh_reason",
+    id: "p2_17", group: "p2_wh", core: true, tag: "Why (Tại sao — To + V)", cueKey: "wh_reason",
     firstWords: "Why are you staying...",
     question: "Why are you staying late at the office tonight?",
     questionVi: "Tại sao tối nay bạn ở lại văn phòng muộn thế?",
@@ -300,33 +416,46 @@ const PART2_QUESTIONS = [
     tip: "Ngoài 'Because', mẫu 'To + V' (Để làm gì) là đáp án chuẩn kinh điển cho câu hỏi 'Why'!"
   },
   {
-    id: "p2_11", group: "p2_wh", core: true, tag: "Which (Cái nào)", cueKey: "wh_how_info",
-    firstWords: "Which song did...",
-    question: "Which song did you want me to mix first?",
-    questionVi: "Bạn muốn tôi hòa âm bài hát nào trước?",
+    id: "p2_18", source: "C1-T10Q15", group: "p2_wh", core: true, tag: "Why (Lý do — Bẫy 'computer/commuter')", cueKey: "wh_reason",
+    firstWords: "Why can't Mr. Foster...",
+    question: "Why can't Mr. Foster lead the computer workshop this afternoon?",
+    questionVi: "Tại sao ông Foster không thể chủ trì buổi hội thảo máy tính chiều nay?",
     options: [
-      { key: "A", text: "Thanks, I appreciate the update.", vi: "Cảm ơn, tôi đánh giá cao thông tin cập nhật.", trapTag: "🚫 Câu xã giao lạc quẻ" },
-      { key: "B", text: "With the studio microphone.", vi: "Bằng micro phòng thu.", trapTag: "🚫 Nhầm từ hỏi: trả lời công cụ/cách thức (How)" },
-      { key: "C", text: "The ballad we recorded yesterday.", vi: "Bản ballad chúng ta đã thu hôm qua.", trapTag: "✅ Chuẩn Which: 'The + danh từ cụ thể' (ballad = 1 bài hát)" }
-    ],
-    answer: "C",
-    tip: "Nghe 'Which + danh từ (song)' → săn 'The + tên cụ thể' (The ballad...). Loại B vì 'With...' trả lời cho How."
-  },
-  {
-    id: "p2_12", group: "p2_wh", core: true, tag: "Which (Lựa chọn/Nhường)", cueKey: "wh_how_info",
-    firstWords: "Which printer should...",
-    question: "Which printer should I use for these color brochures?",
-    questionVi: "Tôi nên dùng máy in nào cho mấy tờ rơi màu này?",
-    options: [
-      { key: "A", text: "About five hundred copies.", vi: "Khoảng năm trăm bản.", trapTag: "🚫 Nhầm từ hỏi: trả lời số lượng (How many)" },
-      { key: "B", text: "The one by the reception desk.", vi: "Cái ở cạnh quầy lễ tân ấy.", trapTag: "✅ Chuẩn Which: 'The one...' chỉ đích danh 1 máy in" },
-      { key: "C", text: "No, it's in black and white.", vi: "Không, nó là bản đen trắng.", trapTag: "🚫 Gạch ngay: Which không trả lời 'No'!" }
+      { key: "A", text: "The commuter pass costs less now.", vi: "Vé đi lại hằng ngày giờ rẻ hơn rồi.", trapTag: "🚫 BẪY GẦN ÂM CỰC GẮT: 'computer' (máy tính) ↔ 'commuter' (người đi làm hằng ngày)!" },
+      { key: "B", text: "Because he's home with a bad cold.", vi: "Vì ông ấy đang ở nhà bị cảm lạnh nặng.", trapTag: "✅ Trả lời trực tiếp cho Why: 'Because...' + khớp đại từ 'he' (Mr. Foster)" },
+      { key: "C", text: "In the reading room on the second floor.", vi: "Trong phòng đọc sách ở tầng hai.", trapTag: "🚫 Nhầm sang nơi chốn (Where) + gần âm 'lead ↔ reading'" }
     ],
     answer: "B",
-    tip: "Cụm 'The one...' (Cái mà...) xuất hiện cực đều làm đáp án đúng cho câu hỏi 'Which'!"
+    tip: "Nghe 'Why' → săn ngay 'Because...'. Đừng để dính bẫy âm thanh 'computer ↔ commuter' ở A và nơi chốn ở C!"
   },
   {
-    id: "p2_13", group: "p2_wh", core: true, tag: "What time (Mấy giờ)", cueKey: "wh_time",
+    id: "p2_19", source: "C1-T8Q18", group: "p2_wh", core: true, tag: "What (Cái gì — Bẫy Yes + Gần âm)", cueKey: "wh_how_info",
+    firstWords: "What flavor would you...",
+    question: "What flavor would you like me to add to your drink?",
+    questionVi: "Bạn muốn tôi thêm hương vị gì vào đồ uống của bạn?",
+    options: [
+      { key: "A", text: "As soon as the machine's free.", vi: "Ngay khi máy trống.", trapTag: "🚫 Nhầm từ hỏi: Trả lời thời gian (When)" },
+      { key: "B", text: "Yes, that's a big favor, thanks.", vi: "Vâng, đó là một sự giúp đỡ lớn, cảm ơn.", trapTag: "🚫 Bẫy kép: Câu hỏi What không trả lời 'Yes' + bẫy gần âm 'flavor ↔ favor'" },
+      { key: "C", text: "I'd love some caramel, thanks.", vi: "Tôi muốn thêm một chút caramel, cảm ơn.", trapTag: "✅ Chuẩn 100%: Nêu đúng tên hương vị ('caramel')" }
+    ],
+    answer: "C",
+    tip: "Nghe 'What flavor...' → gạch 1 giây B (dính 'Yes' + gần âm 'flavor ↔ favor') và gạch A (trả lời When). Chốt C ('caramel')."
+  },
+  {
+    id: "p2_20", source: "C1-T3Q15", group: "p2_wh", core: true, tag: "What (Vạn năng — Đa nghĩa 'painting')", cueKey: "wh_how_info",
+    firstWords: "What do we need...",
+    question: "What do we need to bring to the first painting class?",
+    questionVi: "Chúng ta cần mang gì đến buổi học vẽ đầu tiên?",
+    options: [
+      { key: "A", text: "Isn't there a list on the sign-up page?", vi: "Chẳng phải có một danh sách trên trang đăng ký sao?", trapTag: "✅ Câu Vạn năng hỏi ngược chỉ nguồn tra cứu ('a list on the sign-up page')!" },
+      { key: "B", text: "They're painting the hallway tomorrow.", vi: "Họ sẽ sơn hành lang vào ngày mai.", trapTag: "🚫 Bẫy đa nghĩa/lặp từ: 'painting class (vẽ tranh) ↔ painting the hallway (sơn tường)'!" },
+      { key: "C", text: "Yes, she's a wonderful teacher.", vi: "Vâng, cô ấy là một giáo viên tuyệt vời.", trapTag: "🚫 Gạch ngay 1 giây: câu hỏi What không bao giờ trả lời 'Yes'!" }
+    ],
+    answer: "A",
+    tip: "Nghe 'What' → gạch ngay C ('Yes') và B (lặp 'painting' đổi nghĩa sang sơn tường). Chốt A kiểu hỏi ngược chỉ chỗ xem danh sách!"
+  },
+  {
+    id: "p2_21", group: "p2_wh", core: true, tag: "What time (Mấy giờ)", cueKey: "wh_time",
     firstWords: "What time does...",
     question: "What time does the shuttle bus to the airport leave?",
     questionVi: "Xe buýt trung chuyển ra sân bay rời bến lúc mấy giờ?",
@@ -339,48 +468,99 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'What time' → săn giờ giấc hoặc tần suất lịch chạy; gạch ngay C ('No') và A (địa điểm)."
   },
   {
-    id: "p2_14", group: "p2_wh", core: true, tag: "What do you think (Ý kiến)", cueKey: "wh_how_info",
-    firstWords: "What did you think...",
-    question: "What did you think of the new website design?",
-    questionVi: "Bạn thấy thiết kế trang web mới thế nào?",
+    id: "p2_22", source: "C1-T10Q13", group: "p2_wh", core: true, tag: "Which (Cái nào — Gạch Yes 1 giây)", cueKey: "wh_how_info",
+    firstWords: "Which of these...",
+    question: "Which of these bottles did Gordon say would go best with the meal?",
+    questionVi: "Gordon nói chai nào trong số những chai này sẽ hợp nhất với bữa ăn?",
     options: [
-      { key: "A", text: "It's much easier to navigate now.", vi: "Bây giờ dễ điều hướng hơn nhiều.", trapTag: "✅ Chuẩn hỏi ý kiến: nhận xét/khen tính chất trang web" },
-      { key: "B", text: "Please sign at the bottom.", vi: "Vui lòng ký ở phía dưới.", trapTag: "🚫 Bẫy gần âm 'design ↔ sign'" },
-      { key: "C", text: "Yes, I updated it yesterday.", vi: "Vâng, tôi đã cập nhật hôm qua.", trapTag: "🚫 Gạch ngay: What không trả lời 'Yes'!" }
+      { key: "A", text: "The one on the top shelf.", vi: "Chai ở trên kệ cao nhất.", trapTag: "✅ Mẫu chuẩn 100% cho Which: 'The one...' chỉ đích danh 1 chai" },
+      { key: "B", text: "Yes, he really enjoyed it.", vi: "Vâng, anh ấy thực sự rất thích nó.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi Which không bao giờ trả lời 'Yes'!" },
+      { key: "C", text: "Around forty dollars a bottle.", vi: "Khoảng bốn mươi đô la một chai.", trapTag: "🚫 Nhầm sang giá tiền (How much) + lặp từ 'bottle'" }
     ],
     answer: "A",
-    tip: "Nghe 'What did you think of...' (hỏi ý kiến) → chọn câu khen/chê. Gạch C ('Yes') và B (bẫy âm design/sign)."
+    tip: "Nghe 'Which...' → săn mẫu 'The one...'. Gạch ngay B ('Yes') và C (tiền + lặp 'bottle') là ăn chắc A!"
   },
-
-  // ==================== NHÓM 2: BIẾN THỂ CỦA HOW (12 CÂU) ====================
   {
-    id: "p2_15", group: "p2_how", core: true, tag: "How do I... (Cách làm)", cueKey: "wh_how_info",
-    firstWords: "How do I print...",
-    question: "How do I print my boarding pass at this kiosk?",
-    questionVi: "Làm thế nào để tôi in thẻ lên máy bay tại ki-ốt này?",
+    id: "p2_23", source: "C1-T1Q11", group: "p2_wh", core: true, tag: "Which (Cái nào)", cueKey: "wh_how_info",
+    firstWords: "Which main dish...",
+    question: "Which main dish should we serve at the company lunch?",
+    questionVi: "Chúng ta nên phục vụ món chính nào cho bữa trưa công ty?",
     options: [
-      { key: "A", text: "You'll need to scan your passport first.", vi: "Bạn sẽ cần quét hộ chiếu trước.", trapTag: "✅ Chuẩn 'How do I...': câu hướng dẫn thao tác 'You'll need to...'" },
-      { key: "B", text: "Boarding begins at gate fourteen.", vi: "Việc lên máy bay bắt đầu ở cổng 14.", trapTag: "🚫 Bẫy lặp từ 'boarding' + trả lời Where/When" },
-      { key: "C", text: "I printed mine at home this morning.", vi: "Tôi đã in thẻ của tôi ở nhà sáng nay.", trapTag: "🚫 Bẫy lặp từ 'print ↔ printed'" }
+      { key: "A", text: "Yes, the caterer already confirmed everything.", vi: "Vâng, nhà cung cấp suất ăn đã xác nhận mọi thứ rồi.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi Which không bao giờ trả lời 'Yes'!" },
+      { key: "B", text: "Why don't we go with the grilled chicken?", vi: "Sao chúng ta không chọn món gà nướng nhỉ?", trapTag: "✅ Chuẩn Which: đề xuất đích danh 1 món ăn ('grilled chicken')" },
+      { key: "C", text: "Sometime next Friday, probably.", vi: "Có lẽ vào lúc nào đó thứ Sáu tuần tới.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" }
     ],
-    answer: "A",
-    tip: "Nghe 'How do I...' (hỏi cách làm) → săn mẫu hướng dẫn 'You'll need to... / First...'. Loại B, C vì lặp từ."
+    answer: "B",
+    tip: "Nghe 'Which main dish' → gạch ngay A ('Yes') và gạch C (thời gian/When) → chốt B ('go with the grilled chicken')."
   },
   {
-    id: "p2_16", group: "p2_how", core: true, tag: "How do I... (Cách làm)", cueKey: "wh_how_info",
-    firstWords: "How do I submit...",
-    question: "How do I submit my monthly expense report?",
-    questionVi: "Làm thế nào để tôi nộp báo cáo chi phí hàng tháng?",
+    id: "p2_24", source: "C1-T9Q9", group: "p2_wh", core: true, tag: "Which (Sân ga nào — Bẫy train/training)", cueKey: "wh_how_info",
+    firstWords: "Which platform does...",
+    question: "Which platform does the Bayford train leave from?",
+    questionVi: "Chuyến tàu đi Bayford xuất phát từ sân ga nào?",
     options: [
-      { key: "A", text: "Anything over fifty dollars counts.", vi: "Bất cứ khoản nào trên 50 đô đều được tính.", trapTag: "🚫 Nói về điều kiện số tiền, không chỉ cách nộp" },
-      { key: "B", text: "Before the fifth of each month.", vi: "Trước ngày mùng năm hàng tháng.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời hạn (When)" },
-      { key: "C", text: "You'll need to email the receipts to accounting.", vi: "Bạn cần gửi email hóa đơn cho phòng kế toán.", trapTag: "✅ Chuẩn 'How do I...': hướng dẫn cách nộp 'You'll need to email...'" }
+      { key: "A", text: "The next one's in about ten minutes.", vi: "Chuyến tiếp theo khoảng mười phút nữa.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When / How soon)" },
+      { key: "B", text: "Our training sessions are held upstairs.", vi: "Các buổi đào tạo của chúng tôi được tổ chức ở tầng trên.", trapTag: "🚫 Bẫy đa nghĩa/gần âm kinh điển: 'train (tàu hỏa) ↔ training (đào tạo)'" },
+      { key: "C", text: "It goes out from number five.", vi: "Nó xuất phát từ số năm.", trapTag: "✅ Chuẩn Which platform: chỉ đích danh số sân ga ('number five') + đồng nghĩa 'goes out from' = 'leave from'" }
     ],
     answer: "C",
-    tip: "Phân biệt rõ: 'Before the fifth' trả lời cho When; 'You'll need to email...' trả lời cho How!"
+    tip: "Nghe 'Which platform' → săn con số cụ thể ('number five'). Đừng dính bẫy cực phổ biến 'train (tàu) ↔ training (đào tạo)' ở B!"
   },
   {
-    id: "p2_17", group: "p2_how", core: true, tag: "How do I get to... (Đẩy trách nhiệm)", cueKey: "wh_how_info",
+    id: "p2_25", group: "p2_wh", core: false, tag: "When (Gián tiếp — Bẫy giờ)", cueKey: "wh_time",
+    firstWords: "When will the...",
+    question: "When will the swimming pool reopen?",
+    questionVi: "Khi nào hồ bơi sẽ mở cửa trở lại?",
+    options: [
+      { key: "A", text: "They're still replacing the tile around the edge.", vi: "Họ vẫn đang thay gạch xung quanh thành bể.", trapTag: "✅ Trả lời gián tiếp chuẩn ETS: báo vẫn đang sửa nên chưa mở lại được" },
+      { key: "B", text: "Would you like a schedule of our fitness classes?", vi: "Bạn có muốn lịch các lớp thể dục không?", trapTag: "🚫 Lạc đề sang lớp thể dục" },
+      { key: "C", text: "The main doors open at six each morning.", vi: "Cửa chính mở lúc sáu giờ mỗi sáng.", trapTag: "🚫 Bẫy lặp từ 'reopen ↔ open' + nói giờ mở cửa hàng ngày (each morning)" }
+    ],
+    answer: "A",
+    tip: "Cảnh giác bẫy When kiểu mới: Câu C bẫy chữ 'open at six each morning' (lịch cố định hàng ngày ≠ ngày mở cửa lại sau sửa chữa)."
+  },
+  {
+    id: "p2_26", source: "C1-T2Q9", group: "p2_wh", core: false, tag: "Who (Câu vạn năng)", cueKey: "wh_person",
+    firstWords: "Who's presenting the...",
+    question: "Who's presenting the traffic report this hour?",
+    questionVi: "Ai sẽ trình bày bản tin giao thông giờ này?",
+    options: [
+      { key: "A", text: "No, the microphone's working fine.", vi: "Không, micro đang hoạt động tốt.", trapTag: "🚫 Gạch ngay 1 giây: câu hỏi 'Who' không trả lời 'No'!" },
+      { key: "B", text: "Isn't it written on the schedule board?", vi: "Chẳng phải đã ghi trên bảng lịch trình rồi sao?", trapTag: "✅ Câu Vạn năng kinh điển: chỉ sang nguồn chứa thông tin ('schedule board')" },
+      { key: "C", text: "The report covers the highway closures.", vi: "Bản tin đề cập đến các đoạn đường cao tốc bị đóng.", trapTag: "🚫 Bẫy lặp từ 'report' + từ liên quan 'traffic ↔ highway'" }
+    ],
+    answer: "B",
+    tip: "Hỏi 'Who' mà không thấy tên người → gạch A ('No') và C (lặp 'report'), chốt ngay câu Vạn năng chỉ ra 'schedule board'!"
+  },
+  // ==================== NHÓM 2: BIẾN THỂ HOW (16 LÕI) ====================
+  {
+    id: "p2_27", source: "C1-T1Q7", group: "p2_how", core: true, tag: "How (Cách thức)", cueKey: "wh_how_info",
+    firstWords: "How will the crew...",
+    question: "How will the crew get the new copier up to the fourth floor?",
+    questionVi: "Đội vận chuyển sẽ đưa máy photocopy mới lên tầng bốn bằng cách nào?",
+    options: [
+      { key: "A", text: "Yes, by four o'clock.", vi: "Vâng, trước bốn giờ.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi How không trả lời 'Yes' + bẫy gần âm 'fourth ↔ four'!" },
+      { key: "B", text: "The copier's on the fourth floor.", vi: "Máy photocopy đang ở tầng bốn.", trapTag: "🚫 Bẫy lặp nguyên cụm từ 'copier' và 'fourth floor'" },
+      { key: "C", text: "They'll use the freight elevator.", vi: "Họ sẽ sử dụng thang máy chở hàng.", trapTag: "✅ Chuẩn How: nêu rõ cách thức/phương tiện ('dùng thang máy chở hàng')" }
+    ],
+    answer: "C",
+    tip: "Nghe 'How' → gạch ngay A ('Yes' + bẫy âm fourth/four) và gạch B (lặp 'copier' + 'fourth floor') → chốt chắc C!"
+  },
+  {
+    id: "p2_28", source: "C1-T7Q24", group: "p2_how", core: true, tag: "How (Cách làm — By + V-ing)", cueKey: "wh_how_info",
+    firstWords: "How are we...",
+    question: "How are we going to cut down on all this wasted fabric?",
+    questionVi: "Chúng ta sẽ cắt giảm lượng vải bị lãng phí này bằng cách nào?",
+    options: [
+      { key: "A", text: "By laying the pieces closer together.", vi: "Bằng cách xếp các mảnh vải sát nhau hơn.", trapTag: "✅ Chuẩn sách giáo khoa cho How: 'By + V-ing' (chỉ cách thức)" },
+      { key: "B", text: "She usually works in the cutting room.", vi: "Cô ấy thường làm việc trong phòng cắt.", trapTag: "🚫 Bẫy đa nghĩa/lặp từ: 'cut down on' (cắt giảm) ↔ 'cutting room' (phòng cắt)" },
+      { key: "C", text: "No, it wasn't a waste of money.", vi: "Không, đó không phải là sự lãng phí tiền bạc.", trapTag: "🚫 Gạch 1 giây: câu How không đáp 'No' + lặp từ 'wasted/waste'" }
+    ],
+    answer: "A",
+    tip: "Nghe 'How are we going to...' → bắt ngay công thức vàng 'By + V-ing' ở A. Gạch C (có 'No' + lặp 'waste') và B (lặp 'cut/cutting')."
+  },
+  {
+    id: "p2_29", group: "p2_how", core: true, tag: "How do I get to... (Đẩy trách nhiệm)", cueKey: "wh_how_info",
     firstWords: "How do I get to...",
     question: "How do I get to the cardiology ward?",
     questionVi: "Làm thế nào để tôi đi đến khoa tim mạch?",
@@ -393,46 +573,85 @@ const PART2_QUESTIONS = [
     tip: "Loại B trong 1 giây vì có 'Yes', loại A vì 'To visit...' là câu trả lời cho Why → chốt ngay C!"
   },
   {
-    id: "p2_18", group: "p2_how", core: true, tag: "How did you like... (Cảm nhận)", cueKey: "wh_how_info",
-    firstWords: "How did you like...",
-    question: "How did you like yesterday's yoga class?",
-    questionVi: "Bạn thấy lớp yoga hôm qua thế nào?",
+    id: "p2_30", source: "C1-T4Q14", group: "p2_how", core: true, tag: "How do I... (Loại trừ siêu tốc)", cueKey: "wh_how_info",
+    firstWords: "How do I get...",
+    question: "How do I get the wash cycle to start?",
+    questionVi: "Làm thế nào để khởi động chu trình giặt?",
     options: [
-      { key: "A", text: "A yoga mat, please.", vi: "Cho tôi một tấm thảm yoga nhé.", trapTag: "🚫 Bẫy lặp từ 'yoga'" },
-      { key: "B", text: "I ended up skipping it.", vi: "Cuối cùng tôi đã bỏ buổi học đó.", trapTag: "✅ Trả lời gián tiếp chuẩn ETS cho câu hỏi cảm nhận" },
-      { key: "C", text: "Yes, I signed up.", vi: "Vâng, tôi đã đăng ký.", trapTag: "🚫 Gạch ngay 1 giây: How không bao giờ trả lời 'Yes'!" }
-    ],
-    answer: "B",
-    tip: "Không cần hiểu chữ 'ended up skipping'! Chỉ cần gạch C ('Yes') và gạch A (lặp 'yoga') là ăn chắc B!"
-  },
-  {
-    id: "p2_19", group: "p2_how", core: true, tag: "How long (Bao lâu — Bẫy giờ)", cueKey: "wh_time",
-    firstWords: "How long will the...",
-    question: "How long will the system maintenance take?",
-    questionVi: "Việc bảo trì hệ thống sẽ kéo dài bao lâu?",
-    options: [
-      { key: "A", text: "At three o'clock sharp.", vi: "Đúng ba giờ.", trapTag: "🚫 BẪY KINH ĐIỂN: Mốc giờ 'At 3:00' trả lời cho When, KHÔNG phải How long!" },
-      { key: "B", text: "Roughly two hours.", vi: "Khoảng hai tiếng đồng hồ.", trapTag: "✅ Chuẩn How long: khoảng thời gian ('Roughly two hours')" },
-      { key: "C", text: "Two meters wide.", vi: "Rộng hai mét.", trapTag: "🚫 Bẫy nghĩa đen của 'long' (chiều dài vật lý ≠ khoảng thời gian)" }
-    ],
-    answer: "B",
-    tip: "Nghe 'How long' → bắt khoảng thời gian (for / about / roughly + hours/days). Cấm chọn mốc giờ 'At 3:00'!"
-  },
-  {
-    id: "p2_20", group: "p2_how", core: true, tag: "How often (Tần suất)", cueKey: "wh_time",
-    firstWords: "How often do we...",
-    question: "How often do we receive inventory deliveries?",
-    questionVi: "Bao lâu một lần chúng ta nhận hàng nhập kho?",
-    options: [
-      { key: "A", text: "By freight truck.", vi: "Bằng xe tải chở hàng.", trapTag: "🚫 Nhầm từ hỏi: trả lời phương tiện (How)" },
-      { key: "B", text: "At the back loading dock.", vi: "Tại khu bốc hàng phía sau.", trapTag: "🚫 Nhầm từ hỏi: trả lời nơi chốn (Where)" },
-      { key: "C", text: "Twice a week, on Mondays and Thursdays.", vi: "Hai lần một tuần, vào thứ Hai và thứ Năm.", trapTag: "✅ Chuẩn How often: từ chỉ tần suất 'Twice a week'" }
+      { key: "A", text: "Yes, I washed it last weekend.", vi: "Vâng, tôi đã giặt nó cuối tuần trước.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi How không trả lời 'Yes' + lặp từ 'wash ↔ washed'" },
+      { key: "B", text: "A premium wash package.", vi: "Một gói giặt cao cấp.", trapTag: "🚫 Bẫy lặp từ 'wash' + trả lời kiểu What/Which, không chỉ cách làm" },
+      { key: "C", text: "The tokens are in that dispenser.", vi: "Xu giặt nằm trong máy nhả xu kia kìa.", trapTag: "✅ Chuẩn ETS: Chỉ gián tiếp bước đầu tiên (lấy xu để chạy máy) và sống sót sau khi gạch A, B!" }
     ],
     answer: "C",
-    tip: "Nghe 'How often' → bật ra-đa tìm 'once / twice / every / weekly / daily'."
+    tip: "Không cần biết 'tokens / dispenser'! Nghe 'How do I...' → gạch ngay A ('Yes' + 'washed') và B (lặp 'wash') là ăn chắc C!"
   },
   {
-    id: "p2_21", group: "p2_how", core: true, tag: "How much (Giá tiền)", cueKey: "wh_how_info",
+    id: "p2_31", source: "C1-T2Q10", group: "p2_how", core: true, tag: "How often (Tần suất)", cueKey: "wh_time",
+    firstWords: "How often do the...",
+    question: "How often do the tour boats leave the dock?",
+    questionVi: "Thuyền du lịch rời bến bao lâu một lần?",
+    options: [
+      { key: "A", text: "Every half hour or so.", vi: "Cứ khoảng nửa tiếng một chuyến.", trapTag: "✅ Chuẩn How often: cụm từ chỉ tần suất 'Every half hour'" },
+      { key: "B", text: "The boat ride was wonderful.", vi: "Chuyến đi thuyền thật tuyệt vời.", trapTag: "🚫 Bẫy lặp từ 'boats ↔ boat' + lệch thì quá khứ ('was')" },
+      { key: "C", text: "Yes, from the north pier.", vi: "Vâng, xuất phát từ cầu tàu phía bắc.", trapTag: "🚫 Gạch ngay 1 giây: 'How often' không trả lời 'Yes' + nhầm sang nơi chốn (Where)" }
+    ],
+    answer: "A",
+    tip: "Nghe 'How often' → săn ngay 'Every / Once / Twice'. Loại C ('Yes') và B (lặp 'boat') là ăn chắc A!"
+  },
+  {
+    id: "p2_32", source: "C1-T5Q23", group: "p2_how", core: true, tag: "How often (Tần suất — Bẫy How long)", cueKey: "wh_time",
+    firstWords: "How often do...",
+    question: "How often do the exercise machines here get a full service?",
+    questionVi: "Bao lâu một lần các máy tập ở đây được bảo dưỡng toàn diện?",
+    options: [
+      { key: "A", text: "For around twenty minutes each.", vi: "Khoảng hai mươi phút mỗi cái.", trapTag: "🚫 BẪY KINH ĐIỂN: 'For + khoảng thời gian' trả lời cho How long, KHÔNG phải How often!" },
+      { key: "B", text: "Roughly every three months, I think.", vi: "Khoảng ba tháng một lần, tôi nghĩ vậy.", trapTag: "✅ Chuẩn How often: từ chỉ tần suất 'every three months'" },
+      { key: "C", text: "Yes, that one's out of order today.", vi: "Vâng, cái đó hôm nay bị hỏng.", trapTag: "🚫 Gạch ngay 1 giây: How often không trả lời 'Yes'!" }
+    ],
+    answer: "B",
+    tip: "Phân biệt sống còn: 'How often' → săn 'every / once / twice'. Đừng rơi vào bẫy 'For 20 minutes' (của How long) và gạch ngay 'Yes'!"
+  },
+  {
+    id: "p2_33", source: "C1-T6Q18", group: "p2_how", core: true, tag: "How long (Bao lâu — Bẫy How often)", cueKey: "wh_time",
+    firstWords: "How long does...",
+    question: "How long does the large-load dryer take to finish?",
+    questionVi: "Máy sấy cỡ lớn chạy mất bao lâu thì xong?",
+    options: [
+      { key: "A", text: "There are four large ones.", vi: "Có bốn cái loại lớn.", trapTag: "🚫 Nhầm sang số lượng (How many) + bẫy lặp từ 'large'" },
+      { key: "B", text: "Only once in a while.", vi: "Chỉ thỉnh thoảng thôi.", trapTag: "🚫 Bẫy kinh điển: trả lời tần suất (How often), KHÔNG phải khoảng thời gian!" },
+      { key: "C", text: "Just under an hour, I think.", vi: "Chỉ dưới một tiếng, tôi nghĩ vậy.", trapTag: "✅ Chuẩn 100% cho How long: khoảng thời gian 'Just under an hour'" }
+    ],
+    answer: "C",
+    tip: "Nghe 'How long' → săn khoảng thời gian ('under an hour'). Đừng nhầm với 'four large ones' (How many + lặp 'large') hay 'once in a while' (How often)!"
+  },
+  {
+    id: "p2_34", source: "C1-T8Q20", group: "p2_how", core: true, tag: "How long (Bao lâu — Khoảng thời gian)", cueKey: "wh_time",
+    firstWords: "How long has the...",
+    question: "How long has the packing machine been out of service?",
+    questionVi: "Máy đóng gói đã ngừng hoạt động bao lâu rồi?",
+    options: [
+      { key: "A", text: "I'm afraid I don't have any free time.", vi: "Tôi e là mình không có chút thời gian rảnh nào.", trapTag: "🚫 Lạc đề: Đưa từ 'time' để đánh lạc hướng, không trả lời độ dài thời gian" },
+      { key: "B", text: "The machine's just past the loading area.", vi: "Cái máy nằm ngay qua khu vực bốc hàng.", trapTag: "🚫 Bẫy lặp từ 'machine' + nhầm sang nơi chốn (Where)" },
+      { key: "C", text: "Close to two days now.", vi: "Gần hai ngày rồi.", trapTag: "✅ Chuẩn 100%: Khoảng thời gian trực tiếp ('Close to two days now')" }
+    ],
+    answer: "C",
+    tip: "Nghe 'How long' → săn khoảng thời gian (days/hours/weeks). Loại B (lặp 'machine' + trả lời Where), chốt ngay C ('two days')."
+  },
+  {
+    id: "p2_35", source: "C1-T2Q8", group: "p2_how", core: true, tag: "How many (Số lượng)", cueKey: "wh_how_info",
+    firstWords: "How many jars...",
+    question: "How many jars of the wildflower honey do you have left?",
+    questionVi: "Bạn còn lại bao nhiêu lọ mật ong hoa dại?",
+    options: [
+      { key: "A", text: "Yes, the bees were very busy this year.", vi: "Vâng, năm nay ong làm việc rất chăm chỉ.", trapTag: "🚫 Gạch ngay 1 giây: 'How many' không trả lời 'Yes' + bẫy ngữ cảnh 'honey ↔ bees'" },
+      { key: "B", text: "Only about four, I think.", vi: "Tôi nghĩ chỉ còn khoảng bốn lọ thôi.", trapTag: "✅ Chuẩn How many: nêu con số trực tiếp ('Only about four')" },
+      { key: "C", text: "Sure, I'll set some aside for you.", vi: "Chắc chắn rồi, tôi sẽ để dành một ít cho bạn.", trapTag: "🚫 Gạch ngay 1 giây: 'How many' không mở đầu bằng 'Sure'!" }
+    ],
+    answer: "B",
+    tip: "Nghe 'How many' → gạch ngay A ('Yes') và C ('Sure') trong 1 giây, chốt ngay con số 'Only about four'!"
+  },
+  {
+    id: "p2_36", group: "p2_how", core: true, tag: "How much (Giá tiền)", cueKey: "wh_how_info",
     firstWords: "How much does it...",
     question: "How much does it cost to park in the garage?",
     questionVi: "Đỗ xe trong nhà để xe tốn bao nhiêu tiền?",
@@ -445,20 +664,20 @@ const PART2_QUESTIONS = [
     tip: "'How much' ngoài con số tiền tệ ($10, $50) còn cực hay có đáp án 'It's free / complimentary'!"
   },
   {
-    id: "p2_22", group: "p2_how", core: true, tag: "How many (Số lượng)", cueKey: "wh_how_info",
-    firstWords: "How many people...",
-    question: "How many people signed up for the workshop?",
-    questionVi: "Có bao nhiêu người đã đăng ký tham gia buổi hội thảo?",
+    id: "p2_37", source: "C1-T6Q26", group: "p2_how", core: true, tag: "How much (Giá tiền)", cueKey: "wh_how_info",
+    firstWords: "How much would it...",
+    question: "How much would it cost to resole these boots?",
+    questionVi: "Thay đế đôi bốt này hết bao nhiêu tiền?",
     options: [
-      { key: "A", text: "Next Tuesday afternoon.", vi: "Chiều thứ Ba tuần tới.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" },
-      { key: "B", text: "At least thirty so far.", vi: "Ít nhất ba mươi người tính đến giờ.", trapTag: "✅ Chuẩn How many: con số ước lượng ('At least thirty')" },
-      { key: "C", text: "Please put your signature here.", vi: "Vui lòng ký tên của bạn ở đây.", trapTag: "🚫 Bẫy gần âm/cùng gốc 'signed up ↔ signature'" }
+      { key: "A", text: "They should be ready by Friday.", vi: "Chúng sẽ sẵn sàng trước thứ Sáu.", trapTag: "🚫 Nhầm từ hỏi: trả lời thời gian (When)" },
+      { key: "B", text: "The resoling costs about thirty dollars.", vi: "Tiền thay đế tốn khoảng ba mươi đô la.", trapTag: "✅ Chuẩn 100% cho How much: nêu thẳng số tiền 'about thirty dollars'" },
+      { key: "C", text: "Those with the worn heels.", vi: "Đôi có phần gót bị mòn kia.", trapTag: "🚫 Nhầm từ hỏi: chỉ định đôi nào (Which)" }
     ],
     answer: "B",
-    tip: "Nghe 'How many' → săn con số (thirty, a dozen, around twenty...). Loại C vì bẫy âm 'sign'."
+    tip: "Nghe 'How much' → săn thẳng tiền tệ ('thirty dollars')! Ngoại lệ cần nhớ: có lặp từ 'costs' nhưng khớp thẳng tiền bạc thì vẫn CHỌN!"
   },
   {
-    id: "p2_23", group: "p2_how", core: true, tag: "How soon (Bao lâu nữa)", cueKey: "wh_time",
+    id: "p2_38", group: "p2_how", core: true, tag: "How soon (Bao lâu nữa)", cueKey: "wh_time",
     firstWords: "How soon can you...",
     question: "How soon can you send over the revised contract?",
     questionVi: "Bao lâu nữa bạn có thể gửi bản hợp đồng đã chỉnh sửa?",
@@ -471,7 +690,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'How soon' → săn 'In / Within + phút/giờ', 'By Friday', hoặc 'Right away'."
   },
   {
-    id: "p2_24", group: "p2_how", core: true, tag: "How far (Bao xa)", cueKey: "wh_how_info",
+    id: "p2_39", group: "p2_how", core: true, tag: "How far (Bao xa)", cueKey: "wh_how_info",
     firstWords: "How far is the...",
     question: "How far is the convention center from our hotel?",
     questionVi: "Trung tâm hội nghị cách khách sạn chúng ta bao xa?",
@@ -484,7 +703,20 @@ const PART2_QUESTIONS = [
     tip: "Hỏi 'How far' rất hay trả lời bằng 'a ten-minute walk / drive' hoặc 'two blocks / three miles away'."
   },
   {
-    id: "p2_25", group: "p2_how", core: true, tag: "How come (= Why)", cueKey: "wh_reason",
+    id: "p2_40", source: "C1-T1Q15", group: "p2_how", core: true, tag: "How do you like... (Cảm nhận)", cueKey: "wh_how_info",
+    firstWords: "How do you like...",
+    question: "How do you like the main course so far?",
+    questionVi: "Bạn thấy món chính nãy giờ thế nào?",
+    options: [
+      { key: "A", text: "Of course, help yourself.", vi: "Tất nhiên rồi, cứ tự nhiên đi.", trapTag: "🚫 Bẫy đa nghĩa/lặp âm 'main course ↔ Of course' + How không trả lời 'Of course'!" },
+      { key: "B", text: "It's absolutely delicious.", vi: "Nó thực sự rất ngon.", trapTag: "✅ Chuẩn hỏi cảm nhận 'How do you like...': câu khen/nhận xét ('delicious')" },
+      { key: "C", text: "At the new place downtown.", vi: "Ở chỗ mới trong trung tâm thành phố.", trapTag: "🚫 Nhầm từ hỏi: trả lời địa điểm (Where)" }
+    ],
+    answer: "B",
+    tip: "Nghe 'How do you like...' → săn câu khen/chê ('delicious'). Gạch A trong 1 giây vì 'Of course' vừa vi phạm luật Wh- vừa lặp âm 'course'!"
+  },
+  {
+    id: "p2_41", group: "p2_how", core: true, tag: "How come (= Why)", cueKey: "wh_reason",
     firstWords: "How come the...",
     question: "How come the conference room lights are still on?",
     questionVi: "Sao đèn trong phòng họp vẫn còn bật thế?",
@@ -497,7 +729,7 @@ const PART2_QUESTIONS = [
     tip: "NHỚ KỸ: 'How come' = 'Why' (Tại sao), KHÔNG phải hỏi phương tiện ('By subway' là bẫy 100%)!"
   },
   {
-    id: "p2_26", group: "p2_how", core: true, tag: "How about (Gợi ý)", cueKey: "stmt",
+    id: "p2_42", group: "p2_how", core: true, tag: "How about (Gợi ý)", cueKey: "stmt",
     firstWords: "How about taking...",
     question: "How about taking the client to the new Italian restaurant?",
     questionVi: "Hay là mình đưa khách hàng đến nhà hàng Ý mới mở nhé?",
@@ -509,114 +741,22 @@ const PART2_QUESTIONS = [
     answer: "A",
     tip: "'How about / What about' là lời gợi ý → săn câu đồng ý ('Sounds great / Good idea') hoặc từ chối kèm lý do."
   },
-
-  // ==================== NHÓM 3: CÂU HỎI LỰA CHỌN A OR B? (10 CÂU) ====================
+  // ==================== NHÓM 3: CÂU HỎI LỰA CHỌN A OR B (10 LÕI + 2 MỞ RỘNG) ====================
   {
-    id: "p2_27", group: "p2_choice", core: true, tag: "A or B? (Đồng nghĩa)", cueKey: "choice",
-    firstWords: "Should we take the train or drive...?",
-    question: "Should we take the train or drive to the regional office?",
-    questionVi: "Chúng ta nên đi tàu hỏa hay lái xe đến văn phòng khu vực?",
+    id: "p2_43", source: "C1-T6Q10", group: "p2_choice", core: true, tag: "A or B? (Gạch sạch Yes/No)", cueKey: "choice",
+    firstWords: "Did you finish ... or are you still...?",
+    question: "Did you finish trimming the booklets, or are you still cutting them?",
+    questionVi: "Bạn đã xén xong các tập sách nhỏ chưa, hay vẫn đang cắt chúng?",
     options: [
-      { key: "A", text: "Yes, we should leave early.", vi: "Vâng, chúng ta nên đi sớm.", trapTag: "🚫 Gạch ngay 1 giây: Câu lựa chọn 'or' không trả lời Yes!" },
-      { key: "B", text: "Let's go by rail—traffic is terrible today.", vi: "Đi bằng đường sắt đi — hôm nay kẹt xe kinh khủng.", trapTag: "✅ Chọn 1 trong 2 bằng từ đồng nghĩa: 'rail' = 'train'" },
-      { key: "C", text: "The training session starts at nine.", vi: "Buổi tập huấn bắt đầu lúc chín giờ.", trapTag: "🚫 Bẫy gần âm/cùng gốc 'train (tàu) ↔ training (tập huấn)'" }
-    ],
-    answer: "B",
-    tip: "Nghe thấy 'or' → gạch ngay A ('Yes') và C (bẫy 'train/training'). 'rail' là đồng nghĩa của 'train'!"
-  },
-  {
-    id: "p2_28", group: "p2_choice", core: true, tag: "A or B? (Either)", cueKey: "choice",
-    firstWords: "Would you prefer ... Tuesday or Wednesday?",
-    question: "Would you prefer to meet on Tuesday or Wednesday?",
-    questionVi: "Bạn thích họp vào thứ Ba hay thứ Tư hơn?",
-    options: [
-      { key: "A", text: "Yes, I prefer morning meetings.", vi: "Vâng, tôi thích họp buổi sáng.", trapTag: "🚫 Gạch ngay: A or B không trả lời 'Yes' + lặp 'prefer'" },
-      { key: "B", text: "At the main branch.", vi: "Tại chi nhánh chính.", trapTag: "🚫 Nhầm sang địa điểm (Where)" },
-      { key: "C", text: "Either day works for me.", vi: "Ngày nào cũng tiện cho tôi cả.", trapTag: "✅ Mẫu kinh điển cho A or B: 'Either one / Either day works for me'" }
+      { key: "A", text: "Yes, I trimmed the hedges.", vi: "Vâng, tôi đã tỉa hàng rào cây rồi.", trapTag: "🚫 Gạch ngay 1 giây: Câu lựa chọn 'or' không trả lời 'Yes' + lặp từ 'trimming ↔ trimmed'!" },
+      { key: "B", text: "No, they're printed on glossy paper.", vi: "Không, chúng được in trên giấy bóng.", trapTag: "🚫 Gạch ngay 1 giây: Câu lựa chọn 'or' không trả lời 'No'!" },
+      { key: "C", text: "Just a couple more to go.", vi: "Chỉ còn vài cuốn nữa là xong.", trapTag: "✅ Đáp án chuẩn ETS: xác nhận vẫn đang làm dở (chỉ còn vài cuốn nữa)" }
     ],
     answer: "C",
-    tip: "Cụm 'Either one / Neither / Both' xuất hiện ở câu hỏi có 'or' → tỷ lệ đúng cực cao!"
+    tip: "Không cần biết từ 'booklets' hay 'trimming'! Nghe thấy 'or' → gạch luôn cả A ('Yes') và B ('No') là ăn chắc C trong 1 giây!"
   },
   {
-    id: "p2_29", group: "p2_choice", core: true, tag: "A or B? (Nhường quyết định)", cueKey: "choice",
-    firstWords: "Do you want ... black or blue?",
-    question: "Do you want the black folders or the blue ones?",
-    questionVi: "Bạn muốn bìa hồ sơ màu đen hay màu xanh dương?",
-    options: [
-      { key: "A", text: "No, I folded them already.", vi: "Không, tôi đã gấp chúng rồi.", trapTag: "🚫 Gạch ngay: có 'No' + bẫy gần âm 'folders ↔ folded'" },
-      { key: "B", text: "Whichever is cheaper.", vi: "Cái nào rẻ hơn thì lấy.", trapTag: "✅ Mẫu kinh điển: nhường quyền chọn ('Whichever...')" },
-      { key: "C", text: "In the supply closet.", vi: "Trong tủ văn phòng phẩm.", trapTag: "🚫 Nhầm sang vị trí (Where)" }
-    ],
-    answer: "B",
-    tip: "Câu có 'or' → loại A ('No' + 'folded'). 'Whichever / It's up to you / I don't mind' là chân ái!"
-  },
-  {
-    id: "p2_30", group: "p2_choice", core: true, tag: "A or B? (Chọn ngầm qua tính chất)", cueKey: "choice",
-    firstWords: "Would you like ... window or aisle?",
-    question: "Would you like a window seat or an aisle seat?",
-    questionVi: "Bạn muốn ghế cạnh cửa sổ hay ghế cạnh lối đi?",
-    options: [
-      { key: "A", text: "I like looking at the view.", vi: "Tôi thích ngắm cảnh bên ngoài.", trapTag: "✅ Chọn ngầm ghế cửa sổ qua tính chất ('looking at the view')" },
-      { key: "B", text: "Yes, please sit down.", vi: "Vâng, mời ngồi.", trapTag: "🚫 Gạch ngay: có 'Yes' + bẫy âm 'seat ↔ sit'" },
-      { key: "C", text: "The windows were just cleaned.", vi: "Cửa sổ mới được lau xong.", trapTag: "🚫 Bẫy lặp từ 'window'" }
-    ],
-    answer: "A",
-    tip: "Gạch B ('Yes') và gạch C (lặp 'window') → ăn chắc A dù câu trả lời nói bóng gió!"
-  },
-  {
-    id: "p2_31", group: "p2_choice", core: true, tag: "A or B? (Neither)", cueKey: "choice",
-    firstWords: "Are you paying ... cash or credit card?",
-    question: "Are you paying by cash or by credit card?",
-    questionVi: "Bạn thanh toán bằng tiền mặt hay thẻ tín dụng?",
-    options: [
-      { key: "A", text: "No, it's not too pricey.", vi: "Không, nó không quá đắt.", trapTag: "🚫 Gạch ngay: câu lựa chọn 'or' không trả lời 'No'" },
-      { key: "B", text: "Here's my business card.", vi: "Đây là danh thiếp của tôi.", trapTag: "🚫 Bẫy lặp từ 'card (credit card ↔ business card)'" },
-      { key: "C", text: "Neither—I'll use a mobile payment app.", vi: "Không cái nào — tôi sẽ dùng ứng dụng thanh toán điện thoại.", trapTag: "✅ Chuẩn A or B: 'Neither' + đưa phương án thứ 3" }
-    ],
-    answer: "C",
-    tip: "Gạch A ('No') và B (lặp 'card'). Chốt C ('Neither') — nhớ học thuộc cụm Neither / Either / Both!"
-  },
-  {
-    id: "p2_32", group: "p2_choice", core: true, tag: "A or B? (Chọn thẳng 1 bên)", cueKey: "choice",
-    firstWords: "Did you email ... or send it by courier?",
-    question: "Did you email the contract or send it by courier?",
-    questionVi: "Bạn đã gửi hợp đồng qua email hay gửi chuyển phát nhanh?",
-    options: [
-      { key: "A", text: "I sent a digital copy this morning.", vi: "Tôi đã gửi bản kỹ thuật số sáng nay.", trapTag: "✅ Chọn vế 'email' bằng từ đồng nghĩa ('digital copy')" },
-      { key: "B", text: "Yes, I signed the contract.", vi: "Vâng, tôi đã ký hợp đồng.", trapTag: "🚫 Gạch ngay: câu 'or' không trả lời 'Yes' + lặp 'contract'" },
-      { key: "C", text: "He's a new employee.", vi: "Anh ấy là nhân viên mới.", trapTag: "🚫 Lạc đề hoàn toàn" }
-    ],
-    answer: "A",
-    tip: "ETS ít lặp chữ 'email' mà hay đổi thành 'digital copy / online / electronically'."
-  },
-  {
-    id: "p2_33", group: "p2_choice", core: true, tag: "A or B? (Both)", cueKey: "choice",
-    firstWords: "Should I order ... coffee or tea?",
-    question: "Should I order more coffee or tea for the break room?",
-    questionVi: "Tôi nên đặt thêm cà phê hay trà cho phòng nghỉ?",
-    options: [
-      { key: "A", text: "Both—we're running low on everything.", vi: "Cả hai đi — chúng ta đang sắp hết sạch mọi thứ.", trapTag: "✅ Chuẩn A or B: chọn cả hai ('Both')" },
-      { key: "B", text: "Please make ten copies.", vi: "Vui lòng photo mười bản.", trapTag: "🚫 Bẫy gần âm kinh điển: 'coffee ↔ copies'" },
-      { key: "C", text: "The elevator is out of order.", vi: "Thang máy bị hỏng rồi.", trapTag: "🚫 Bẫy đa nghĩa: 'order (đặt hàng) ↔ out of order (hỏng)'" }
-    ],
-    answer: "A",
-    tip: "1 câu chứa cả 2 bẫy kinh điển: 'coffee ↔ copies' (gần âm) và 'order ↔ out of order' (đa nghĩa)!"
-  },
-  {
-    id: "p2_34", group: "p2_choice", core: false, tag: "A or B? (Phương án thứ 3)", cueKey: "choice",
-    firstWords: "Should we schedule ... nine or ten?",
-    question: "Should we schedule the interview for nine or ten?",
-    questionVi: "Chúng ta nên xếp lịch phỏng vấn lúc chín giờ hay mười giờ?",
-    options: [
-      { key: "A", text: "Actually, I'm only free after lunch.", vi: "Thực ra tôi chỉ rảnh sau bữa trưa thôi.", trapTag: "✅ Đáp án phương án thứ 3 (từ chối cả 9h & 10h, gợi ý sau trưa)" },
-      { key: "B", text: "Yes, nine o'clock is fine.", vi: "Vâng, chín giờ cũng ổn.", trapTag: "🚫 Gạch ngay: A or B không bắt đầu bằng 'Yes'!" },
-      { key: "C", text: "There are ten applicants.", vi: "Có mười ứng viên.", trapTag: "🚫 Bẫy lặp số 'ten' nhưng đổi ngữ cảnh" }
-    ],
-    answer: "A",
-    tip: "Dù không biết từ vựng, gạch B (có 'Yes' cho câu 'or') và gạch C (lặp chữ 'ten') là vẫn chọn đúng A!"
-  },
-  {
-    id: "p2_35", group: "p2_choice", core: true, tag: "A or B? (It's up to you)", cueKey: "choice",
+    id: "p2_44", group: "p2_choice", core: true, tag: "A or B? (It's up to you)", cueKey: "choice",
     firstWords: "Do you want ... now or after the break?",
     question: "Do you want to review the slides now or after the break?",
     questionVi: "Bạn muốn xem lại các trang trình chiếu ngay bây giờ hay sau giờ giải lao?",
@@ -629,7 +769,111 @@ const PART2_QUESTIONS = [
     tip: "Gặp 'or' + thấy 'It's up to you / I don't mind' → chốt nhanh, gạch ngay A ('No') và B (lặp 'review')."
   },
   {
-    id: "p2_36", group: "p2_choice", core: false, tag: "A or B? (Đẩy trách nhiệm)", cueKey: "choice",
+    id: "p2_45", group: "p2_choice", core: true, tag: "A or B? (Đồng nghĩa)", cueKey: "choice",
+    firstWords: "Should we take the train or drive...?",
+    question: "Should we take the train or drive to the regional office?",
+    questionVi: "Chúng ta nên đi tàu hỏa hay lái xe đến văn phòng khu vực?",
+    options: [
+      { key: "A", text: "Yes, we should leave early.", vi: "Vâng, chúng ta nên đi sớm.", trapTag: "🚫 Gạch ngay 1 giây: Câu lựa chọn 'or' không trả lời Yes!" },
+      { key: "B", text: "Let's go by rail—traffic is terrible today.", vi: "Đi bằng đường sắt đi — hôm nay kẹt xe kinh khủng.", trapTag: "✅ Chọn 1 trong 2 bằng từ đồng nghĩa: 'rail' = 'train'" },
+      { key: "C", text: "The training session starts at nine.", vi: "Buổi tập huấn bắt đầu lúc chín giờ.", trapTag: "🚫 Bẫy gần âm/cùng gốc 'train (tàu) ↔ training (tập huấn)'" }
+    ],
+    answer: "B",
+    tip: "Nghe thấy 'or' → gạch ngay A ('Yes') và C (bẫy 'train/training'). 'rail' là đồng nghĩa của 'train'!"
+  },
+  {
+    id: "p2_46", group: "p2_choice", core: true, tag: "A or B? (Either)", cueKey: "choice",
+    firstWords: "Would you prefer ... Tuesday or Wednesday?",
+    question: "Would you prefer to meet on Tuesday or Wednesday?",
+    questionVi: "Bạn thích họp vào thứ Ba hay thứ Tư hơn?",
+    options: [
+      { key: "A", text: "Yes, I prefer morning meetings.", vi: "Vâng, tôi thích họp buổi sáng.", trapTag: "🚫 Gạch ngay: A or B không trả lời 'Yes' + lặp 'prefer'" },
+      { key: "B", text: "At the main branch.", vi: "Tại chi nhánh chính.", trapTag: "🚫 Nhầm sang địa điểm (Where)" },
+      { key: "C", text: "Either day works for me.", vi: "Ngày nào cũng tiện cho tôi cả.", trapTag: "✅ Mẫu kinh điển cho A or B: 'Either one / Either day works for me'" }
+    ],
+    answer: "C",
+    tip: "Cụm 'Either one / Neither / Both' xuất hiện ở câu hỏi có 'or' → tỷ lệ đúng cực cao!"
+  },
+  {
+    id: "p2_47", group: "p2_choice", core: true, tag: "A or B? (Neither)", cueKey: "choice",
+    firstWords: "Are you paying ... cash or credit card?",
+    question: "Are you paying by cash or by credit card?",
+    questionVi: "Bạn thanh toán bằng tiền mặt hay thẻ tín dụng?",
+    options: [
+      { key: "A", text: "No, it's not too pricey.", vi: "Không, nó không quá đắt.", trapTag: "🚫 Gạch ngay: câu lựa chọn 'or' không trả lời 'No'" },
+      { key: "B", text: "Here's my business card.", vi: "Đây là danh thiếp của tôi.", trapTag: "🚫 Bẫy lặp từ 'card (credit card ↔ business card)'" },
+      { key: "C", text: "Neither—I'll use a mobile payment app.", vi: "Không cái nào — tôi sẽ dùng ứng dụng thanh toán điện thoại.", trapTag: "✅ Chuẩn A or B: 'Neither' + đưa phương án thứ 3" }
+    ],
+    answer: "C",
+    tip: "Gạch A ('No') và B (lặp 'card'). Chốt C ('Neither') — nhớ học thuộc cụm Neither / Either / Both!"
+  },
+  {
+    id: "p2_48", group: "p2_choice", core: true, tag: "A or B? (Both)", cueKey: "choice",
+    firstWords: "Should I order ... coffee or tea?",
+    question: "Should I order more coffee or tea for the break room?",
+    questionVi: "Tôi nên đặt thêm cà phê hay trà cho phòng nghỉ?",
+    options: [
+      { key: "A", text: "Both—we're running low on everything.", vi: "Cả hai đi — chúng ta đang sắp hết sạch mọi thứ.", trapTag: "✅ Chuẩn A or B: chọn cả hai ('Both')" },
+      { key: "B", text: "Please make ten copies.", vi: "Vui lòng photo mười bản.", trapTag: "🚫 Bẫy gần âm kinh điển: 'coffee ↔ copies'" },
+      { key: "C", text: "The elevator is out of order.", vi: "Thang máy bị hỏng rồi.", trapTag: "🚫 Bẫy đa nghĩa: 'order (đặt hàng) ↔ out of order (hỏng)'" }
+    ],
+    answer: "A",
+    tip: "1 câu chứa cả 2 bẫy kinh điển: 'coffee ↔ copies' (gần âm) và 'order ↔ out of order' (đa nghĩa)!"
+  },
+  {
+    id: "p2_49", source: "C1-T8Q24", group: "p2_choice", core: true, tag: "A or B? (Bẫy Yes + Gần âm)", cueKey: "choice",
+    firstWords: "Are these lenses ... single-vision or bifocal?",
+    question: "Are these lenses single-vision or bifocal?",
+    questionVi: "Những tròng kính này là đơn tròng hay hai tròng?",
+    options: [
+      { key: "A", text: "Yes, I renewed my license last week.", vi: "Vâng, tôi đã gia hạn giấy phép vào tuần trước.", trapTag: "🚫 Bẫy kép: Câu hỏi A or B không trả lời 'Yes' + bẫy gần âm 'lenses ↔ license'" },
+      { key: "B", text: "They're single-vision.", vi: "Chúng là loại đơn tròng.", trapTag: "✅ Chuẩn 100%: Chọn thẳng phương án 1 ('single-vision')" },
+      { key: "C", text: "About ninety dollars altogether.", vi: "Tổng cộng khoảng chín mươi đô la.", trapTag: "🚫 Nhầm từ hỏi: Trả lời giá tiền (How much)" }
+    ],
+    answer: "B",
+    tip: "Nghe 'A or B?' → gạch 1 giây A (có 'Yes' + gần âm 'lenses ↔ license') và gạch C (giá tiền). Chốt thẳng B!"
+  },
+  {
+    id: "p2_50", source: "C1-T3Q10", group: "p2_choice", core: true, tag: "A or B? (Đồng nghĩa)", cueKey: "choice",
+    firstWords: "Would you like ... one copy ... or ... two?",
+    question: "Would you like just one copy of this poster, or shall I make you two?",
+    questionVi: "Bạn chỉ muốn một bản của tấm áp phích này thôi, hay tôi làm cho bạn hai bản?",
+    options: [
+      { key: "A", text: "I'll just take a single, thanks.", vi: "Tôi chỉ lấy một bản thôi, cảm ơn.", trapTag: "✅ Chọn vế 1 bằng từ đồng nghĩa: 'one copy' = 'a single'" },
+      { key: "B", text: "The poster turned out really well.", vi: "Tấm áp phích trông thật đẹp.", trapTag: "🚫 Bẫy lặp từ 'poster' và chỉ nhận xét chung chung" },
+      { key: "C", text: "Yes, sometime this afternoon.", vi: "Vâng, chiều nay vào lúc nào đó.", trapTag: "🚫 Gạch ngay 1 giây: câu lựa chọn 'or' không trả lời 'Yes'!" }
+    ],
+    answer: "A",
+    tip: "Nghe 'or' → gạch C ('Yes') và B (lặp 'poster'). Chốt ngay A vì 'a single' đồng nghĩa với 'one copy'!"
+  },
+  {
+    id: "p2_51", source: "C1-T1Q29", group: "p2_choice", core: true, tag: "A or B? (Bẫy Sure)", cueKey: "choice",
+    firstWords: "Should I submit ... now, or wait...?",
+    question: "Should I submit the budget report now, or wait for the updated figures?",
+    questionVi: "Tôi nên nộp báo cáo ngân sách ngay bây giờ hay đợi số liệu cập nhật?",
+    options: [
+      { key: "A", text: "Wait until the figures come in.", vi: "Hãy đợi đến khi số liệu về.", trapTag: "✅ Chuẩn câu lựa chọn A or B: chọn rõ phương án 2 ('đợi số liệu về')" },
+      { key: "B", text: "About forty pages, I think.", vi: "Tôi nghĩ khoảng bốn mươi trang.", trapTag: "🚫 Trả lời độ dài/số trang (How many), không chọn 1 trong 2 phương án" },
+      { key: "C", text: "Sure, that should be fine.", vi: "Chắc rồi, như thế là ổn.", trapTag: "🚫 Gạch ngay 1 giây: Câu hỏi lựa chọn có 'or' không bao giờ trả lời 'Sure / Yes / No'!" }
+    ],
+    answer: "A",
+    tip: "Đừng bị 'Should I...' đầu câu đánh lừa — nghe kỹ chữ 'or' ở giữa! Gạch C ('Sure') trong 1 giây → chốt A ('Wait until...')."
+  },
+  {
+    id: "p2_52", source: "C1-T10Q30", group: "p2_choice", core: true, tag: "A or B? (Phương án 3 — Bẫy 'plan/plane')", cueKey: "choice",
+    firstWords: "Would you like ... plan, or ...?",
+    question: "Would you like to keep your current data plan, or upgrade to the larger one?",
+    questionVi: "Bạn muốn giữ gói dữ liệu hiện tại hay nâng cấp lên gói lớn hơn?",
+    options: [
+      { key: "A", text: "My plane gets in around six.", vi: "Máy bay của tôi hạ cánh khoảng sáu giờ.", trapTag: "🚫 BẪY GẦN ÂM KINH ĐIỂN: 'plan' (gói cước/kế hoạch) ↔ 'plane' (máy bay)!" },
+      { key: "B", text: "The two-year contract.", vi: "Hợp đồng hai năm.", trapTag: "🚫 Đánh lạc hướng sang ngữ cảnh gói cước, không chọn 1 trong 2 phương án được hỏi" },
+      { key: "C", text: "Actually, I'm switching to another company.", vi: "Thực ra, tôi đang chuyển sang công ty khác.", trapTag: "✅ Mẫu kinh điển cho Choice: từ chối cả 2 và nêu phương án thứ 3 với 'Actually, ...'" }
+    ],
+    answer: "C",
+    tip: "Câu 'A or B?' rất hay chọn phương án 3 mở đầu bằng 'Actually, ...'! Loại thẳng A vì bẫy gần âm kinh điển 'plan ↔ plane'."
+  },
+  {
+    id: "p2_53", group: "p2_choice", core: false, tag: "A or B? (Đẩy trách nhiệm)", cueKey: "choice",
     firstWords: "Is the shipment ... by air or by sea?",
     question: "Is the shipment arriving by air or by sea?",
     questionVi: "Lô hàng đến bằng đường hàng không hay đường biển?",
@@ -641,75 +885,113 @@ const PART2_QUESTIONS = [
     answer: "B",
     tip: "Cảnh giác bẫy đồng âm 'sea ↔ see' và bẫy 'Yes' cho câu hỏi 'or' → câu Vạn năng 'Ask David' thắng tuyệt đối!"
   },
-
-  // ==================== NHÓM 4: YES/NO, CÂU HỎI ĐUÔI & PHỦ ĐỊNH (12 CÂU) ====================
   {
-    id: "p2_37", group: "p2_yesno", core: true, tag: "Yes/No (Has...)", cueKey: "yesno",
-    firstWords: "Has tonight's performance...",
-    question: "Has tonight's performance been postponed till tomorrow?",
-    questionVi: "Buổi biểu diễn tối nay có bị hoãn sang ngày mai không?",
+    id: "p2_54", source: "C1-T3Q9", group: "p2_choice", core: false, tag: "A or B? (Đa nghĩa 'moving')", cueKey: "choice",
+    firstWords: "Are you moving ... this Saturday, or waiting until the first...?",
+    question: "Are you moving into the new apartment this Saturday, or waiting until the first of next month?",
+    questionVi: "Bạn định chuyển vào căn hộ mới vào thứ Bảy này, hay đợi đến mùng một tháng sau?",
     options: [
-      { key: "A", text: "Around two hundred tickets have sold.", vi: "Khoảng hai trăm vé đã được bán.", trapTag: "🚫 Trả lời số lượng (How many), không trả lời có hoãn hay không" },
-      { key: "B", text: "No, it's still starting at seven thirty.", vi: "Không, nó vẫn bắt đầu lúc bảy giờ rưỡi.", trapTag: "✅ Ăn chắc 100%: 'No' + xác nhận vẫn diễn bình thường" },
-      { key: "C", text: "It's a comedy about two neighbors.", vi: "Đó là vở hài kịch về hai người hàng xóm.", trapTag: "🚫 Trả lời thể loại/nội dung (What kind)" }
+      { key: "A", text: "I found it through a coworker.", vi: "Tôi tìm được nó nhờ một đồng nghiệp.", trapTag: "🚫 Nhầm từ hỏi: trả lời cách tìm căn hộ (How)" },
+      { key: "B", text: "The ceremony was really moving.", vi: "Buổi lễ thực sự rất cảm động.", trapTag: "🚫 Bẫy đa nghĩa kinh điển: 'moving (chuyển nhà) ↔ moving (cảm động)'!" },
+      { key: "C", text: "My lease doesn't start until the first.", vi: "Hợp đồng thuê của tôi mãi đến mùng một mới bắt đầu.", trapTag: "✅ Chọn thẳng vế 2 ('the first') kèm lý do hợp đồng thuê" }
     ],
-    answer: "B",
-    tip: "Nghe trợ động từ 'Has...' ở đầu → ưu tiên ngay câu có 'Yes / No' khớp nghĩa ('No, it's still starting...')."
+    answer: "C",
+    tip: "Câu lựa chọn 'or' → gạch ngay B vì bẫy đa nghĩa 'moving' (chuyển nhà ≠ cảm động). Bắt mốc 'the first' là chốt chắc C!"
+  },
+  // ==================== NHÓM 4: YES/NO, CÂU HỎI ĐUÔI & PHỦ ĐỊNH (18 LÕI + 3 MỞ RỘNG) ====================
+  {
+    id: "p2_55", source: "C1-T5Q18", group: "p2_yesno", core: true, tag: "Yes/No (Have you — Not yet)", cueKey: "yesno",
+    firstWords: "Have you finished...",
+    question: "Have you finished restocking the linen closet on the second floor?",
+    questionVi: "Bạn đã bổ sung đồ xong cho tủ đồ vải ở tầng hai chưa?",
+    options: [
+      { key: "A", text: "I'd rather start on the top floor.", vi: "Tôi muốn bắt đầu từ tầng trên cùng hơn.", trapTag: "🚫 Bẫy lặp từ 'floor' + trả lời kiểu lựa chọn (Which), không báo xong hay chưa" },
+      { key: "B", text: "The gift shop closes at nine.", vi: "Cửa hàng quà tặng đóng cửa lúc chín giờ.", trapTag: "🚫 Bẫy gần âm 'closet (tủ đồ) ↔ closes (đóng cửa)' + lạc đề" },
+      { key: "C", text: "Not yet — the carts just arrived.", vi: "Vẫn chưa — xe đẩy vừa mới đến.", trapTag: "✅ Chuẩn 100% cho 'Have you finished...?': 'Not yet' + nêu lý do" }
+    ],
+    answer: "C",
+    tip: "Nghe 'Have you finished...?' → cụm 'Not yet' (= Chưa) gần như ăn chắc 100%! Loại A (lặp 'floor') và B (bẫy âm 'closet/closes')."
   },
   {
-    id: "p2_38", group: "p2_yesno", core: true, tag: "Yes/No (Will you...)", cueKey: "yesno",
-    firstWords: "Will you be at...",
-    question: "Will you be at Saturday's park cleanup?",
-    questionVi: "Bạn sẽ có mặt tại buổi dọn dẹp công viên thứ Bảy chứ?",
+    id: "p2_56", source: "C1-T10Q12", group: "p2_yesno", core: true, tag: "Yes/No (Could you — Bẫy 'copy/coffee')", cueKey: "yesno",
+    firstWords: "Could you copy...",
+    question: "Could you copy this key for me while I wait?",
+    questionVi: "Bạn có thể đánh bản sao chìa khóa này giúp tôi trong lúc tôi đợi không?",
     options: [
-      { key: "A", text: "Sure, it was last Saturday.", vi: "Chắc rồi, nó diễn ra thứ Bảy tuần trước.", trapTag: "🚫 BẪY LỆCH THÌ: Hỏi tương lai (Will) nhưng đáp án nói quá khứ (was last Saturday)!" },
-      { key: "B", text: "Yes, I'll see you there.", vi: "Có, tôi sẽ gặp bạn ở đó.", trapTag: "✅ Chuẩn 100%: 'Yes' + đúng thì tương lai ('I'll see you there')" },
-      { key: "C", text: "It's parked out front.", vi: "Nó đang đỗ ở phía trước.", trapTag: "🚫 Bẫy đa nghĩa 'park (công viên) ↔ parked (đỗ xe)'" }
+      { key: "A", text: "Thanks, but I don't drink coffee.", vi: "Cảm ơn, nhưng tôi không uống cà phê.", trapTag: "🚫 BẪY GẦN ÂM KINH ĐIỂN ETS: 'copy' (sao chép) ↔ 'coffee' (cà phê)!" },
+      { key: "B", text: "The lock's on the back gate.", vi: "Ổ khóa ở cổng sau.", trapTag: "🚫 Bẫy ngữ cảnh 'key ↔ lock' + trả lời vị trí (Where)" },
+      { key: "C", text: "Of course, I'll have it done in a minute.", vi: "Tất nhiên rồi, tôi sẽ làm xong trong một phút nữa.", trapTag: "✅ Chuẩn lời nhờ vả 'Could you...': đồng ý ngay ('Of course, I'll...')" }
     ],
-    answer: "B",
-    tip: "Đề gài cả 2 câu A ('Sure') và B ('Yes') → soi thì ngay: 'Will' (tương lai) loại 'was last Saturday' (quá khứ)!"
+    answer: "C",
+    tip: "Nghe 'Could you...' → săn ngay 'Sure / Of course, I'll...'. Cảnh giác cao độ cặp gần âm tủ 'copy ↔ coffee' ở A!"
   },
   {
-    id: "p2_39", group: "p2_yesno", core: true, tag: "Phủ định (Isn't...)", cueKey: "yesno",
-    firstWords: "Isn't Jonas going...",
-    question: "Isn't Jonas going to handle the outdoor shoot this afternoon?",
-    questionVi: "Chẳng phải Jonas sẽ phụ trách buổi chụp ngoài trời chiều nay sao?",
+    id: "p2_57", source: "C1-T1Q8", group: "p2_yesno", core: true, tag: "Yes/No (Do you want me to...)", cueKey: "yesno",
+    firstWords: "Do you want me to...",
+    question: "Do you want me to add you to the weekly project-update emails?",
+    questionVi: "Bạn có muốn tôi thêm bạn vào danh sách email cập nhật dự án hằng tuần không?",
     options: [
-      { key: "A", text: "The tripod handle came loose.", vi: "Tay cầm chân máy bị lỏng.", trapTag: "🚫 Bẫy đa nghĩa 'handle (phụ trách) ↔ handle (tay cầm)'" },
-      { key: "B", text: "Yes, right around three.", vi: "Vâng, khoảng ba giờ.", trapTag: "✅ Đúng sự thật (Jonas CÓ làm) → luôn trả lời 'Yes'!" },
-      { key: "C", text: "Two reflectors and a backdrop.", vi: "Hai tấm phản quang và một phông nền.", trapTag: "🚫 Liệt kê thiết bị (What)" }
+      { key: "A", text: "The projector's in the other room.", vi: "Máy chiếu ở phòng bên kia.", trapTag: "🚫 Bẫy gần âm kinh điển: 'project (dự án) ↔ projector (máy chiếu)'!" },
+      { key: "B", text: "We sent the schedule around yesterday.", vi: "Chúng tôi đã gửi lịch trình vào hôm qua.", trapTag: "🚫 Lệch thì quá khứ ('sent ... yesterday') + lạc đề sang lịch trình" },
+      { key: "C", text: "Sure, that would be helpful.", vi: "Chắc chắn rồi, điều đó sẽ rất hữu ích.", trapTag: "✅ Ăn chắc 100%: 'Sure' đồng ý ngay lời đề nghị giúp đỡ" }
     ],
-    answer: "B",
-    tip: "Gặp câu phủ định 'Isn't...' → bỏ 'not' ra khỏi đầu, chọn 'Yes' vì Jonas có phụ trách. Loại A vì lặp 'handle'!"
+    answer: "C",
+    tip: "Nghe 'Do you want me to...' (lời đề nghị giúp) → ưu tiên ngay 'Sure / Yes, please'. Gạch A ngay vì bẫy âm 'project ↔ projector'!"
   },
   {
-    id: "p2_40", group: "p2_yesno", core: true, tag: "Phủ định (Didn't you... — Bẫy tư duy Việt)", cueKey: "yesno",
-    firstWords: "Didn't you submit...",
-    question: "Didn't you submit your travel receipt yesterday?",
-    questionVi: "Hôm qua bạn chưa nộp hóa đơn công tác à?",
+    id: "p2_58", source: "C1-T1Q27", group: "p2_yesno", core: true, tag: "Yes/No (Can I... — Not yet)", cueKey: "yesno",
+    firstWords: "Can I start restocking...",
+    question: "Can I start restocking the shelves now?",
+    questionVi: "Bây giờ tôi có thể bắt đầu xếp hàng lên kệ chưa?",
     options: [
-      { key: "A", text: "No, I'll turn it in right after lunch.", vi: "Chưa, tôi sẽ nộp ngay sau bữa trưa.", trapTag: "✅ Chuẩn: Sự thật là CHƯA nộp → bắt buộc dùng 'No' + báo lát nữa nộp!" },
-      { key: "B", text: "Yes, I haven't finished it yet.", vi: "Có, tôi vẫn chưa làm xong.", trapTag: "🚫 Bẫy ngược tư duy tiếng Việt: 'Yes' không thể đi với 'chưa xong'!" },
-      { key: "C", text: "To the airport terminal.", vi: "Đến nhà ga sân bay.", trapTag: "🚫 Nhầm sang nơi chốn (Where)" }
+      { key: "A", text: "The stocks dropped today.", vi: "Cổ phiếu hôm nay đã giảm.", trapTag: "🚫 Bẫy đa nghĩa/gần âm: 'restocking (xếp hàng lên kệ) ↔ stocks (cổ phiếu)'!" },
+      { key: "B", text: "Not yet, let's wait for the morning delivery.", vi: "Chưa được, hãy đợi chuyến giao hàng buổi sáng đã.", trapTag: "✅ Chuẩn thay thế cho No: 'Not yet' (Chưa được) + lý do rõ ràng" },
+      { key: "C", text: "They sold out really fast.", vi: "Chúng đã bán hết rất nhanh.", trapTag: "🚫 Lạc đề theo ngữ cảnh bán hàng" }
+    ],
+    answer: "B",
+    tip: "Nghe 'Can I...' → săn 'Sure / Not yet'. Gạch A trong 1 giây vì bẫy đa nghĩa 'restocking (xếp hàng) ↔ stocks (cổ phiếu)'!"
+  },
+  {
+    id: "p2_59", source: "C1-T8Q14", group: "p2_yesno", core: true, tag: "Yes/No (Do you like... — Bẫy gần âm)", cueKey: "yesno",
+    firstWords: "Do you like the...",
+    question: "Do you like the new lunch menu in the cafeteria?",
+    questionVi: "Bạn có thích thực đơn bữa trưa mới trong căng-tin không?",
+    options: [
+      { key: "A", text: "Yes, the launch went really well.", vi: "Vâng, buổi ra mắt diễn ra rất tốt đẹp.", trapTag: "🚫 Bẫy gần âm kinh điển: 'lunch' (bữa trưa) ↔ 'launch' (buổi ra mắt)" },
+      { key: "B", text: "No, I'm not too impressed, honestly.", vi: "Không, thành thật mà nói tôi không ấn tượng lắm.", trapTag: "✅ Chuẩn 100%: Trả lời thẳng 'No' + nêu cảm nhận về thực đơn" },
+      { key: "C", text: "The café is just down the hall.", vi: "Quán cà phê ở ngay cuối hành lang.", trapTag: "🚫 Bẫy gần âm/họ từ ('cafeteria' ↔ 'café') + trả lời nơi chốn (Where)" }
+    ],
+    answer: "B",
+    tip: "Đừng thấy 'Yes' ở A mà vội khoanh! Gạch ngay bẫy gần âm 'lunch ↔ launch' (A) và 'cafeteria ↔ café' (C). Chốt B!"
+  },
+  {
+    id: "p2_60", source: "C1-T8Q19", group: "p2_yesno", core: true, tag: "Yes/No (Did you... — Bẫy gần âm)", cueKey: "yesno",
+    firstWords: "Did you buy the...",
+    question: "Did you buy the annual movie membership?",
+    questionVi: "Bạn đã mua thẻ thành viên xem phim hằng năm chưa?",
+    options: [
+      { key: "A", text: "Yes, right at the start of the year.", vi: "Có, ngay từ đầu năm.", trapTag: "✅ Chuẩn 100%: Trả lời thẳng 'Yes' + mốc thời gian khớp với 'annual'" },
+      { key: "B", text: "I've already found my seat.", vi: "Tôi đã tìm thấy chỗ ngồi của mình rồi.", trapTag: "🚫 Bẫy liên tưởng rạp chiếu phim ('movie' ↔ 'seat')" },
+      { key: "C", text: "I'm reading the manual now.", vi: "Tôi đang đọc sách hướng dẫn sử dụng.", trapTag: "🚫 Bẫy gần âm siêu kinh điển: 'annual' (hằng năm) ↔ 'manual' (sách hướng dẫn)" }
     ],
     answer: "A",
-    tip: "Quy tắc vàng câu hỏi phủ định: CHƯA LÀM = NO (No, I'll do it later). Ngoại lệ lệch thì quá khứ→tương lai này là ĐÚNG!"
+    tip: "Nghe 'Did you buy...' → chốt ngay A ('Yes, right at the start of the year.'). Nhớ cặp bẫy gần âm cực hay ra: annual ↔ manual (C)."
   },
   {
-    id: "p2_41", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., isn't it?)", cueKey: "yesno",
-    firstWords: "The music in here ..., isn't it?",
-    question: "The music in here is really loud today, isn't it?",
-    questionVi: "Nhạc ở đây hôm nay to thật đấy, phải không?",
+    id: "p2_61", source: "C1-T6Q21", group: "p2_yesno", core: true, tag: "Yes/No (Would you like — Bẫy gần âm)", cueKey: "yesno",
+    firstWords: "Would you like...",
+    question: "Would you like your ice cream in a cone?",
+    questionVi: "Bạn có muốn đựng kem trong ốc quế không?",
     options: [
-      { key: "A", text: "Around three in the afternoon.", vi: "Khoảng ba giờ chiều.", trapTag: "🚫 Nhầm sang giờ giấc (When)" },
-      { key: "B", text: "They're trying out a new sound system.", vi: "Họ đang thử hệ thống âm thanh mới.", trapTag: "✅ Trả lời gián tiếp chuẩn ETS: giải thích nguyên nhân nhạc to" },
-      { key: "C", text: "The playlist changes every hour.", vi: "Danh sách phát đổi mỗi giờ.", trapTag: "🚫 Nói về tần suất đổi nhạc, không giải thích độ to" }
+      { key: "A", text: "It's a brand-new phone.", vi: "Đó là một chiếc điện thoại mới tinh.", trapTag: "🚫 Bẫy gần âm/vần kinh điển: 'cone (ốc quế)' ↔ 'phone (điện thoại)'!" },
+      { key: "B", text: "No, in a cup, please.", vi: "Không, cho tôi vào cốc nhé.", trapTag: "✅ Chuẩn 100%: 'No' + nêu lựa chọn thay thế ('in a cone' ↔ 'in a cup')" },
+      { key: "C", text: "They both liked it.", vi: "Cả hai người họ đều thích nó.", trapTag: "🚫 Bẫy lặp từ 'like ↔ liked' + sai đại từ ('you' ↔ 'They')" }
     ],
     answer: "B",
-    tip: "Câu hỏi đuôi (..., isn't it?) mà cả 3 câu không có Yes/No → tìm câu đồng tình hoặc giải thích nguyên nhân."
+    tip: "Nghe mời 'Would you like...?' → bắt ngay 'No, in a cup, please'. Gạch A (bẫy âm 'cone ↔ phone') và C (lặp 'like ↔ liked')!"
   },
   {
-    id: "p2_42", group: "p2_yesno", core: true, tag: "Yes/No (Would you mind...?)", cueKey: "yesno",
+    id: "p2_62", group: "p2_yesno", core: true, tag: "Yes/No (Would you mind...?)", cueKey: "yesno",
     firstWords: "Would you mind...",
     question: "Would you mind turning down the air conditioner?",
     questionVi: "Bạn có phiền giảm điều hòa xuống một chút không?",
@@ -722,20 +1004,137 @@ const PART2_QUESTIONS = [
     tip: "Gặp 'Would you mind + V-ing?' → 'Not at all / Of course not' nghĩa là ĐỒNG Ý giúp ngay! Loại A, B vì lặp từ."
   },
   {
-    id: "p2_43", group: "p2_yesno", core: true, tag: "Yes/No (Gián tiếp — Không có Yes/No)", cueKey: "yesno",
-    firstWords: "Are you coming to...",
-    question: "Are you coming to the client dinner tonight?",
-    questionVi: "Tối nay bạn có đi ăn tối cùng khách hàng không?",
+    id: "p2_63", source: "C1-T6Q29", group: "p2_yesno", core: true, tag: "Phủ định (Didn't... — Bẫy đa nghĩa coach)", cueKey: "yesno",
+    firstWords: "Didn't Coach Delaney...",
+    question: "Didn't Coach Delaney end practice early yesterday?",
+    questionVi: "Hôm qua huấn luyện viên Delaney chẳng phải đã kết thúc buổi tập sớm sao?",
     options: [
-      { key: "A", text: "The restaurant is on Oak Street.", vi: "Nhà hàng nằm trên đường Oak.", trapTag: "🚫 Trả lời địa điểm (Where)" },
-      { key: "B", text: "They ordered pasta.", vi: "Họ đã gọi mì Ý.", trapTag: "🚫 Lệch thì quá khứ ('ordered') + lạc đề" },
-      { key: "C", text: "I have to catch an early flight tomorrow.", vi: "Tôi phải bắt chuyến bay sớm vào ngày mai.", trapTag: "✅ Trả lời gián tiếp (ngầm hiểu là Không đi vì phải dậy sớm)" }
+      { key: "A", text: "The coach picks us up out front.", vi: "Xe khách đón chúng tôi ở phía trước.", trapTag: "🚫 Bẫy đa nghĩa kinh điển: 'Coach (huấn luyện viên)' ↔ 'coach (xe khách)' + lệch thì hiện tại!" },
+      { key: "B", text: "No, she actually kept us going longer than usual.", vi: "Không, thực ra cô ấy còn bắt chúng tôi tập lâu hơn bình thường.", trapTag: "✅ Chuẩn câu hỏi phủ định: KHÔNG kết thúc sớm = 'No' + 'actually' đính chính!" },
+      { key: "C", text: "I'm hoping to practice later today.", vi: "Tôi hy vọng sẽ tập luyện vào cuối ngày hôm nay.", trapTag: "🚫 Bẫy lặp từ 'practice' + lệch mốc thời gian ('yesterday' ↔ 'later today')" }
     ],
-    answer: "C",
-    tip: "Cả 3 đáp án không có Yes/No? Tìm câu nêu lý do bận / kẹt lịch — đây là kiểu từ chối gián tiếp ETS ra như cơm bữa!"
+    answer: "B",
+    tip: "Gặp phủ định 'Didn't...' → kiểm tra sự thật: KHÔNG kết thúc sớm → chọn 'No, she actually...'. Gạch A (đa nghĩa 'coach') và C (lặp 'practice')!"
   },
   {
-    id: "p2_44", group: "p2_yesno", core: true, tag: "Yes/No (Could you — Từ chối khéo)", cueKey: "yesno",
+    id: "p2_64", source: "C1-T2Q29", group: "p2_yesno", core: true, tag: "Phủ định (Isn't... — Bẫy 'ferry/fare')", cueKey: "yesno",
+    firstWords: "Isn't the last ferry...",
+    question: "Isn't the last ferry running tonight?",
+    questionVi: "Chẳng phải chuyến phà cuối cùng tối nay vẫn chạy sao?",
+    options: [
+      { key: "A", text: "Yes, it leaves at nine.", vi: "Có, nó khởi hành lúc chín giờ.", trapTag: "✅ Chuẩn câu phủ định: sự thật CÓ chạy → chọn 'Yes' + báo giờ chạy" },
+      { key: "B", text: "The fare went up last week.", vi: "Giá vé mới tăng tuần trước.", trapTag: "🚫 Bẫy gần âm kinh điển: 'ferry (phà) ↔ fare (giá vé)'!" },
+      { key: "C", text: "I'm having dinner beforehand.", vi: "Tôi sẽ ăn tối trước đó.", trapTag: "🚫 Lạc đề sang lịch ăn tối cá nhân" }
+    ],
+    answer: "A",
+    tip: "Bỏ 'not' khỏi 'Isn't...' → hỏi phà có chạy không, chọn thẳng A ('Yes, it leaves at nine'). Gạch ngay B vì bẫy 'ferry ↔ fare'!"
+  },
+  {
+    id: "p2_65", source: "C1-T7Q25", group: "p2_yesno", core: true, tag: "Phủ định (Isn't... — Bẫy 'glasses/classes')", cueKey: "yesno",
+    firstWords: "Isn't Warren the...",
+    question: "Isn't Warren the one who fitted my new glasses?",
+    questionVi: "Chẳng phải Warren là người đã chỉnh lắp cặp kính mới cho tôi sao?",
+    options: [
+      { key: "A", text: "Right over by the window display.", vi: "Ngay bên cạnh tủ trưng bày gần cửa sổ.", trapTag: "🚫 Nhầm sang vị trí (Where)" },
+      { key: "B", text: "Yes, he's helping someone right now.", vi: "Đúng rồi, hiện anh ấy đang hỗ trợ một vị khách.", trapTag: "✅ Chuẩn phủ định 'Isn't...': xác nhận 'Yes' + đại từ 'he' khớp với Warren" },
+      { key: "C", text: "No, the classes begin at nine.", vi: "Không, các lớp học bắt đầu lúc chín giờ.", trapTag: "🚫 Bẫy gần âm kinh điển: 'glasses' (kính mắt) ↔ 'classes' (lớp học)" }
+    ],
+    answer: "B",
+    tip: "Nghe 'Isn't Warren...' → coi như câu hỏi Yes/No bình thường + khớp đại từ 'he' (chốt B). Cẩn thận bẫy gần âm chết người 'glasses ↔ classes' ở C!"
+  },
+  {
+    id: "p2_66", source: "C1-T2Q25", group: "p2_yesno", core: true, tag: "Phủ định (Wasn't... — Bẫy 'tried/tired')", cueKey: "yesno",
+    firstWords: "Wasn't the guitar...",
+    question: "Wasn't the guitar you tried out last month still for sale?",
+    questionVi: "Chẳng phải cây đàn guitar bạn thử tháng trước vẫn còn đang bán sao?",
+    options: [
+      { key: "A", text: "They're along the far wall.", vi: "Chúng nằm dọc bức tường phía xa.", trapTag: "🚫 Nhầm sang vị trí (Where) + lệch số nhiều ('They're' ≠ 'the guitar')" },
+      { key: "B", text: "No, I wasn't too tired that day.", vi: "Không, hôm đó tôi không mệt lắm.", trapTag: "🚫 Bẫy gần âm kinh điển: 'tried (thử) ↔ tired (mệt)'!" },
+      { key: "C", text: "Actually, someone bought it on Saturday.", vi: "Thực ra có người đã mua nó vào thứ Bảy rồi.", trapTag: "✅ Chuẩn câu hỏi phủ định: dùng 'Actually...' đính chính sự thật (đã bán rồi)" }
+    ],
+    answer: "C",
+    tip: "Cảnh giác bẫy âm quốc dân 'tried ↔ tired' ở câu B! Câu hỏi phủ định 'Wasn't...' có 'Actually...' đính chính sự thật rất hay đúng."
+  },
+  {
+    id: "p2_67", source: "C1-T5Q26", group: "p2_yesno", core: true, tag: "Phủ định (Haven't you... — Bẫy tư duy Việt)", cueKey: "yesno",
+    firstWords: "Haven't you confirmed...",
+    question: "Haven't you confirmed the final guest count with the client yet?",
+    questionVi: "Bạn vẫn chưa chốt số lượng khách cuối cùng với khách hàng à?",
+    options: [
+      { key: "A", text: "Around ninety guests, I believe.", vi: "Khoảng chín mươi khách, tôi nghĩ vậy.", trapTag: "🚫 Bẫy lặp từ 'guest' + trả lời số lượng (How many)" },
+      { key: "B", text: "Yes, I settled it with them earlier today.", vi: "Rồi, tôi đã chốt với họ sớm hơn hôm nay.", trapTag: "✅ Chuẩn câu hỏi phủ định: ĐÃ LÀM RỒI = 'Yes' ('settled' = 'confirmed')!" },
+      { key: "C", text: "Over at the main ballroom.", vi: "Ở phòng tiệc chính.", trapTag: "🚫 Nhầm sang nơi chốn (Where)" }
+    ],
+    answer: "B",
+    tip: "Quy tắc vàng câu hỏi phủ định 'Haven't you...?': ĐÃ LÀM = YES, CHƯA LÀM = NO! Loại A (lặp 'guests') và C (nơi chốn)."
+  },
+  {
+    id: "p2_68", source: "C1-T3Q14", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., isn't it? — Bẫy kép)", cueKey: "yesno",
+    firstWords: "The extended warranty's ..., isn't it?",
+    question: "The extended warranty's included in this price, isn't it?",
+    questionVi: "Bảo hành mở rộng đã được bao gồm trong giá này rồi, đúng không?",
+    options: [
+      { key: "A", text: "The meeting concluded right on time.", vi: "Cuộc họp đã kết thúc đúng giờ.", trapTag: "🚫 Bẫy gần âm cực hiểm: 'included (bao gồm) ↔ concluded (kết thúc)'!" },
+      { key: "B", text: "No, that's actually an extra charge.", vi: "Không, đó thực ra là một khoản phí phát sinh.", trapTag: "✅ Chuẩn 100%: 'No' + giải thích phải trả thêm phí ('extra charge')" },
+      { key: "C", text: "They picked up the top prize.", vi: "Họ đã giành giải cao nhất.", trapTag: "🚫 Bẫy gần âm kinh điển: 'price (giá tiền) ↔ prize (giải thưởng)'!" }
+    ],
+    answer: "B",
+    tip: "1 câu gài 2 bẫy gần âm đỉnh cao: 'included ↔ concluded' và 'price ↔ prize'! Gạch A, C là ăn chắc B ('No')!"
+  },
+  {
+    id: "p2_69", source: "C1-T3Q12", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., right? — Bẫy gần âm)", cueKey: "yesno",
+    firstWords: "The dinner trays ..., right?",
+    question: "The dinner trays will be delivered before the guests sit down, right?",
+    questionVi: "Các khay đồ ăn tối sẽ được giao trước khi khách ngồi xuống, đúng không?",
+    options: [
+      { key: "A", text: "The trains run every twenty minutes.", vi: "Tàu chạy cứ mỗi hai mươi phút.", trapTag: "🚫 Bẫy gần âm kinh điển: 'trays (khay) ↔ trains (tàu hỏa)'!" },
+      { key: "B", text: "There are forty guests on the list.", vi: "Có bốn mươi khách trong danh sách.", trapTag: "🚫 Bẫy lặp từ 'guests' + trả lời số lượng (How many)" },
+      { key: "C", text: "Yes, the van's arriving at six.", vi: "Vâng, xe van sẽ đến lúc sáu giờ.", trapTag: "✅ Chuẩn câu hỏi đuôi: 'Yes' + xác nhận giờ xe giao hàng đến" }
+    ],
+    answer: "C",
+    tip: "Câu hỏi đuôi '..., right?' → ưu tiên 'Yes/No'. Gạch ngay A (bẫy âm 'trays ↔ trains') và B (lặp 'guests')!"
+  },
+  {
+    id: "p2_70", source: "C1-T1Q9", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., have you? — Bẫy gần âm)", cueKey: "yesno",
+    firstWords: "You haven't always ..., have you?",
+    question: "You haven't always biked to work, have you?",
+    questionVi: "Không phải trước giờ bạn luôn đạp xe đi làm, đúng không?",
+    options: [
+      { key: "A", text: "The bread baked all morning.", vi: "Bánh mì nướng cả buổi sáng.", trapTag: "🚫 Bẫy gần âm cực hiểm: 'biked (đạp xe) ↔ baked (nướng bánh)'!" },
+      { key: "B", text: "I don't like driving downtown.", vi: "Tôi không thích lái xe vào trung tâm thành phố.", trapTag: "🚫 Đánh lạc hướng theo ngữ cảnh đi lại ('driving downtown'), không trả lời đúng ý" },
+      { key: "C", text: "No, just since this spring.", vi: "Không, chỉ từ mùa xuân này thôi.", trapTag: "✅ Chuẩn câu hỏi đuôi phủ định: 'No' (không phải luôn đạp xe) + mốc 'từ mùa xuân này'" }
+    ],
+    answer: "C",
+    tip: "Gặp câu hỏi đuôi phủ định → ưu tiên 'Yes/No' khớp sự thật + thông tin làm rõ ('No, just since this spring'). Gạch A ngay vì bẫy gần âm 'biked ↔ baked'!"
+  },
+  {
+    id: "p2_71", source: "C1-T2Q18", group: "p2_yesno", core: true, tag: "Do you know... (Câu vạn năng)", cueKey: "yesno",
+    firstWords: "Do you know whether...",
+    question: "Do you know whether these cardboard boxes can be recycled here?",
+    questionVi: "Bạn có biết những thùng các-tông này có được tái chế ở đây không?",
+    options: [
+      { key: "A", text: "You'd have to ask the attendant over there.", vi: "Bạn phải hỏi nhân viên ở đằng kia.", trapTag: "✅ Câu Vạn năng đẩy trách nhiệm kinh điển ('You'd have to ask...')" },
+      { key: "B", text: "The recycling bins are emptied every morning.", vi: "Các thùng tái chế được dọn mỗi sáng.", trapTag: "🚫 Bẫy lặp gốc từ 'recycled ↔ recycling' + nói lịch dọn rác lạc đề" },
+      { key: "C", text: "Yes, I flattened them before I came.", vi: "Vâng, tôi đã gập phẳng chúng trước khi đến.", trapTag: "🚫 Bẫy 'Yes' lạc nghĩa: hỏi có được tái chế ở đây không nhưng lại kể việc đã gập hộp" }
+    ],
+    answer: "A",
+    tip: "Nghe 'Do you know whether/if...' (hỏi thông tin) → câu Vạn năng 'You'd have to ask...' thắng áp đảo! Gạch B vì lặp 'recycling'."
+  },
+  {
+    id: "p2_72", source: "C1-T3Q25", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (Vạn năng + Đa nghĩa)", cueKey: "yesno",
+    firstWords: "This afternoon's session ..., isn't it?",
+    question: "This afternoon's session is being recorded for later, isn't it?",
+    questionVi: "Buổi họp chiều nay đang được ghi hình để xem lại sau, phải không?",
+    options: [
+      { key: "A", text: "It should finish around five.", vi: "Nó sẽ kết thúc khoảng năm giờ.", trapTag: "🚫 Trả lời giờ kết thúc (When), không xác nhận có ghi hình hay không" },
+      { key: "B", text: "She set a new sales record last month.", vi: "Cô ấy đã lập kỷ lục doanh số mới tháng trước.", trapTag: "🚫 Bẫy đa nghĩa cực gắt: 'recorded (ghi hình) ↔ record (kỷ lục)'!" },
+      { key: "C", text: "The audiovisual team would know.", vi: "Nhóm nghe nhìn sẽ biết.", trapTag: "✅ Câu trả lời Vạn năng đẩy trách nhiệm ('... would know')!" }
+    ],
+    answer: "C",
+    tip: "Gạch ngay B vì bẫy đa nghĩa 'recorded (ghi hình) ↔ record (kỷ lục)' và A (nói giờ). Gặp mẫu '... would know' là chốt ngay!"
+  },
+  {
+    id: "p2_73", group: "p2_yesno", core: false, tag: "Yes/No (Could you — Từ chối khéo)", cueKey: "yesno",
     firstWords: "Could you print...",
     question: "Could you print the agenda copies before the meeting starts?",
     questionVi: "Bạn có thể in các bản chương trình họp trước khi cuộc họp bắt đầu không?",
@@ -748,33 +1147,7 @@ const PART2_QUESTIONS = [
     tip: "Khi nhờ làm gì ('Could you print...') mà đáp án báo sự cố thiết bị ('out of toner / out of order') → chốt ngay!"
   },
   {
-    id: "p2_45", group: "p2_yesno", core: true, tag: "Yes/No (Can I... — Đồng ý)", cueKey: "yesno",
-    firstWords: "Can I borrow...",
-    question: "Can I borrow your laptop charger for an hour?",
-    questionVi: "Tôi có thể mượn bộ sạc laptop của bạn một tiếng được không?",
-    options: [
-      { key: "A", text: "Sure, it's plugged in under my desk.", vi: "Chắc rồi, nó đang cắm dưới bàn tôi ấy.", trapTag: "✅ Đồng ý ('Sure') + chỉ chỗ lấy luôn" },
-      { key: "B", text: "There is no extra charge.", vi: "Không có phụ phí nào đâu.", trapTag: "🚫 Bẫy đa nghĩa: 'charger (cục sạc) ↔ charge (phí)'" },
-      { key: "C", text: "For about two hours.", vi: "Khoảng hai tiếng.", trapTag: "🚫 Nhầm sang câu hỏi How long" }
-    ],
-    answer: "A",
-    tip: "Nghe 'Can I...' → ưu tiên 'Sure / Of course'. Gạch B ngay vì bẫy đa nghĩa 'charger ↔ charge'!"
-  },
-  {
-    id: "p2_46", group: "p2_yesno", core: true, tag: "Yes/No (Did you... — Bẫy gần âm)", cueKey: "yesno",
-    firstWords: "Did you hire...",
-    question: "Did you hire a new assistant for the sales team?",
-    questionVi: "Bạn đã tuyển trợ lý mới cho đội kinh doanh chưa?",
-    options: [
-      { key: "A", text: "On a much higher shelf.", vi: "Trên một cái kệ cao hơn nhiều.", trapTag: "🚫 Bẫy đồng âm 100%: 'hire (tuyển) ↔ higher (cao hơn)'!" },
-      { key: "B", text: "Not yet—we're still interviewing candidates.", vi: "Vẫn chưa — chúng tôi vẫn đang phỏng vấn ứng viên.", trapTag: "✅ Chuẩn thay thế cho No: 'Not yet' + giải thích đang phỏng vấn" },
-      { key: "C", text: "The sale ends on Sunday.", vi: "Đợt giảm giá kết thúc vào Chủ Nhật.", trapTag: "🚫 Bẫy đa nghĩa 'sales team (kinh doanh) ↔ sale (giảm giá)'" }
-    ],
-    answer: "B",
-    tip: "Học thuộc cụm 'Not yet' (= Chưa, thay cho No). Gạch thẳng A ('hire/higher') và C ('sales/sale')!"
-  },
-  {
-    id: "p2_47", group: "p2_yesno", core: false, tag: "Yes/No (Have you... — Bẫy sai đại từ)", cueKey: "yesno",
+    id: "p2_74", group: "p2_yesno", core: false, tag: "Yes/No (Have you... — Bẫy sai đại từ)", cueKey: "yesno",
     firstWords: "Have you spoken...",
     question: "Have you spoken with Mr. Kim about the new lease?",
     questionVi: "Bạn đã nói chuyện với ông Kim về hợp đồng thuê mới chưa?",
@@ -787,7 +1160,7 @@ const PART2_QUESTIONS = [
     tip: "Bẫy siêu hiểm ở câu A: Có 'Yes' rất thơm nhưng sai giới tính đại từ ('Mr. Kim' ≠ 'she')! Luôn soi đại từ he/she!"
   },
   {
-    id: "p2_48", group: "p2_yesno", core: false, tag: "Phủ định + Hỏi ngược xác nhận", cueKey: "yesno",
+    id: "p2_75", group: "p2_yesno", core: false, tag: "Phủ định + Hỏi ngược xác nhận", cueKey: "yesno",
     firstWords: "Aren't we supposed...",
     question: "Aren't we supposed to submit the quarterly report today?",
     questionVi: "Chẳng phải hôm nay chúng ta phải nộp báo cáo quý sao?",
@@ -799,23 +1172,74 @@ const PART2_QUESTIONS = [
     answer: "A",
     tip: "Khi thấy câu đáp hỏi ngược lại kiểu 'Didn't you get my memo / email?' → tỷ lệ đúng cực cao (75–80%)!"
   },
-
-  // ==================== NHÓM 5: CÂU TRẦN THUẬT & ĐỀ NGHỊ (12 CÂU) ====================
+  // ==================== NHÓM 5: ĐỀ NGHỊ, YÊU CẦU & TRẦN THUẬT NGẮN (12 LÕI + 3 MỞ RỘNG) ====================
   {
-    id: "p2_49", group: "p2_stmt", core: true, tag: "Đề nghị (We should...)", cueKey: "stmt",
-    firstWords: "We should reorganize...",
-    question: "We should reorganize the children's section this week.",
-    questionVi: "Chúng ta nên sắp xếp lại khu vực sách thiếu nhi trong tuần này.",
+    id: "p2_76", source: "C1-T3Q20", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we — Bẫy Because)", cueKey: "stmt",
+    firstWords: "Why don't we share...",
+    question: "Why don't we share a taxi to the trade show instead of waiting for the shuttle?",
+    questionVi: "Tại sao chúng ta không đi chung taxi đến hội chợ thương mại thay vì chờ xe đưa đón?",
     options: [
-      { key: "A", text: "No, put them on the bottom shelf.", vi: "Không, đặt chúng lên kệ dưới cùng đi.", trapTag: "🚫 Phản hồi lạc quẻ (người kia chưa hỏi đặt ở đâu)" },
-      { key: "B", text: "The picture books just came in.", vi: "Sách tranh vừa mới về.", trapTag: "🚫 Đánh lạc hướng bằng từ liên quan 'children's section ↔ picture books'" },
-      { key: "C", text: "I was actually going to suggest the same thing.", vi: "Thực ra tôi cũng định đề xuất điều y hệt.", trapTag: "✅ Chuẩn câu đề nghị: bày tỏ sự đồng tình!" }
+      { key: "A", text: "Because it needs a new chair.", vi: "Vì nó cần một chiếc ghế mới.", trapTag: "🚫 BẪY KÉP KINH ĐIỂN: 'Why don't we' là lời gợi ý (KHÔNG trả lời 'Because') + bẫy âm 'share ↔ chair'!" },
+      { key: "B", text: "It's just past the main station.", vi: "Nó ngay sau ga chính.", trapTag: "🚫 Nhầm từ hỏi: trả lời địa điểm (Where)" },
+      { key: "C", text: "That works for me.", vi: "Điều đó ổn với tôi.", trapTag: "✅ Chuẩn lời gợi ý: đồng ý ngay ('That works for me')!" }
     ],
     answer: "C",
-    tip: "Nghe 'We should... / Let's... / Why don't we...' → săn câu đồng tình ('I was going to suggest the same thing / Good idea')."
+    tip: "NHỚ KỸ: 'Why don't we...' = Lời gợi ý, KHÔNG phải hỏi lý do! Gạch A ('Because' + 'share ↔ chair'), chốt ngay 'That works for me'!"
   },
   {
-    id: "p2_50", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố — Giải pháp)", cueKey: "stmt",
+    id: "p2_77", source: "C1-T8Q21", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we... — Bẫy Because & Đồng âm)", cueKey: "stmt",
+    firstWords: "Why don't we haul...",
+    question: "Why don't we haul the kayaks up before the tide comes in?",
+    questionVi: "Sao chúng ta không kéo mấy chiếc thuyền kayak lên trước khi thủy triều dâng?",
+    options: [
+      { key: "A", text: "The hall is being repainted this week.", vi: "Hội trường đang được sơn lại trong tuần này.", trapTag: "🚫 Bẫy đồng âm 100%: 'haul' (kéo lên) ↔ 'hall' (hội trường)" },
+      { key: "B", text: "Actually, I've already started on that.", vi: "Thực ra, tôi đã bắt đầu làm việc đó rồi.", trapTag: "✅ Chuẩn 100%: Phản hồi lời gợi ý bằng mẫu câu quen thuộc 'Actually, I've already...'" },
+      { key: "C", text: "Because the tide's higher than usual.", vi: "Vì thủy triều cao hơn bình thường.", trapTag: "🚫 Bẫy kinh điển: 'Why don't we' là GỢI Ý (không phải hỏi lý do) → gạch ngay 'Because' + lặp từ 'tide'" }
+    ],
+    answer: "B",
+    tip: "Cực quan trọng: 'Why don't we...' là GỢI Ý, thấy 'Because' (C) là gạch ngay! Loại thêm A (đồng âm haul ↔ hall) → chốt B."
+  },
+  {
+    id: "p2_78", source: "C1-T10Q23", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we — Đồng ý 'Sure')", cueKey: "stmt",
+    firstWords: "Why don't we...",
+    question: "Why don't we pack up the leftover produce early today?",
+    questionVi: "Sao hôm nay chúng ta không dọn gói nông sản còn lại sớm nhỉ?",
+    options: [
+      { key: "A", text: "Sure, as long as we've helped the last customer.", vi: "Được thôi, miễn là chúng ta đã phục vụ xong vị khách cuối cùng.", trapTag: "✅ Chuẩn 100%: 'Why don't we...' là lời gợi ý nên đồng ý bằng 'Sure, ...' là ĐÚNG!" },
+      { key: "B", text: "About five baskets of apples are left.", vi: "Còn lại khoảng năm giỏ táo.", trapTag: "🚫 Bẫy lặp gốc từ 'leftover ↔ left' + trả lời số lượng (How many)" },
+      { key: "C", text: "The tomatoes and lettuce sitting over by the front table.", vi: "Cà chua và rau xà lách để ở bên bàn phía trước.", trapTag: "🚫 Bẫy ngữ cảnh 'produce' (nông sản) ↔ 'tomatoes and lettuce' + trả lời nơi chốn" }
+    ],
+    answer: "A",
+    tip: "CỰC QUAN TRỌNG: 'Why don't we...' là LỜI GỢI Ý (KHÔNG gạch 'Sure' như câu Why thường!). Loại B (lặp 'left') & C → chốt A."
+  },
+  {
+    id: "p2_79", source: "C1-T1Q13", group: "p2_stmt", core: true, tag: "Yêu cầu (Please... — Bẫy gần âm)", cueKey: "stmt",
+    firstWords: "Please water the...",
+    question: "Please water the plants before you leave for the weekend.",
+    questionVi: "Nhớ tưới cây trước khi bạn nghỉ cuối tuần nhé.",
+    options: [
+      { key: "A", text: "My plans have changed.", vi: "Kế hoạch của tôi đã thay đổi.", trapTag: "🚫 Bẫy gần âm kinh điển: 'plants (cây cối) ↔ plans (kế hoạch)'!" },
+      { key: "B", text: "Sure, I'll take care of them.", vi: "Chắc chắn rồi, tôi sẽ lo việc đó.", trapTag: "✅ Chuẩn lời yêu cầu 'Please...': đồng ý ngay ('Sure, I'll take care of them')" },
+      { key: "C", text: "It's a brand-new leaf design.", vi: "Đó là một thiết kế hình chiếc lá hoàn toàn mới.", trapTag: "🚫 Bẫy gần âm kép: 'leave (rời đi) ↔ leaf (chiếc lá)' + liên tưởng 'plants'" }
+    ],
+    answer: "B",
+    tip: "Nghe 'Please...' (lời nhờ vả) → săn ngay 'Sure / No problem / I'll take care of...'. Gạch A ('plants/plans') và C ('leave/leaf')!"
+  },
+  {
+    id: "p2_80", source: "C1-T7Q16", group: "p2_stmt", core: true, tag: "Yêu cầu (Please... — Nhận lời)", cueKey: "stmt",
+    firstWords: "Please stock the...",
+    question: "Please stock the refrigerator with fresh ingredients before the evening service starts.",
+    questionVi: "Vui lòng xếp đầy nguyên liệu tươi vào tủ mát trước khi ca phục vụ buổi tối bắt đầu.",
+    options: [
+      { key: "A", text: "Right behind the prep counter, near the sink.", vi: "Ngay sau quầy sơ chế, gần bồn rửa.", trapTag: "🚫 Nhầm sang vị trí (Where), không phản hồi lời nhờ vả" },
+      { key: "B", text: "I'll take care of that as soon as I've finished this order.", vi: "Tôi sẽ lo việc đó ngay sau khi làm xong đơn này.", trapTag: "✅ Chuẩn câu yêu cầu 'Please...': đồng ý làm ('I'll take care of that')" },
+      { key: "C", text: "No, the soup came out a little cold.", vi: "Không, món súp hơi bị nguội.", trapTag: "🚫 Bẫy ngữ cảnh nhà bếp (soup/cold) + 'No' lạc đề" }
+    ],
+    answer: "B",
+    tip: "Nghe 'Please + V' (nhờ làm việc) → săn ngay mẫu nhận lời kinh điển 'I'll take care of that...' hoặc 'Sure / Right away'."
+  },
+  {
+    id: "p2_81", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố — Giải pháp)", cueKey: "stmt",
     firstWords: "The self-checkout machine...",
     question: "The self-checkout machine is jammed again.",
     questionVi: "Máy thanh toán tự động lại bị kẹt nữa rồi.",
@@ -828,98 +1252,7 @@ const PART2_QUESTIONS = [
     tip: "Câu trần thuật báo hỏng/kẹt → gạch ngay A (lặp 'jammed'), chọn câu đưa ra giải pháp ('find a technician')."
   },
   {
-    id: "p2_51", group: "p2_stmt", core: true, tag: "Trần thuật (Than phiền — Giải pháp)", cueKey: "stmt",
-    firstWords: "I don't think we'll...",
-    question: "I don't think we'll have time to change before our dinner reservation.",
-    questionVi: "Tôi không nghĩ chúng ta kịp thay đồ trước giờ đặt bàn ăn tối đâu.",
-    options: [
-      { key: "A", text: "Yes, I've already got change from the front desk.", vi: "Vâng, tôi đã đổi tiền lẻ ở lễ tân rồi.", trapTag: "🚫 Bẫy đa nghĩa kinh điển: 'change (thay đồ) ↔ change (tiền lẻ)'!" },
-      { key: "B", text: "Your room key is ready at the front desk.", vi: "Chìa khóa phòng của bạn sẵn sàng ở lễ tân.", trapTag: "🚫 Câu bối cảnh khách sạn lạc đề" },
-      { key: "C", text: "There's a restroom with mirrors just past the elevators.", vi: "Có nhà vệ sinh có gương ngay sau thang máy đấy.", trapTag: "✅ Đưa ra giải pháp thực tế: chỗ thay đồ nhanh ngay gần đó!" }
-    ],
-    answer: "C",
-    tip: "Gạch ngay A vì bẫy đa nghĩa 'change' (thay đồ ≠ tiền lẻ). Thấy câu trần thuật kêu khó khăn → chọn giải pháp!"
-  },
-  {
-    id: "p2_52", group: "p2_stmt", core: true, tag: "Trần thuật (Đa nghĩa 'floor')", cueKey: "stmt",
-    firstWords: "I liked the old...",
-    question: "I liked the old floor plan much better.",
-    questionVi: "Tôi thích bố trí mặt bằng cũ hơn nhiều.",
-    options: [
-      { key: "A", text: "The new one gets much more natural light.", vi: "Bố trí mới đón được nhiều ánh sáng tự nhiên hơn hẳn.", trapTag: "✅ Phản biện nhẹ đúng chủ đề ('old ↔ new one')" },
-      { key: "B", text: "My chair is right next to the window.", vi: "Ghế của tôi ngay cạnh cửa sổ.", trapTag: "🚫 Nói vị trí chỗ ngồi cá nhân, không phản hồi ý kiến mặt bằng" },
-      { key: "C", text: "Actually, I rarely come up to this floor.", vi: "Thực ra tôi hiếm khi lên tầng này.", trapTag: "🚫 Bẫy đa nghĩa: 'floor plan (mặt bằng) ↔ this floor (tầng lầu)'!" }
-    ],
-    answer: "A",
-    tip: "Thấy từ đối lập 'old ↔ new one' là tín hiệu cực tốt; gạch ngay C vì bẫy đa nghĩa 'floor'!"
-  },
-  {
-    id: "p2_53", group: "p2_stmt", core: false, tag: "Trần thuật (Đa nghĩa 'panel')", cueKey: "stmt",
-    firstWords: "The rooftop solar...",
-    question: "The rooftop solar panels are almost fully installed.",
-    questionVi: "Các tấm pin mặt trời trên mái nhà gần như đã lắp đặt xong hết rồi.",
-    options: [
-      { key: "A", text: "The panel meets again on Thursday morning.", vi: "Hội đồng sẽ họp lại vào sáng thứ Năm.", trapTag: "🚫 Bẫy đa nghĩa kinh điển: 'solar panel (tấm pin) ↔ panel (hội đồng)'!" },
-      { key: "B", text: "You'd better check with the electrician.", vi: "Bạn nên hỏi lại thợ điện đi.", trapTag: "🚫 Bẫy 'câu vạn năng giả' khi câu hỏi chỉ đang báo tin vui, không hỏi thông tin" },
-      { key: "C", text: "We won't be paying nearly as much for power.", vi: "Chúng ta sẽ đỡ tốn tiền điện đi nhiều lắm.", trapTag: "✅ Nhận xét hệ quả tích cực trực tiếp của pin mặt trời (tiết kiệm điện)!" }
-    ],
-    answer: "C",
-    tip: "Gạch ngay A vì đa nghĩa 'panel' (tấm pin ≠ hội đồng). Pin mặt trời → tiết kiệm tiền điện ('power')!"
-  },
-  {
-    id: "p2_54", group: "p2_stmt", core: true, tag: "Trần thuật (Thông báo tuyển dụng)", cueKey: "stmt",
-    firstWords: "We're hiring a...",
-    question: "We're hiring a few more line cooks for the summer.",
-    questionVi: "Chúng tôi đang tuyển thêm vài đầu bếp cho mùa hè.",
-    options: [
-      { key: "A", text: "My cousin's been looking for kitchen work.", vi: "Anh họ tôi đang tìm việc trong bếp đấy.", trapTag: "✅ Phản hồi liên hệ thực tế: 'line cooks' ↔ 'kitchen work'" },
-      { key: "B", text: "The stew's been simmering since noon.", vi: "Món hầm đã ninh liu riu từ trưa.", trapTag: "🚫 Đánh lạc hướng bằng từ liên quan nấu ăn" },
-      { key: "C", text: "They hired a new dishwasher last month.", vi: "Họ đã thuê người rửa bát mới tháng trước.", trapTag: "🚫 Bẫy lặp từ 'hiring ↔ hired' + lệch thì quá khứ" }
-    ],
-    answer: "A",
-    tip: "Gạch C ngay vì lặp từ 'hiring ↔ hired'. Câu A dùng từ cùng trường nghĩa rất tự nhiên ('cooks ↔ kitchen work')."
-  },
-  {
-    id: "p2_55", group: "p2_stmt", core: true, tag: "Trần thuật (Đồng nghiệp nghỉ việc)", cueKey: "stmt",
-    firstWords: "Our copy editor...",
-    question: "Our copy editor is leaving for another publisher next month.",
-    questionVi: "Biên tập viên bản thảo của chúng tôi sẽ chuyển sang nhà xuất bản khác vào tháng tới.",
-    options: [
-      { key: "A", text: "We can push the deadline back.", vi: "Chúng ta có thể lùi hạn chót lại.", trapTag: "🚫 Lạc đề (chưa ai nói về trễ deadline)" },
-      { key: "B", text: "A permanent position, I believe.", vi: "Một vị trí cố định, tôi tin vậy.", trapTag: "🚫 Lạc đề sang câu hỏi về loại hợp đồng" },
-      { key: "C", text: "He'll be hard to replace.", vi: "Anh ấy sẽ khó mà thay thế được đấy.", trapTag: "✅ Nhận xét cảm xúc cực tự nhiên khi nghe tin đồng nghiệp giỏi sắp nghỉ!" }
-    ],
-    answer: "C",
-    tip: "Tin đồng nghiệp nghỉ việc / thăng chức → đáp án rất hay là nhận xét cảm xúc ('He'll be hard to replace / She deserves it')."
-  },
-  {
-    id: "p2_56", group: "p2_stmt", core: false, tag: "Trần thuật (Lặp từ 'applications')", cueKey: "stmt",
-    firstWords: "We've gotten a...",
-    question: "We've gotten a lot of applications for the summer program this year.",
-    questionVi: "Năm nay chúng ta nhận được rất nhiều đơn đăng ký cho chương trình mùa hè.",
-    options: [
-      { key: "A", text: "The deadline is posted on our website.", vi: "Hạn chót được đăng trên trang web.", trapTag: "🚫 Câu thông báo hạn chót không ăn khớp lời than nhiều đơn" },
-      { key: "B", text: "I know—scheduling the placement interviews will take weeks.", vi: "Tôi biết — xếp lịch phỏng vấn xếp chỗ chắc mất cả mấy tuần.", trapTag: "✅ Đồng tình ('I know') + nêu hệ quả trực tiếp của việc nhiều đơn!" },
-      { key: "C", text: "Applicants can pay the fee online.", vi: "Ứng viên có thể đóng phí trực tuyến.", trapTag: "🚫 Bẫy cùng gốc từ 'applications ↔ Applicants'" }
-    ],
-    answer: "B",
-    tip: "Gạch C vì lặp gốc 'applications ↔ Applicants'. Cụm mở đầu 'I know—...' cực kỳ đặc trưng của câu trần thuật!"
-  },
-  {
-    id: "p2_57", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we...)", cueKey: "stmt",
-    firstWords: "Why don't we...",
-    question: "Why don't we take a short break before finishing the presentation?",
-    questionVi: "Sao chúng ta không nghỉ giải lao một chút trước khi hoàn thiện bài thuyết trình nhỉ?",
-    options: [
-      { key: "A", text: "Because the projector broke.", vi: "Bởi vì máy chiếu bị hỏng.", trapTag: "🚫 BẪY KINH ĐIỂN: 'Why don't we...' là GỢI Ý (không phải hỏi lý do 'Because') + bẫy 'break ↔ broke'!" },
-      { key: "B", text: "Good idea—I could use some coffee.", vi: "Ý hay đấy — tôi cũng cần chút cà phê.", trapTag: "✅ Chuẩn lời gợi ý: đồng ý ('Good idea')" },
-      { key: "C", text: "In Conference Room B.", vi: "Ở phòng họp B.", trapTag: "🚫 Trả lời địa điểm (Where)" }
-    ],
-    answer: "B",
-    tip: "BẪY QUỐC DÂN: 'Why don't we / Why don't you...' = Lời gợi ý → CẤM chọn 'Because...'! Chọn 'Good idea / Sounds great'."
-  },
-  {
-    id: "p2_58", group: "p2_stmt", core: true, tag: "Trần thuật (Bẫy đồng âm 'file/flight')", cueKey: "stmt",
+    id: "p2_82", group: "p2_stmt", core: true, tag: "Trần thuật (Bẫy gần âm 'file/flight')", cueKey: "stmt",
     firstWords: "I can't seem to...",
     question: "I can't seem to find the client's tax file anywhere.",
     questionVi: "Tôi tìm mãi không thấy hồ sơ thuế của khách hàng đâu cả.",
@@ -932,7 +1265,85 @@ const PART2_QUESTIONS = [
     tip: "Gạch sạch bẫy âm 'file ↔ flight' và 'tax ↔ taxi' → chốt ngay câu hỏi gợi ý giải pháp B!"
   },
   {
-    id: "p2_59", group: "p2_stmt", core: false, tag: "Trần thuật (Bẫy đa nghĩa 'book')", cueKey: "stmt",
+    id: "p2_83", source: "C1-T2Q21", group: "p2_stmt", core: true, tag: "Trần thuật (Bẫy gốc từ kép)", cueKey: "stmt",
+    firstWords: "The Oakmont Gallery moved...",
+    question: "The Oakmont Gallery moved their exhibit opening up to Thursday.",
+    questionVi: "Phòng trưng bày Oakmont đã dời lịch khai mạc triển lãm lên thứ Năm.",
+    options: [
+      { key: "A", text: "Okay, I'll let the framers know.", vi: "Được rồi, tôi sẽ báo cho thợ đóng khung biết.", trapTag: "✅ Phản hồi thực tế khi nghe tin đổi lịch triển lãm ('Okay, I'll let... know')" },
+      { key: "B", text: "The bottle opener is in the drawer.", vi: "Cái mở nắp chai ở trong ngăn kéo.", trapTag: "🚫 Bẫy cùng gốc/gần âm kinh điển: 'opening (khai mạc) ↔ opener (cái mở nắp)'!" },
+      { key: "C", text: "No, the movers haven't arrived yet.", vi: "Không, đội chuyển đồ vẫn chưa tới.", trapTag: "🚫 Bẫy cùng gốc/đa nghĩa: 'moved (dời lịch) ↔ movers (đội chuyển nhà)'!" }
+    ],
+    answer: "A",
+    tip: "Câu trần thuật không cần dịch hết vẫn ăn điểm: gạch B ('opening ↔ opener') và C ('moved ↔ movers') → chốt chắc A!"
+  },
+  {
+    id: "p2_84", source: "C1-T2Q22", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố → Giải pháp)", cueKey: "stmt",
+    firstWords: "One of the reading lamps...",
+    question: "One of the reading lamps at the corner study table keeps flickering.",
+    questionVi: "Một chiếc đèn đọc sách ở bàn học góc cứ nhấp nháy mãi.",
+    options: [
+      { key: "A", text: "I'll grab a replacement bulb from the closet.", vi: "Để tôi lấy bóng đèn thay thế trong tủ ra.", trapTag: "✅ Chuẩn trần thuật báo hỏng: đưa giải pháp ngay ('lamps ↔ replacement bulb')" },
+      { key: "B", text: "The quicker way in is past the front desk.", vi: "Đường vào nhanh hơn là đi qua quầy lễ tân.", trapTag: "🚫 Bẫy gần âm: 'flickering (nhấp nháy) ↔ quicker (nhanh hơn)'!" },
+      { key: "C", text: "Your library card's just been renewed.", vi: "Thẻ thư viện của bạn vừa được gia hạn.", trapTag: "🚫 Bẫy bối cảnh thư viện (reading/study ↔ library card), lạc đề" }
+    ],
+    answer: "A",
+    tip: "Nghe câu trần thuật báo đồ bị hỏng ('lamps flickering') → chọn ngay câu xử lý sự cố ('replacement bulb'). Gạch B vì gần âm 'flickering ↔ quicker'!"
+  },
+  {
+    id: "p2_85", group: "p2_stmt", core: true, tag: "Trần thuật (Than phiền — Giải pháp)", cueKey: "stmt",
+    firstWords: "I don't think we'll...",
+    question: "I don't think we'll have time to change before our dinner reservation.",
+    questionVi: "Tôi không nghĩ chúng ta kịp thay đồ trước giờ đặt bàn ăn tối đâu.",
+    options: [
+      { key: "A", text: "Yes, I've already got change from the front desk.", vi: "Vâng, tôi đã đổi tiền lẻ ở lễ tân rồi.", trapTag: "🚫 Bẫy đa nghĩa kinh điển: 'change (thay đồ) ↔ change (tiền lẻ)'!" },
+      { key: "B", text: "Your room key is ready at the front desk.", vi: "Chìa khóa phòng của bạn sẵn sàng ở lễ tân.", trapTag: "🚫 Câu bối cảnh khách sạn lạc đề" },
+      { key: "C", text: "There's a restroom with mirrors just past the elevators.", vi: "Có nhà vệ sinh có gương ngay sau thang máy đấy.", trapTag: "✅ Đưa ra giải pháp thực tế: chỗ thay đồ nhanh ngay gần đó!" }
+    ],
+    answer: "C",
+    tip: "Gạch ngay A vì bẫy đa nghĩa 'change' (thay đồ ≠ tiền lẻ). Thấy câu trần thuật kêu khó khăn → chọn giải pháp!"
+  },
+  {
+    id: "p2_86", source: "C1-T10Q28", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố → Giải pháp)", cueKey: "stmt",
+    firstWords: "Ms. Dalton can't...",
+    question: "Ms. Dalton can't work the afternoon shift today.",
+    questionVi: "Hôm nay bà Dalton không thể làm ca chiều được.",
+    options: [
+      { key: "A", text: "Just past the reception desk.", vi: "Ngay sau quầy lễ tân.", trapTag: "🚫 Nhầm sang chỉ đường/nơi chốn (Where)" },
+      { key: "B", text: "Oh, then I'll cover her patients.", vi: "Ồ, vậy thì tôi sẽ phụ trách bệnh nhân của bà ấy.", trapTag: "✅ Chuẩn Trần thuật báo sự cố: đưa giải pháp làm thay ngay ('Oh, then I'll cover...')" },
+      { key: "C", text: "Actually, I parked out front today.", vi: "Thực ra, hôm nay tôi đỗ xe ở phía trước.", trapTag: "🚫 Bẫy lặp từ 'today' + lạc đề sang chỗ đỗ xe" }
+    ],
+    answer: "B",
+    tip: "Câu Trần thuật báo ai đó không làm được ('can't work') → săn ngay câu nhận làm thay/giải pháp ('Oh, then I'll cover...'). Loại C vì lặp 'today'!"
+  },
+  {
+    id: "p2_87", group: "p2_stmt", core: true, tag: "Đề nghị (We should...)", cueKey: "stmt",
+    firstWords: "We should reorganize...",
+    question: "We should reorganize the children's section this week.",
+    questionVi: "Chúng ta nên sắp xếp lại khu vực sách thiếu nhi trong tuần này.",
+    options: [
+      { key: "A", text: "No, put them on the bottom shelf.", vi: "Không, đặt chúng lên kệ dưới cùng đi.", trapTag: "🚫 Phản hồi lạc quẻ (người kia chưa hỏi đặt ở đâu)" },
+      { key: "B", text: "The picture books just came in.", vi: "Sách tranh vừa mới về.", trapTag: "🚫 Đánh lạc hướng bằng từ liên quan 'children's section ↔ picture books'" },
+      { key: "C", text: "I was actually going to suggest the same thing.", vi: "Thực ra tôi cũng định đề xuất điều y hệt.", trapTag: "✅ Chuẩn câu đề nghị: bày tỏ sự đồng tình!" }
+    ],
+    answer: "C",
+    tip: "Nghe 'We should... / Let's... / Why don't we...' → săn câu đồng tình ('I was going to suggest the same thing / Good idea')."
+  },
+  {
+    id: "p2_88", group: "p2_stmt", core: false, tag: "Trần thuật (Đa nghĩa 'panel')", cueKey: "stmt",
+    firstWords: "The rooftop solar...",
+    question: "The rooftop solar panels are almost fully installed.",
+    questionVi: "Các tấm pin mặt trời trên mái nhà gần như đã lắp đặt xong hết rồi.",
+    options: [
+      { key: "A", text: "The panel meets again on Thursday morning.", vi: "Hội đồng sẽ họp lại vào sáng thứ Năm.", trapTag: "🚫 Bẫy đa nghĩa kinh điển: 'solar panel (tấm pin) ↔ panel (hội đồng)'!" },
+      { key: "B", text: "You'd better check with the electrician.", vi: "Bạn nên hỏi lại thợ điện đi.", trapTag: "🚫 Bẫy 'câu vạn năng giả' khi câu hỏi chỉ đang báo tin vui, không hỏi thông tin" },
+      { key: "C", text: "We won't be paying nearly as much for power.", vi: "Chúng ta sẽ đỡ tốn tiền điện đi nhiều lắm.", trapTag: "✅ Nhận xét hệ quả tích cực trực tiếp của pin mặt trời (tiết kiệm điện)!" }
+    ],
+    answer: "C",
+    tip: "Gạch ngay A vì đa nghĩa 'panel' (tấm pin ≠ hội đồng). Pin mặt trời → tiết kiệm tiền điện ('power')!"
+  },
+  {
+    id: "p2_89", group: "p2_stmt", core: false, tag: "Trần thuật (Bẫy đa nghĩa 'book')", cueKey: "stmt",
     firstWords: "I need to book...",
     question: "I need to book a flight to Chicago for next Wednesday.",
     questionVi: "Tôi cần đặt vé máy bay đi Chicago vào thứ Tư tới.",
@@ -945,7 +1356,7 @@ const PART2_QUESTIONS = [
     tip: "Gạch ngay A (đa nghĩa 'book') và C (lặp 'Chicago'). Câu đề nghị giúp đỡ ('Let me...') rất hay là đáp án đúng!"
   },
   {
-    id: "p2_60", group: "p2_stmt", core: false, tag: "Trần thuật (Bẫy đồng âm 'work/walk')", cueKey: "stmt",
+    id: "p2_90", group: "p2_stmt", core: false, tag: "Trần thuật (Bẫy gần âm 'work/walk')", cueKey: "stmt",
     firstWords: "The air conditioning...",
     question: "The air conditioning in my office stopped working this morning.",
     questionVi: "Điều hòa trong văn phòng tôi ngừng chạy sáng nay rồi.",
