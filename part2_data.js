@@ -1,5 +1,5 @@
 // Dữ liệu Luyện nghe & Cẩm nang TOEIC Part 2 (Mục tiêu 450+ — Chuẩn format ETS)
-// Gồm: 4 quy tắc sống còn, 5 nhóm công thức, 20 câu trả lời vạn năng & keyword bắt âm, Bẫy đa nghĩa & gần âm (tham khảo), và 90 câu hỏi-đáp A/B/C tinh tuyển từ 10 đề Study4 & ETS (73 Lõi 450+ thuần mẹo / 17 Mở rộng 550+).
+// Gồm: 4 quy tắc sống còn, 5 nhóm công thức, 20 câu trả lời vạn năng & keyword bắt âm, Bẫy đa nghĩa & gần âm (tham khảo), và 90 câu hỏi-đáp A/B/C tinh tuyển từ 10 đề Study4 & ETS (62 Lõi 450+ thuần mẹo / 28 Mở rộng 550+).
 
 const PART2_RULES = [
   {
@@ -199,10 +199,10 @@ const PART2_SIMILAR_SOUNDS = [
   { words: "cone ↔ phone", speak: "cone, phone", vi: "ốc quế ↔ điện thoại" }
 ];
 
-// 90 câu luyện nghe Part 2 tinh tuyển từ 10 đề Study4 Collection 1 & chuẩn ETS (73 Lõi 450+ thuần mẹo / 17 Mở rộng 550+)
+// 90 câu luyện nghe Part 2 tinh tuyển từ 10 đề Study4 Collection 1 & chuẩn ETS (62 Lõi 450+ thuần mẹo / 28 Mở rộng 550+)
 // cueKey dùng cho Mode "Phản xạ 2 chữ đầu": 'wh_place' | 'wh_time' | 'wh_person' | 'wh_reason' | 'wh_how_info' | 'choice' | 'yesno' | 'stmt'
 const PART2_QUESTIONS = [
-  // ==================== NHÓM 1: WH- CƠ BẢN (24 LÕI + 2 MỞ RỘNG) ====================
+  // ==================== NHÓM 1: WH- CƠ BẢN (21 LÕI + 5 MỞ RỘNG) ====================
   {
     id: "p2_1", group: "p2_wh", core: true, tag: "Where (Ở đâu)", cueKey: "wh_place",
     firstWords: "Where do we leave...",
@@ -334,7 +334,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'When' → gạch C ('Yes' + lặp 'renewed') và gạch B (địa điểm + lặp 'parking') → chốt ngay câu Vạn năng A ('...would know that')!"
   },
   {
-    id: "p2_11", source: "C1-T5Q7", group: "p2_wh", core: true, tag: "Who (Tổ chức / Xưởng — Bẫy đồng âm)", cueKey: "wh_person",
+    id: "p2_11", source: "C1-T5Q7", group: "p2_wh", core: false, tag: "Who 550+ (Tổ chức / Xưởng — Bẫy đồng âm)", cueKey: "wh_person",
     firstWords: "Who made this...",
     question: "Who made this dining table?",
     questionVi: "Ai đã đóng chiếc bàn ăn này vậy?",
@@ -438,7 +438,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'Why' → săn ngay 'Because...'. Đừng để dính bẫy âm thanh 'computer ↔ commuter' ở A và nơi chốn ở C!"
   },
   {
-    id: "p2_19", source: "C1-T8Q18", group: "p2_wh", core: true, tag: "What (Cái gì — Bẫy Yes + Gần âm)", cueKey: "wh_how_info",
+    id: "p2_19", source: "C1-T8Q18", group: "p2_wh", core: false, tag: "What 550+ (Cái gì — Bẫy Yes + Gần âm)", cueKey: "wh_how_info",
     firstWords: "What flavor would you...",
     question: "What flavor would you like me to add to your drink?",
     questionVi: "Bạn muốn tôi thêm hương vị gì vào đồ uống của bạn?",
@@ -503,7 +503,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'Which main dish' → gạch ngay A ('Yes') và gạch C (thời gian/When) → chốt B ('go with the grilled chicken')."
   },
   {
-    id: "p2_24", source: "C1-T9Q9", group: "p2_wh", core: true, tag: "Which (Sân ga nào — Bẫy train/training)", cueKey: "wh_how_info",
+    id: "p2_24", source: "C1-T9Q9", group: "p2_wh", core: false, tag: "Which 550+ (Sân ga nào — Bẫy train/training)", cueKey: "wh_how_info",
     firstWords: "Which platform does...",
     question: "Which platform does the Bayford train leave from?",
     questionVi: "Chuyến tàu đi Bayford xuất phát từ sân ga nào?",
@@ -541,7 +541,7 @@ const PART2_QUESTIONS = [
     answer: "B",
     tip: "Hỏi 'Who' mà không thấy tên người → gạch A ('No') và C (lặp 'report'), chốt ngay câu Vạn năng chỉ ra 'schedule board'!"
   },
-  // ==================== NHÓM 2: BIẾN THỂ HOW (16 LÕI) ====================
+  // ==================== NHÓM 2: BIẾN THỂ HOW (14 LÕI + 2 MỞ RỘNG) ====================
   {
     id: "p2_27", source: "C1-T1Q7", group: "p2_how", core: true, tag: "How (Cách thức)", cueKey: "wh_how_info",
     firstWords: "How will the crew...",
@@ -582,7 +582,7 @@ const PART2_QUESTIONS = [
     tip: "Loại B trong 1 giây vì có 'Yes', loại A vì 'To visit...' là câu trả lời cho Why → chốt ngay C!"
   },
   {
-    id: "p2_30", source: "C1-T4Q14", group: "p2_how", core: true, tag: "How do I... (Loại trừ siêu tốc)", cueKey: "wh_how_info",
+    id: "p2_30", source: "C1-T4Q14", group: "p2_how", core: false, tag: "How do I... 550+ (Gián tiếp)", cueKey: "wh_how_info",
     firstWords: "How do I get...",
     question: "How do I get the wash cycle to start?",
     questionVi: "Làm thế nào để khởi động chu trình giặt?",
@@ -725,7 +725,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'How do you like...' → săn câu khen/chê ('delicious'). Gạch A trong 1 giây vì 'Of course' vừa vi phạm luật Wh- vừa lặp âm 'course'!"
   },
   {
-    id: "p2_41", group: "p2_how", core: true, tag: "How come (= Why)", cueKey: "wh_reason",
+    id: "p2_41", group: "p2_how", core: false, tag: "How come 550+ (= Why)", cueKey: "wh_reason",
     firstWords: "How come the...",
     question: "How come the conference room lights are still on?",
     questionVi: "Sao đèn trong phòng họp vẫn còn bật thế?",
@@ -750,7 +750,7 @@ const PART2_QUESTIONS = [
     answer: "A",
     tip: "'How about / What about' là lời gợi ý → săn câu đồng ý ('Sounds great / Good idea') hoặc từ chối kèm lý do."
   },
-  // ==================== NHÓM 3: CÂU HỎI LỰA CHỌN A OR B (10 LÕI + 2 MỞ RỘNG) ====================
+  // ==================== NHÓM 3: CÂU HỎI LỰA CHỌN A OR B (8 LÕI + 4 MỞ RỘNG) ====================
   {
     id: "p2_43", source: "C1-T6Q10", group: "p2_choice", core: true, tag: "A or B? (Gạch sạch Yes/No)", cueKey: "choice",
     firstWords: "Did you finish ... or are you still...?",
@@ -778,7 +778,7 @@ const PART2_QUESTIONS = [
     tip: "Gặp 'or' + thấy 'It's up to you / I don't mind' → chốt nhanh, gạch ngay A ('No') và B (lặp 'review')."
   },
   {
-    id: "p2_45", group: "p2_choice", core: true, tag: "A or B? (Đồng nghĩa)", cueKey: "choice",
+    id: "p2_45", group: "p2_choice", core: false, tag: "A or B? 550+ (Đồng nghĩa)", cueKey: "choice",
     firstWords: "Should we take the train or drive...?",
     question: "Should we take the train or drive to the regional office?",
     questionVi: "Chúng ta nên đi tàu hỏa hay lái xe đến văn phòng khu vực?",
@@ -843,7 +843,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'A or B?' → gạch 1 giây A (có 'Yes' + gần âm 'lenses ↔ license') và gạch C (giá tiền). Chốt thẳng B!"
   },
   {
-    id: "p2_50", source: "C1-T3Q10", group: "p2_choice", core: true, tag: "A or B? (Đồng nghĩa)", cueKey: "choice",
+    id: "p2_50", source: "C1-T3Q10", group: "p2_choice", core: false, tag: "A or B? 550+ (Đồng nghĩa)", cueKey: "choice",
     firstWords: "Would you like ... one copy ... or ... two?",
     question: "Would you like just one copy of this poster, or shall I make you two?",
     questionVi: "Bạn chỉ muốn một bản của tấm áp phích này thôi, hay tôi làm cho bạn hai bản?",
@@ -907,7 +907,7 @@ const PART2_QUESTIONS = [
     answer: "C",
     tip: "Câu lựa chọn 'or' → gạch ngay B vì bẫy đa nghĩa 'moving' (chuyển nhà ≠ cảm động). Bắt mốc 'the first' là chốt chắc C!"
   },
-  // ==================== NHÓM 4: YES/NO, CÂU HỎI ĐUÔI & PHỦ ĐỊNH (18 LÕI + 3 MỞ RỘNG) ====================
+  // ==================== NHÓM 4: YES/NO, CÂU HỎI ĐUÔI & PHỦ ĐỊNH (14 LÕI + 7 MỞ RỘNG) ====================
   {
     id: "p2_55", source: "C1-T5Q18", group: "p2_yesno", core: true, tag: "Yes/No (Have you — Not yet)", cueKey: "yesno",
     firstWords: "Have you finished...",
@@ -961,7 +961,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'Can I...' → săn 'Sure / Not yet'. Gạch A trong 1 giây vì bẫy đa nghĩa 'restocking (xếp hàng) ↔ stocks (cổ phiếu)'!"
   },
   {
-    id: "p2_59", source: "C1-T8Q14", group: "p2_yesno", core: true, tag: "Yes/No (Do you like... — Bẫy gần âm)", cueKey: "yesno",
+    id: "p2_59", source: "C1-T8Q14", group: "p2_yesno", core: false, tag: "Yes/No 550+ (2 đáp án Yes/No — Bẫy gần âm)", cueKey: "yesno",
     firstWords: "Do you like the...",
     question: "Do you like the new lunch menu in the cafeteria?",
     questionVi: "Bạn có thích thực đơn bữa trưa mới trong căng-tin không?",
@@ -1039,7 +1039,7 @@ const PART2_QUESTIONS = [
     tip: "Bỏ 'not' khỏi 'Isn't...' → hỏi phà có chạy không, chọn thẳng A ('Yes, it leaves at nine'). Gạch ngay B vì bẫy 'ferry ↔ fare'!"
   },
   {
-    id: "p2_65", source: "C1-T7Q25", group: "p2_yesno", core: true, tag: "Phủ định (Isn't... — Bẫy 'glasses/classes')", cueKey: "yesno",
+    id: "p2_65", source: "C1-T7Q25", group: "p2_yesno", core: false, tag: "Phủ định 550+ (2 đáp án Yes/No — Bẫy gần âm)", cueKey: "yesno",
     firstWords: "Isn't Warren the...",
     question: "Isn't Warren the one who fitted my new glasses?",
     questionVi: "Chẳng phải Warren là người đã chỉnh lắp cặp kính mới cho tôi sao?",
@@ -1052,7 +1052,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'Isn't Warren...' → coi như câu hỏi Yes/No bình thường + khớp đại từ 'he' (chốt B). Cẩn thận bẫy gần âm chết người 'glasses ↔ classes' ở C!"
   },
   {
-    id: "p2_66", source: "C1-T2Q25", group: "p2_yesno", core: true, tag: "Phủ định (Wasn't... — Bẫy 'tried/tired')", cueKey: "yesno",
+    id: "p2_66", source: "C1-T2Q25", group: "p2_yesno", core: false, tag: "Phủ định 550+ (Bẫy 'No' + gần âm)", cueKey: "yesno",
     firstWords: "Wasn't the guitar...",
     question: "Wasn't the guitar you tried out last month still for sale?",
     questionVi: "Chẳng phải cây đàn guitar bạn thử tháng trước vẫn còn đang bán sao?",
@@ -1117,7 +1117,7 @@ const PART2_QUESTIONS = [
     tip: "Gặp câu hỏi đuôi phủ định → ưu tiên 'Yes/No' khớp sự thật + thông tin làm rõ ('No, just since this spring'). Gạch A ngay vì bẫy gần âm 'biked ↔ baked'!"
   },
   {
-    id: "p2_71", source: "C1-T2Q18", group: "p2_yesno", core: true, tag: "Do you know... (Câu vạn năng)", cueKey: "yesno",
+    id: "p2_71", source: "C1-T2Q18", group: "p2_yesno", core: false, tag: "Do you know... 550+ (Vạn năng vs Bẫy Yes)", cueKey: "yesno",
     firstWords: "Do you know whether...",
     question: "Do you know whether these cardboard boxes can be recycled here?",
     questionVi: "Bạn có biết những thùng các-tông này có được tái chế ở đây không?",

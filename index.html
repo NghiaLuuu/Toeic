@@ -2910,7 +2910,7 @@
               🎧 Luyện nghe & Phản xạ TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              Mặc định <strong>🔥 Lõi 450+ (73 câu làm thuần bằng mẹo)</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No & lặp từ</strong> • Bắt <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu hết câu!)
+              Mặc định <strong>🔥 Lõi 450+ (62 câu siêu tinh gọn, 100% thuần mẹo)</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No & lặp từ</strong> • Bắt <strong>20 Keyword vạn năng</strong> (KHÔNG loãng, KHÔNG cần nghe hiểu cả câu!)
             </div>
           </div>
 
@@ -2975,7 +2975,7 @@
         <div class="p1-panel" style="gap:10px;">
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (73
+              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (62
                 câu)</button>
               <button type="button" class="p1-pill" id="p2TierAll" onclick="setP2Tier('all')">⭐ Tất cả (90 câu)</button>
               <button type="button" class="p1-pill" id="p2BtnMiniTest" onclick="startP2MiniTest()"
@@ -2997,7 +2997,7 @@
 
         <div class="p1-quiz-card" id="p2PracticeCard">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 73</div>
+            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 62</div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent); font-weight:700;"
                 id="p2AccentBadge">🇺🇸 Giọng Mỹ (US)</span>
@@ -3156,7 +3156,7 @@
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="p1-pill active" id="p2PasCore" onclick="setP2PassiveTier('core')">🔥 Lõi 450+
-                (73 câu)</button>
+                (62 câu)</button>
               <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (90
                 câu)</button>
               <button type="button" class="p1-pill active" id="p2PasOrdRandom" onclick="setP2PassiveOrder('random')"
@@ -3186,9 +3186,14 @@
                 <input type="checkbox" id="chkP2PasUK" checked style="accent-color:var(--accent);" />
                 <span>🔀 Đổi đa giọng ngẫu nhiên (Q & A/B/C khác giọng chuẩn ETS)</span>
               </label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasTrickOnly"
+                title="Chỉ đọc & giải thích đáp án CHẮC CHẮN ĐÚNG và đáp án sai có mẹo LOẠI 1 giây (Yes/No, lặp từ, nhầm từ hỏi) — bỏ qua đáp án lạc đề gây loãng tai">
+                <input type="checkbox" id="chkP2PasTrickOnly" checked onchange="renderPart2PassiveCards()" style="accent-color:var(--accent);" />
+                <span>🎯 Chỉ nghe đáp án chắc chắn ĐÚNG / LOẠI (bỏ câu lạc đề loãng)</span>
+              </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasTraps">
                 <input type="checkbox" id="chkP2PasTraps" checked style="accent-color:var(--accent);" />
-                <span>🚫 Đọc rõ vì sao loại 2 câu sai</span>
+                <span>🚫 Đọc rõ mẹo loại câu sai</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasRepeat">
                 <input type="checkbox" id="chkP2PasRepeat" checked style="accent-color:var(--accent);" />
@@ -7071,11 +7076,16 @@
       }
     }
 
+    function isP2HardTrickWrong(opt) {
+      return /(gạch|yes|no|sure|of course|because|lặp|gần âm|đồng âm|đa nghĩa|cùng gốc|nhầm|how long|how often|how many|how much|thời gian|nơi chốn|vị trí|địa điểm|giờ|tần suất|số lượng|giá tiền|to \+ v)/i.test(String(opt?.trapTag || ''));
+    }
+
     function renderPart2PassiveCards() {
       const grid = document.getElementById('p2PassiveCardsGrid');
       if (!grid) return;
       const list = getP2PassiveList();
       const maskCls = p2PasMask ? 'p1-masked-blur' : '';
+      const trickOnly = document.getElementById('chkP2PasTrickOnly')?.checked;
       grid.innerHTML = list.map((q, idx) => {
         const best = q.options.find(o => o.key === q.answer);
         const tierBadge = (q.core === false)
@@ -7090,7 +7100,7 @@
                 ${tierBadge}
               </div>
               <div class="p1-speak-pair">
-                <button type="button" class="p1-speak-btn" onclick="playP2SinglePodcast('${q.id}')" title="Nghe thử Podcast tự đọc Q → A/B/C → chốt đáp án & giải thích câu này">🎙️ Tự giải</button>
+                <button type="button" class="p1-speak-btn" onclick="playP2SinglePodcast('${q.id}')" title="Nghe thử Podcast tự đọc câu này">🎙️ Tự giải</button>
                 <button type="button" class="p1-speak-btn" onclick="playP2CardQA('${q.id}', 'US')">🇺🇸 US</button>
                 <button type="button" class="p1-speak-btn" onclick="playP2CardQA('${q.id}', 'UK')">🇬🇧 UK</button>
               </div>
@@ -7102,10 +7112,12 @@
             <div style="display:flex; flex-direction:column; gap:6px;">
               ${q.options.map(opt => {
           const isAns = (opt.key === q.answer);
+          const isSkippedFiller = trickOnly && !isAns && !isP2HardTrickWrong(opt);
           return `
-                  <div class="p2-transcript-item ${isAns ? 'is-answer' : ''}" style="padding:8px 10px;">
+                  <div class="p2-transcript-item ${isAns ? 'is-answer' : ''}" style="padding:8px 10px; ${isSkippedFiller ? 'opacity:0.42; border-style:dashed;' : ''}">
                     <div class="p1-example-en ${maskCls}" style="font-size:0.87rem; color:${isAns ? 'var(--correct)' : 'var(--text-main)'};">
-                      <strong>${isAns ? '✅' : '✕'} (${opt.key})</strong> ${escapeHtml(opt.text)}
+                      <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} (${opt.key})</strong> ${escapeHtml(opt.text)}
+                      ${isSkippedFiller ? `<span style="font-size:0.72rem; font-weight:600; color:var(--text-muted); margin-left:6px;">(Bỏ qua khi nghe thụ động — không có mẹo loại)</span>` : ''}
                     </div>
                     <div class="p1-example-vi ${maskCls}" style="font-size:0.8rem;">↳ ${escapeHtml(opt.vi)}</div>
                     <div class="p2-trap-pill ${maskCls}" style="font-size:0.76rem;">${escapeHtml(opt.trapTag)}</div>
@@ -7153,10 +7165,12 @@
       document.getElementById('p2PasStylePodcast')?.classList.toggle('active', style === 'podcast');
       document.getElementById('p2PasStyleQuick')?.classList.toggle('active', style === 'quick');
       const thinkWrap = document.getElementById('p2PasThinkWrap');
+      const lblTrickOnly = document.getElementById('lblP2PasTrickOnly');
       const lblTraps = document.getElementById('lblP2PasTraps');
       const lblRepeat = document.getElementById('lblP2PasRepeat');
       const hint = document.getElementById('p2PasCadenceHint');
       if (thinkWrap) thinkWrap.style.display = (style === 'podcast') ? 'flex' : 'none';
+      if (lblTrickOnly) lblTrickOnly.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (lblTraps) lblTraps.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (lblRepeat) lblRepeat.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (hint) {
@@ -7189,6 +7203,7 @@
     function buildP2PassiveSteps(q, displayNum, styleOverride = p2PasStyle) {
       const best = q.options.find(o => o.key === q.answer);
       const useMultiVoice = document.getElementById('chkP2PasUK')?.checked;
+      const trickOnly = document.getElementById('chkP2PasTrickOnly')?.checked;
       const readTip = document.getElementById('chkP2PasTip')?.checked;
       const readTraps = document.getElementById('chkP2PasTraps')?.checked;
       const repeatBest = document.getElementById('chkP2PasRepeat')?.checked;
@@ -7221,13 +7236,27 @@
       }
 
       // Chế độ Podcast tự giải đề (100% không cần nhìn màn hình!)
+      // Nếu bật trickOnly: CHỈ đọc đáp án CHẮC CHẮN ĐÚNG & đáp án sai có mẹo LOẠI 1 giây (bỏ câu lạc đề gây loãng!)
+      const activeOptions = trickOnly
+        ? q.options.filter(o => o.key === q.answer || isP2HardTrickWrong(o))
+        : q.options;
+
       const steps = [
         { label: `Báo số câu (🇻🇳 Việt)`, text: `Câu số ${displayNum}.`, acc: 'VI', rate: viRate, pause: 450 },
-        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 650 },
-        { label: `Đọc đáp án A (${ansSp.badge})`, text: `A. ${q.options[0].text}`, acc: ansSp, rate: p2Speed, pause: 520 },
-        { label: `Đọc đáp án B (${ansSp.badge})`, text: `B. ${q.options[1].text}`, acc: ansSp, rate: p2Speed, pause: 520 },
-        { label: `Đọc đáp án C (${ansSp.badge})`, text: `C. ${q.options[2].text}`, acc: ansSp, rate: p2Speed, pause: p2ThinkSec * 1000, chimeAfter: true }
+        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 650 }
       ];
+
+      activeOptions.forEach((opt, i) => {
+        const isLastOpt = (i === activeOptions.length - 1);
+        steps.push({
+          label: `Đọc đáp án ${opt.key} (${ansSp.badge})`,
+          text: `${opt.key}. ${opt.text}`,
+          acc: ansSp,
+          rate: p2Speed,
+          pause: isLastOpt ? p2ThinkSec * 1000 : 520,
+          chimeAfter: isLastOpt
+        });
+      });
 
       // Công bố đáp án + nhắc lại tiếng Anh câu đúng (tùy chọn)
       const viReveal = `Đáp án đúng là ${q.answer}. Câu hỏi nghĩa là: ${cleanViForSpeech(q.questionVi)}. Câu ${q.answer} nghĩa là: ${cleanViForSpeech(best.vi)}.`;
@@ -7238,7 +7267,7 @@
         steps.push({ label: `Nghe lại Đáp án ${q.answer} (${ansSp.badge})`, text: best.text, acc: ansSp, rate: p2Speed, pause: 450 });
       }
 
-      // Giải thích vì sao đúng + vì sao loại 2 câu sai
+      // Giải thích vì sao đúng + CHỈ đọc mẹo loại của những đáp án có mẹo loại chắc chắn
       const explainParts = [];
       if (readTip && q.tip) {
         explainParts.push(`Giải thích: ${cleanViForSpeech(q.tip)}.`);
@@ -7246,7 +7275,7 @@
         explainParts.push(`Vì sao đúng: ${cleanViForSpeech(best.trapTag)}.`);
       }
       if (readTraps) {
-        const wrongs = q.options.filter(o => o.key !== q.answer);
+        const wrongs = activeOptions.filter(o => o.key !== q.answer);
         wrongs.forEach(w => {
           explainParts.push(`Loại ${w.key} vì ${cleanViForSpeech(w.trapTag)}.`);
         });
