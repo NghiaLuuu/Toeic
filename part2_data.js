@@ -304,7 +304,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Try calling the IT department.", vi: "Hãy thử gọi cho phòng công nghệ thông tin.", trapTag: "✅ Chuẩn Who: tên phòng ban (the IT department)" }
     ],
     answer: "C",
-    tip: "Đáp án cho 'Who' ngoài tên riêng còn hay là chức danh hoặc phòng ban (IT, HR, Accounting)."
+    tip: "Nghe 'Who' → gạch A ('Yes') và B (nơi chốn/Where), chốt C tên phòng ban ('the IT department')!"
   },
   {
     id: "p2_13", source: "C1-T8Q25", group: "p2_wh", core: true, tag: "Who (Ai — Lặp gốc từ)",
@@ -356,7 +356,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "To finish the budget report.", vi: "Để hoàn thành báo cáo ngân sách.", trapTag: "✅ Chuẩn Why: 'To + V' (để làm gì)" }
     ],
     answer: "C",
-    tip: "Ngoài 'Because', mẫu 'To + V' (Để làm gì) là đáp án chuẩn kinh điển cho câu hỏi 'Why'!"
+    tip: "Nghe 'Why' → gạch B ('Yes' + gần âm 'late ↔ later') và A (giờ/When), chốt C có mẫu 'To + V'!"
   },
   {
     id: "p2_17", source: "C1-T10Q15", group: "p2_wh", core: true, tag: "Why (Lý do — Bẫy 'computer/commuter')",
@@ -487,7 +487,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Yes, that one's out of order today.", vi: "Vâng, cái đó hôm nay bị hỏng.", trapTag: "🚫 Gạch ngay 1 giây: How often không trả lời 'Yes'!" }
     ],
     answer: "B",
-    tip: "Phân biệt sống còn: 'How often' → săn 'every / once / twice'. Đừng rơi vào bẫy 'For 20 minutes' (của How long) và gạch ngay 'Yes'!"
+    tip: "Nghe 'How often' → gạch C ('Yes') và A ('For 20 minutes' là của How long), chốt B ('every twenty minutes')!"
   },
   {
     id: "p2_27", source: "C1-T6Q18", group: "p2_how", core: true, tag: "How long (Bao lâu — Bẫy How often)",
@@ -500,7 +500,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Just under an hour, I think.", vi: "Chỉ dưới một tiếng, tôi nghĩ vậy.", trapTag: "✅ Chuẩn 100% cho How long: khoảng thời gian 'Just under an hour'" }
     ],
     answer: "C",
-    tip: "Nghe 'How long' → săn khoảng thời gian ('under an hour'). Đừng nhầm với 'four large ones' (How many + lặp 'large') hay 'once in a while' (How often)!"
+    tip: "Nghe 'How long' → gạch A (số lượng + lặp 'large') và B (tần suất/How often), chốt C khoảng thời gian ('under an hour')!"
   },
   {
     id: "p2_28", source: "C1-T8Q20", group: "p2_how", core: true, tag: "How long (Bao lâu — Khoảng thời gian)",
@@ -539,7 +539,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "For about three hours.", vi: "Khoảng ba tiếng.", trapTag: "🚫 Nhầm từ hỏi: trả lời khoảng thời gian (How long)" }
     ],
     answer: "A",
-    tip: "'How much' ngoài con số tiền tệ ($10, $50) còn cực hay có đáp án 'It's free / complimentary'!"
+    tip: "Nghe 'How much' → gạch B (lặp 'park') và C (thời gian/How long), chốt A ('It's free')!"
   },
   {
     id: "p2_31", source: "C1-T6Q26", group: "p2_how", core: true, tag: "How much (Giá tiền)",
@@ -552,7 +552,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Those with the worn heels.", vi: "Đôi có phần gót bị mòn kia.", trapTag: "🚫 Nhầm từ hỏi: chỉ định đôi nào (Which)" }
     ],
     answer: "B",
-    tip: "Nghe 'How much' → săn thẳng tiền tệ ('thirty dollars')! Ngoại lệ cần nhớ: có lặp từ 'costs' nhưng khớp thẳng tiền bạc thì vẫn CHỌN!"
+    tip: "Nghe 'How much' → gạch A (thời gian/When) và C (chỉ định/Which), chốt thẳng B có tiền tệ ('thirty dollars') dù lặp 'costs'!"
   },
   {
     id: "p2_32", group: "p2_how", core: true, tag: "How soon (Bao lâu nữa)",
@@ -565,7 +565,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Within the next twenty minutes.", vi: "Trong vòng hai mươi phút nữa.", trapTag: "✅ Chuẩn How soon: 'Within / In + khoảng thời gian tương lai gần'" }
     ],
     answer: "C",
-    tip: "Nghe 'How soon' → săn 'In / Within + phút/giờ', 'By Friday', hoặc 'Right away'."
+    tip: "Nghe 'How soon' → gạch A ('Yes'), chốt C có mẫu 'Within + phút/giờ' ('Within twenty minutes')!"
   },
   {
     id: "p2_33", group: "p2_how", core: true, tag: "How far (Bao xa)",
@@ -578,7 +578,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "No, it's too expensive.", vi: "Không, nó đắt quá.", trapTag: "🚫 Gạch ngay: How far không trả lời 'No'!" }
     ],
     answer: "A",
-    tip: "Hỏi 'How far' rất hay trả lời bằng 'a ten-minute walk / drive' hoặc 'two blocks / three miles away'."
+    tip: "Nghe 'How far' → gạch C ('No'), chốt A có khoảng cách đi bộ ('ten-minute walk')!"
   },
   {
     id: "p2_34", source: "C1-T1Q15", group: "p2_how", core: true, tag: "How do you like... (Cảm nhận)",
@@ -604,7 +604,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "She's from Italy.", vi: "Cô ấy đến từ Ý.", trapTag: "🚫 Bẫy cùng gốc từ 'Italian ↔ Italy'" }
     ],
     answer: "A",
-    tip: "'How about / What about' là lời gợi ý → săn câu đồng ý ('Sounds great / Good idea') hoặc từ chối kèm lý do."
+    tip: "Nghe 'How about' (gợi ý) → gạch B (lặp 'about') và C (gốc từ 'Italian ↔ Italy'), chốt A đồng ý ('Sounds great')!"
   },
   // ==================== NHÓM 3: CÂU HỎI LỰA CHỌN A OR B (8 CÂU THUẦN MẸO) ====================
   {
@@ -644,7 +644,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Either day works for me.", vi: "Ngày nào cũng tiện cho tôi cả.", trapTag: "✅ Mẫu kinh điển cho A or B: 'Either one / Either day works for me'" }
     ],
     answer: "C",
-    tip: "Cụm 'Either one / Neither / Both' xuất hiện ở câu hỏi có 'or' → tỷ lệ đúng cực cao!"
+    tip: "Nghe câu 'or' → gạch A ('Yes' + lặp 'prefer') và B (địa điểm/Where), chốt C có cụm Vạn năng 'Either one'!"
   },
   {
     id: "p2_39", group: "p2_choice", core: true, tag: "A or B? (Neither)",
@@ -670,7 +670,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "The elevator is out of order.", vi: "Thang máy bị hỏng rồi.", trapTag: "🚫 Lặp từ 'order'" }
     ],
     answer: "A",
-    tip: "1 câu chứa cả 2 bẫy kinh điển: 'coffee ↔ copies' (gần âm) và lặp từ 'order'!"
+    tip: "Nghe 'Could you' → gạch B (gần âm 'coffee ↔ copies') và C (lặp 'order'), chốt A ('I'll do it right away')!"
   },
   {
     id: "p2_41", source: "C1-T8Q24", group: "p2_choice", core: true, tag: "A or B? (Bẫy Yes + Gần âm)",
@@ -958,7 +958,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "No, the soup came out a little cold.", vi: "Không, món súp hơi bị nguội.", trapTag: "🚫 Bẫy ngữ cảnh nhà bếp (soup/cold) + 'No' lạc đề" }
     ],
     answer: "B",
-    tip: "Nghe 'Please + V' (nhờ làm việc) → săn ngay mẫu nhận lời kinh điển 'I'll take care of that...' hoặc 'Sure / Right away'."
+    tip: "Nghe 'Please' (nhờ vả) → gạch A (vị trí/Where) và C ('No' lạc đề), chốt B nhận lời ('I'll take care of that right away')!"
   }
 ];
 

@@ -2616,7 +2616,7 @@
           </div>
         </div>
 
-                <!-- Compact 1-line survival reminder (always visible; click button above to expand full 4 cards) -->
+        <!-- Compact 1-line survival reminder (always visible; click button above to expand full 4 cards) -->
         <div id="p1RulesCompactBar"
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart1Rules()">
@@ -2631,7 +2631,8 @@
           <div class="p1-rules-grid" id="p1RulesGrid"></div>
           <div
             style="margin-top:10px; font-size:0.82rem; color:var(--text-muted); padding:9px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            💡 <strong>Mẹo nghe thụ động:</strong> Chọn <strong>🔥 Lõi 450+</strong> → bấm <strong>🎧 Nghe thụ động A–Z</strong> khi làm việc/nằm nghỉ để tai tự quen nối âm V3 & giới từ!
+            💡 <strong>Mẹo nghe thụ động:</strong> Chọn <strong>🔥 Lõi 450+</strong> → bấm <strong>🎧 Nghe thụ động
+              A–Z</strong> khi làm việc/nằm nghỉ để tai tự quen nối âm V3 & giới từ!
           </div>
         </div>
 
@@ -2747,7 +2748,8 @@
               🎧 Nghe thụ động TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              <strong>62 câu siêu tinh gọn 100% thuần mẹo 450+</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No & lặp từ</strong> • <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu cả câu!)
+              <strong>62 câu siêu tinh gọn 100% thuần mẹo 450+</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch
+              <strong>Yes/No & lặp từ</strong> • <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu cả câu!)
             </div>
           </div>
 
@@ -2764,7 +2766,7 @@
           </div>
         </div>
 
-                <!-- Compact 1-line Part 2 Survival Reminder -->
+        <!-- Compact 1-line Part 2 Survival Reminder -->
         <div id="p2RulesCompactBar"
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart2Rules()">
@@ -2850,12 +2852,9 @@
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasTrickOnly"
                 title="Chỉ đọc & giải thích đáp án CHẮC CHẮN ĐÚNG và đáp án sai có mẹo LOẠI 1 giây (Yes/No, lặp từ, nhầm từ hỏi) — bỏ qua đáp án lạc đề gây loãng tai">
-                <input type="checkbox" id="chkP2PasTrickOnly" checked onchange="renderPart2PassiveCards()" style="accent-color:var(--accent);" />
+                <input type="checkbox" id="chkP2PasTrickOnly" checked onchange="renderPart2PassiveCards()"
+                  style="accent-color:var(--accent);" />
                 <span>🎯 Chỉ nghe đáp án chắc chắn ĐÚNG / LOẠI (bỏ câu lạc đề loãng)</span>
-              </label>
-              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasTraps">
-                <input type="checkbox" id="chkP2PasTraps" checked style="accent-color:var(--accent);" />
-                <span>🚫 Đọc rõ mẹo loại câu sai</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasRepeat">
                 <input type="checkbox" id="chkP2PasRepeat" checked style="accent-color:var(--accent);" />
@@ -4021,7 +4020,7 @@
         // Part 1 & Part 2 chạy chế độ nghe thụ động — không bắt phím tắt của Part 5/6
         if (currentPart === 1 || currentPart === 2) return;
 
-                const summaryVisible = document.getElementById('summaryCard')?.style.display === 'block';
+        const summaryVisible = document.getElementById('summaryCard')?.style.display === 'block';
         if (summaryVisible) return;
 
         const q = playlist[currentIndex];
@@ -5143,35 +5142,35 @@
 
     // Tách câu giải thích song ngữ thành các đoạn VI / EN riêng để giọng Việt CHỈ đọc từ Việt, giọng Anh đọc chuẩn từ Anh
     const BILINGUAL_EN_WORDS = new Set([
-      'where','when','who','why','what','which','how','or','yes','no','sure','course',
-      'because','actually','either','neither','both','choice','often','many','much','long','soon','far',
-      'not','yet','still','wait','until','before','after','within','about','around','over','under',
-      'on','in','at','by','near','beside','next','against','along','across','between','behind','front','inside','outside','onto','into','through',
-      'the','this','that','these','those','there','here','is','are','was','were','be','been','being',
-      'have','has','had','will','would','can','could','should','may','might','must','did','does',
-      'rachel','bernard','foster','mr','ms','mrs','dr',
-      'production','manager','accounting','department','facilities','attendant','information','desk',
-      'fourth','four','two','three','five','six','seven','eight','nine','ten','one',
-      'days','hours','weeks','months','years','minutes','time','times','annual','manual',
-      'haul','hall','wall','soup','cold','ladder','leaning','bridge','water','window','spans',
-      'broom','typing','writing','wiping','sweeping','mopping','vacuuming','crossing','street',
-      'entering','exiting','chairs','facing','screen','checking','examining','inspecting',
-      'lowered','raised','closed','lamps','buildings','table','edge','part','full',
-      'free','complimentary','copy','coffee','ferry','fare','plants','plans','leave','leaf',
-      'left','already','settled','decided','heard','know','ask','check','take','care','works',
-      'she','he','they','we','you','it','them','him','her','me','my','our','your','their',
-      'from','for','with','without','of','to','up','down','out','off','back','away','right',
-      'coach','practice','guests','tide','store','stall','box','plate','crate','aisle','cart','pushing',
-      'shelf','shelves','server','shopper','square','driveway','highway','blinds','trunk','garage',
-      'person','people','apron','wearing','putting','hedge','fence','trimming','trimmed','pallet','forklift',
-      'ceiling','floor','doorway','downstairs','upstairs','middle','corner','side','rows','row',
-      'stacked','piled','lined','arranged','displayed','hanging','hung','suspended','mounted','attached',
-      'propped','parked','folded','rolled','scattered','laid','set','covered','filled','occupied','placed','positioned',
-      'holding','reaching','picking','carrying','lifting','pulling','handing','pouring','cleaning','adjusting','operating','loading','unloading',
-      'seated','sitting','standing','bending','kneeling','crouching','strolling','walking','boarding','gazing','looking','pointing','trying','conversing','chatting',
-      'surrounding','overlooking','blocking','stretching','leading','resting','lying','passing','painting'
+      'where', 'when', 'who', 'why', 'what', 'which', 'how', 'or', 'yes', 'no', 'sure', 'course',
+      'because', 'actually', 'either', 'neither', 'both', 'choice', 'often', 'many', 'much', 'long', 'soon', 'far',
+      'not', 'yet', 'still', 'wait', 'until', 'before', 'after', 'within', 'about', 'around', 'over', 'under',
+      'on', 'in', 'at', 'by', 'near', 'beside', 'next', 'against', 'along', 'across', 'between', 'behind', 'front', 'inside', 'outside', 'onto', 'into', 'through',
+      'the', 'this', 'that', 'these', 'those', 'there', 'here', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+      'have', 'has', 'had', 'will', 'would', 'can', 'could', 'should', 'may', 'might', 'must', 'did', 'does',
+      'rachel', 'bernard', 'foster', 'mr', 'ms', 'mrs', 'dr',
+      'production', 'manager', 'accounting', 'department', 'facilities', 'attendant', 'information', 'desk',
+      'fourth', 'four', 'two', 'three', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'one',
+      'days', 'hours', 'weeks', 'months', 'years', 'minutes', 'time', 'times', 'annual', 'manual',
+      'haul', 'hall', 'wall', 'soup', 'cold', 'ladder', 'leaning', 'bridge', 'water', 'window', 'spans',
+      'broom', 'typing', 'writing', 'wiping', 'sweeping', 'mopping', 'vacuuming', 'crossing', 'street',
+      'entering', 'exiting', 'chairs', 'facing', 'screen', 'checking', 'examining', 'inspecting',
+      'lowered', 'raised', 'closed', 'lamps', 'buildings', 'table', 'edge', 'part', 'full',
+      'free', 'complimentary', 'copy', 'coffee', 'ferry', 'fare', 'plants', 'plans', 'leave', 'leaf',
+      'left', 'already', 'settled', 'decided', 'heard', 'know', 'ask', 'check', 'take', 'care', 'works',
+      'she', 'he', 'they', 'we', 'you', 'it', 'them', 'him', 'her', 'me', 'my', 'our', 'your', 'their',
+      'from', 'for', 'with', 'without', 'of', 'to', 'up', 'down', 'out', 'off', 'back', 'away', 'right',
+      'coach', 'practice', 'guests', 'tide', 'store', 'stall', 'box', 'plate', 'crate', 'aisle', 'cart', 'pushing',
+      'shelf', 'shelves', 'server', 'shopper', 'square', 'driveway', 'highway', 'blinds', 'trunk', 'garage',
+      'person', 'people', 'apron', 'wearing', 'putting', 'hedge', 'fence', 'trimming', 'trimmed', 'pallet', 'forklift',
+      'ceiling', 'floor', 'doorway', 'downstairs', 'upstairs', 'middle', 'corner', 'side', 'rows', 'row',
+      'stacked', 'piled', 'lined', 'arranged', 'displayed', 'hanging', 'hung', 'suspended', 'mounted', 'attached',
+      'propped', 'parked', 'folded', 'rolled', 'scattered', 'laid', 'set', 'covered', 'filled', 'occupied', 'placed', 'positioned',
+      'holding', 'reaching', 'picking', 'carrying', 'lifting', 'pulling', 'handing', 'pouring', 'cleaning', 'adjusting', 'operating', 'loading', 'unloading',
+      'seated', 'sitting', 'standing', 'bending', 'kneeling', 'crouching', 'strolling', 'walking', 'boarding', 'gazing', 'looking', 'pointing', 'trying', 'conversing', 'chatting',
+      'surrounding', 'overlooking', 'blocking', 'stretching', 'leading', 'resting', 'lying', 'passing', 'painting'
     ]);
-    const BILINGUAL_AMBIG_OUTSIDE = new Set(['to','in','a','an','do','can','at','of','by','on','no','he','me','my','be','we','up','so','go','us','uk','it','hr','or']);
+    const BILINGUAL_AMBIG_OUTSIDE = new Set(['to', 'in', 'a', 'an', 'do', 'can', 'at', 'of', 'by', 'on', 'no', 'he', 'me', 'my', 'be', 'we', 'up', 'so', 'go', 'us', 'uk', 'it', 'hr', 'or']);
 
     function isBilingualEnglishToken(word, inQuote, prevIsEn, nextIsEn) {
       if (!word || /[^\x00-\x7F]/.test(word) || /^\d+$/.test(word)) return false;
@@ -5805,7 +5804,7 @@
       }, delay);
     }
 
-        function togglePart2Rules() {
+    function togglePart2Rules() {
       const drawer = document.getElementById('p2RulesDrawer');
       const btn = document.getElementById('btnP2RulesToggle');
       const bar = document.getElementById('p2RulesCompactBar');
@@ -5869,7 +5868,7 @@
       }
     }
 
-        // ==================== PART 2 MODE 3: NGHE THỤ ĐỘNG Q → ĐÁP ÁN → DỊCH ====================
+    // ==================== PART 2 MODE 3: NGHE THỤ ĐỘNG Q → ĐÁP ÁN → DỊCH ====================
     function rebuildP2PassiveList() {
       const base = window.PART2_QUESTIONS || [];
       const filtered = p2PasGroup === 'all' ? base : base.filter(x => x.group === p2PasGroup);
@@ -5979,7 +5978,6 @@
                       <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} (${opt.key}).</strong> ${escapeHtml(opt.text)}
                       ${isSkippedFiller ? `<span style="font-size:0.72rem; font-weight:600; color:var(--text-muted); margin-left:6px;">(Bỏ qua khi nghe thụ động — không có mẹo loại)</span>` : ''}
                     </div>
-                    <div class="p2-trap-pill ${maskCls}" style="font-size:0.76rem;">${escapeHtml(opt.trapTag)}</div>
                   </div>
                 `;
         }).join('')}
@@ -6025,12 +6023,10 @@
       document.getElementById('p2PasStyleQuick')?.classList.toggle('active', style === 'quick');
       const thinkWrap = document.getElementById('p2PasThinkWrap');
       const lblTrickOnly = document.getElementById('lblP2PasTrickOnly');
-      const lblTraps = document.getElementById('lblP2PasTraps');
       const lblRepeat = document.getElementById('lblP2PasRepeat');
       const hint = document.getElementById('p2PasCadenceHint');
       if (thinkWrap) thinkWrap.style.display = (style === 'podcast') ? 'flex' : 'none';
       if (lblTrickOnly) lblTrickOnly.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
-      if (lblTraps) lblTraps.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (lblRepeat) lblRepeat.style.display = 'inline-flex';
       if (hint) {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
@@ -6064,7 +6060,6 @@
       const useMultiVoice = document.getElementById('chkP2PasUK')?.checked;
       const trickOnly = document.getElementById('chkP2PasTrickOnly')?.checked;
       const readTip = document.getElementById('chkP2PasTip')?.checked;
-      const readTraps = document.getElementById('chkP2PasTraps')?.checked;
       const repeatBest = document.getElementById('chkP2PasRepeat')?.checked;
 
       const fastRate = Math.min(Math.max(p2Speed * 1.05, 1.0), 1.25);
@@ -6159,20 +6154,10 @@
         });
       }
 
-      // CHỈ giải thích MẸO chốt đáp án & mẹo loại câu sai — tách giọng Việt / Anh riêng!
-      const explainParts = [];
+      // Gộp toàn bộ mẹo chốt & gạch bẫy vào ĐÚNG 1 lần đọc duy nhất (q.tip) — không lặp lại 2 lần gây loãng!
       if (readTip && q.tip) {
-        explainParts.push(`Mẹo: ${q.tip}.`);
-      } else {
-        explainParts.push(`Chốt ${q.answer}: ${best.trapTag}.`);
+        pushBilingualSteps(steps, `Mẹo: ${q.tip}.`, 'Giải thích Mẹo', ansSp, viRate, enExplainRate, repeatBest ? 420 : 1000, 'p2');
       }
-      if (readTraps) {
-        const wrongs = activeOptions.filter(o => o.key !== q.answer);
-        wrongs.forEach(w => {
-          explainParts.push(`Loại ${w.key}: ${w.trapTag}.`);
-        });
-      }
-      pushBilingualSteps(steps, explainParts.join(' '), 'Giải thích Mẹo', ansSp, viRate, enExplainRate, repeatBest ? 420 : 1000, 'p2');
 
       // Sau khi giải thích xong: đọc lại Câu hỏi (chậm → nhanh) + Đáp án đúng (chậm → nhanh) để ghim thuận tai!
       if (repeatBest) {
