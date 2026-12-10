@@ -2769,8 +2769,8 @@
           style="font-size:0.81rem; color:var(--text-muted); padding:7px 12px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); cursor:pointer;"
           onclick="togglePart2Rules()">
           ⚡ <strong>Nhớ nhanh Part 2:</strong> Bắt <strong>2 chữ đầu</strong> • Câu <strong>Wh- / A or B</strong> gặp
-          <strong>Yes/No/Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>) • Lặp từ / Đa nghĩa /
-          Gần âm = <strong>85% bẫy</strong> • Bí quá ưu tiên
+          <strong>Yes/No/Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>) • Lặp từ /
+          Gần âm = <strong>85% bẫy</strong> (gạch luôn, không cần biết nghĩa!) • Bí quá ưu tiên
           <strong>Câu Vạn năng</strong>. <span style="color:var(--accent); font-weight:700;">(Xem 4 mẹo ▸)</span>
         </div>
 
@@ -2900,7 +2900,7 @@
               don't we</em> để khoanh vùng ngay kiểu đáp án.<br>
             <strong>② Gạch 1 giây:</strong> Câu <em>Wh- / Or</em> gặp <strong>Yes / No / Sure → GẠCH NGAY</strong> (trừ
             gợi ý <em>Why don't we / How about</em>). Đáp án <strong>lặp từ / na ná âm</strong> câu hỏi →
-            <strong>GẠCH</strong> (không cần học thuộc bảng đa nghĩa hay đồng âm!).<br>
+            <strong>GẠCH</strong> (không cần biết nghĩa từ!).<br>
             <strong>③ Chốt bằng 20 Keyword vạn năng bên dưới:</strong> Không nghe kịp nội dung → nghe trúng <em>would
               know, takes care of, have to ask, Let me check, Actually, still waiting, Not before...</em> là chọn!
           </div>
@@ -2919,31 +2919,6 @@
         </div>
 
         <div id="p2FormulasContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
-
-        <details class="p1-panel" style="cursor:pointer;">
-          <summary
-            style="font-size:0.9rem; font-weight:700; color:var(--text-muted); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <span>📂 Tham khảo thêm (KHÔNG cần học thuộc cho 450+): Ví dụ 28 cặp gần âm & 18 từ đa nghĩa để hiểu vì sao
-              đáp án lặp từ bị sai</span>
-            <span style="color:var(--accent); font-weight:700; white-space:nowrap;">Bấm mở ▸</span>
-          </summary>
-          <div style="display:flex; flex-direction:column; gap:16px; margin-top:14px; cursor:default;">
-            <div>
-              <div style="font-size:0.95rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">
-                🔊 28 Bộ từ Đồng âm / Phát âm na ná nhau (Chỉ xem tham khảo)
-              </div>
-              <div class="p2-sound-grid" id="p2SimilarSoundsGrid"></div>
-            </div>
-            <div>
-              <div style="font-size:0.95rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">
-                🎭 18 Từ Đa nghĩa kinh điển (Gặp lặp từ là gạch luôn — không cần học nghĩa!)
-              </div>
-              <div style="overflow-x:auto;">
-                <table class="p2-formula-table" id="p2PolysemyTable"></table>
-              </div>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -5784,7 +5759,7 @@
     }
 
     function isP2HardTrickWrong(opt) {
-      return /(gạch|yes|no|sure|of course|because|lặp|gần âm|đồng âm|đa nghĩa|cùng gốc|nhầm|how long|how often|how many|how much|thời gian|nơi chốn|vị trí|địa điểm|giờ|tần suất|số lượng|giá tiền|to \+ v)/i.test(String(opt?.trapTag || ''));
+      return /(gạch|yes|no|sure|of course|because|lặp|gần âm|đồng âm|cùng gốc|nhầm|how long|how often|how many|how much|thời gian|nơi chốn|vị trí|địa điểm|giờ|tần suất|số lượng|giá tiền|to \+ v)/i.test(String(opt?.trapTag || ''));
     }
 
     function renderPart2PassiveCards() {
@@ -6177,44 +6152,7 @@
         `).join('');
       }
 
-      // 2. 28 Bộ từ gần âm / đồng âm
-      const sndEl = document.getElementById('p2SimilarSoundsGrid');
-      if (sndEl && window.PART2_SIMILAR_SOUNDS) {
-        sndEl.innerHTML = window.PART2_SIMILAR_SOUNDS.map(s => {
-          const safeJs = s.speak.replace(/'/g, "\\'");
-          return `
-            <button type="button" class="p2-sound-chip" onclick="speakP2Snippet('${safeJs}', 'US')" title="Bấm nghe phát âm phân biệt">
-              <strong style="color:var(--accent); font-size:0.88rem;">🔊 ${escapeHtml(s.words)}</strong>
-              <span style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(s.vi)}</span>
-            </button>
-          `;
-        }).join('');
-      }
-
-      // 3. Bảng 18 từ đa nghĩa
-      const polyEl = document.getElementById('p2PolysemyTable');
-      if (polyEl && window.PART2_POLYSEMY) {
-        polyEl.innerHTML = `
-          <thead>
-            <tr>
-              <th>Từ khóa (Bấm nghe)</th>
-              <th>Nghĩa 1 (thường ở Câu hỏi)</th>
-              <th>Nghĩa 2 (thường cài ở Đáp án BẪY)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${window.PART2_POLYSEMY.map(p => `
-              <tr>
-                <td data-label="🔊 TỪ KHÓA (BẤM NGHE)"><button type="button" class="p1-mini-btn" style="color:var(--accent); font-weight:800;" onclick="speakP2Snippet('${p.word}', 'US')">🔊 ${escapeHtml(p.word)}</button></td>
-                <td data-label="📘 NGHĨA 1 (CÂU HỎI)">${escapeHtml(p.m1)}</td>
-                <td data-label="⚠️ NGHĨA 2 (ĐÁP ÁN BẪY)" class="p2-trap-pill">${escapeHtml(p.m2)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        `;
-      }
-
-      // 4. 5 Bảng công thức nhóm câu hỏi
+      // 2. 5 Bảng công thức nhóm câu hỏi
       const formEl = document.getElementById('p2FormulasContainer');
       if (formEl && window.PART2_FORMULAS) {
         formEl.innerHTML = window.PART2_FORMULAS.map(f => `
