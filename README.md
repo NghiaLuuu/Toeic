@@ -12,5 +12,5 @@
 
 ## 📚 Nội dung ôn tập (Chuẩn mục tiêu 450+)
 - **🎧 Part 1 (155 thẻ — 118 Lõi 450+ / 37 Mở rộng + 28 câu Mini-drill):** 5 nhóm từ vựng & 20 giới từ vị trí tinh tuyển từ ETS & 10 đề Study4 không trùng lặp, tách đọc từng từ, đa giọng ETS (🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA) + Nghe thụ động A–Z.
-- **🎧 Part 2 (90 câu tinh tuyển — 80 Lõi 450+ / 10 Mở rộng):** Lọc từ 10 đề Study4 & ETS không trùng lặp, trộn ngẫu nhiên 0% trùng dạng liền nhau, đa giọng ETS, kỹ thuật 3 ngón tay, Phản xạ 2 chữ đầu, Podcast tự giải đề hands-free, Kho 20 câu vạn năng & keyword bắt âm, 18 bẫy đa nghĩa & 28 bộ từ gần âm.
+- **🎧 Part 2 (90 câu — 73 Lõi 450+ thuần mẹo / 17 Mở rộng 550+):** Tinh gọn tối đa cho mục tiêu 450+ (không cần nghe hiểu cả câu): 73 câu Lõi 100% giải bằng 3 phản xạ (2 chữ đầu + gạch Yes/No & lặp từ + Kho 20 Keyword vạn năng), trộn ngẫu nhiên 0% trùng dạng liền nhau, đa giọng ETS, kỹ thuật 3 ngón tay, Phản xạ 2 chữ đầu & Podcast tự giải đề hands-free.
 - **📖 Part 5 (258 câu) & Part 6 (75 câu):** Bộ đề phân tầng `🔥 Lõi 450+`, xáo trộn cả câu lẫn đáp án, Mini-test chuẩn đề thi, Ôn câu sai & Sổ tay tra nhanh `TRƯỚC ___ SAU` (18 mẫu) + 22 quy tắc lõi + 4 đặc sản Part 6.

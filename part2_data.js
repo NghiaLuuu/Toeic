@@ -1,5 +1,5 @@
 // Dữ liệu Luyện nghe & Cẩm nang TOEIC Part 2 (Mục tiêu 450+ — Chuẩn format ETS)
-// Gồm: 4 quy tắc sống còn, 5 nhóm công thức, 16 câu trả lời vạn năng, Bẫy đa nghĩa & gần âm, và 90 câu hỏi-đáp A/B/C tinh tuyển từ 10 đề Study4 & ETS (80 Lõi 450+ / 10 Mở rộng 550+).
+// Gồm: 4 quy tắc sống còn, 5 nhóm công thức, 20 câu trả lời vạn năng & keyword bắt âm, Bẫy đa nghĩa & gần âm (tham khảo), và 90 câu hỏi-đáp A/B/C tinh tuyển từ 10 đề Study4 & ETS (73 Lõi 450+ thuần mẹo / 17 Mở rộng 550+).
 
 const PART2_RULES = [
   {
@@ -23,8 +23,8 @@ const PART2_RULES = [
   {
     badge: "🖐️ KỸ THUẬT #4",
     type: "info",
-    title: "Kỹ thuật 3 ngón tay & Câu trả lời Vạn năng",
-    body: "Nghe A/B/C bấm nút ✕ gạch ngay phương án bẫy để khỏi quên câu A. Bí quá không nghe rõ → ưu tiên câu Vạn năng: 'I haven't heard yet', 'Ask [tên]', 'It hasn't been decided', 'It depends on...' (tỷ lệ đúng 70–80%)."
+    title: "Kỹ thuật 3 ngón tay & 20 Keyword Vạn năng",
+    body: "Nghe A/B/C bấm nút ✕ gạch ngay phương án bẫy. Không nghe hiểu cả câu → bắt 1 trong 20 Keyword vạn năng: '... would know', 'have to ask...', 'takes care of that', 'Let me check', 'Actually...', 'still waiting', 'Not before...' (đúng 80–100% ở câu hỏi!)."
   }
 ];
 
@@ -33,7 +33,7 @@ const PART2_GROUPS = [
   { id: "p2_how",    name: "Nhóm 2: Biến thể HOW (How, How long/often/much/soon/come/about)", short: "2. Biến thể HOW" },
   { id: "p2_choice", name: "Nhóm 3: Câu hỏi Lựa chọn (A or B?)", short: "3. Lựa chọn A or B" },
   { id: "p2_yesno",  name: "Nhóm 4: Yes/No, Câu hỏi đuôi & Phủ định", short: "4. Yes/No & Phủ định" },
-  { id: "p2_stmt",   name: "Nhóm 5: Câu Trần thuật (Statement) & Yêu cầu/Đề nghị", short: "5. Trần thuật & Đề nghị" }
+  { id: "p2_stmt",   name: "Nhóm 5: Đề nghị (Why don't we) & Nhờ vả (Please) • +Trần thuật (550+)", short: "5. Đề nghị & Nhờ vả" }
 ];
 
 const PART2_FORMULAS = [
@@ -89,13 +89,12 @@ const PART2_FORMULAS = [
   },
   {
     group: "p2_stmt",
-    title: "5. Câu Trần thuật (Statement) & Yêu cầu / Đề nghị",
-    rule: "Không có từ để hỏi → GẠCH NGAY câu lặp từ/đa nghĩa; bắt Giải pháp, Đồng tình hoặc Từ chối kèm lý do!",
+    title: "5. Đề nghị (Why don't we) & Nhờ vả (Please) — Dễ ăn điểm 450+ (Trần thuật thuần → chỉ gạch lặp từ!)",
+    rule: "450+ ăn chắc 2 mẫu đầu câu 'Why don't we...' (gạch Because, chọn Sure/Good idea) & 'Please...' (chọn Sure/I'll take care of). Gặp câu Trần thuật không có từ hỏi → ĐỪNG cố dịch hết, chỉ gạch câu lặp từ rồi chốt nhanh!",
     rows: [
-      { cue: "Nêu sự cố / Than phiền", direct: "Đưa ra giải pháp ngay (I'll call a technician / There's a restroom past the elevators)", indirect: "Trấn an (Don't worry, it's already fixed)", sampleQ: "The self-checkout machine is jammed again.", sampleA: "I'll go find a technician right now." },
-      { cue: "Thông báo tin tức / Kế hoạch", direct: "Nhận xét cảm xúc (He'll be hard to replace / We won't pay as much) hoặc liên hệ bản thân", indirect: "Hỏi thêm chi tiết thực tế", sampleQ: "Our copy editor is leaving next month.", sampleA: "He'll be hard to replace." },
-      { cue: "Đề nghị / Gợi ý (We should / Why don't we)", direct: "Đồng tình (Sure / Good idea / That works for me / I was going to suggest the same thing) hoặc Từ chối khéo kèm lý do • Ngoại lệ: 'Why don't we...' ĐƯỢC dùng Sure, GẠCH Because!", indirect: "Báo đã làm rồi (Actually, I've already started on that) hoặc đề xuất phương án khác", sampleQ: "Why don't we take a short break?", sampleA: "Good idea—I could use some coffee." },
-      { cue: "Yêu cầu / Nhờ vả (Please + V)", direct: "Đồng ý thực hiện ngay (Sure / No problem / I'll take care of that / Right away)", indirect: "Từ chối khéo kèm lý do bận (Sorry, I'm with a client right now)", sampleQ: "Please water the plants before you leave for the weekend.", sampleA: "Sure, I'll take care of them." }
+      { cue: "Đề nghị (Why don't we / How about)", direct: "Đồng tình (Sure / Good idea / That works for me / Actually, I've already started) • Ngoại lệ: ĐƯỢC dùng Sure, GẠCH Because!", indirect: "Từ chối khéo kèm lý do hoặc đề xuất phương án khác", sampleQ: "Why don't we take a short break?", sampleA: "Good idea—I could use some coffee." },
+      { cue: "Yêu cầu / Nhờ vả (Please + V)", direct: "Đồng ý thực hiện ngay (Sure / No problem / I'll take care of that / Right away)", indirect: "Từ chối khéo kèm lý do bận (Sorry, I'm with a client right now)", sampleQ: "Please water the plants before you leave for the weekend.", sampleA: "Sure, I'll take care of them." },
+      { cue: "Câu Trần thuật thuần (Mở rộng 550+)", direct: "Không có từ hỏi → KHÔNG cần nghe hiểu hết: gạch ngay đáp án lặp từ / phát âm na ná (VD: panel↔panel, change↔change), ưu tiên câu đưa giải pháp ('I'll...')", indirect: "⚠️ KHÔNG dùng mẹo 'Check with / website' cho câu trần thuật kể chuyện!", sampleQ: "The self-checkout machine is jammed again.", sampleA: "I'll go find a technician right now." }
     ]
   }
 ];
@@ -200,7 +199,7 @@ const PART2_SIMILAR_SOUNDS = [
   { words: "cone ↔ phone", speak: "cone, phone", vi: "ốc quế ↔ điện thoại" }
 ];
 
-// 90 câu luyện nghe Part 2 tinh tuyển từ 10 đề Study4 Collection 1 & chuẩn ETS (80 Lõi 450+ không trùng lặp / 10 Mở rộng 550+)
+// 90 câu luyện nghe Part 2 tinh tuyển từ 10 đề Study4 Collection 1 & chuẩn ETS (73 Lõi 450+ thuần mẹo / 17 Mở rộng 550+)
 // cueKey dùng cho Mode "Phản xạ 2 chữ đầu": 'wh_place' | 'wh_time' | 'wh_person' | 'wh_reason' | 'wh_how_info' | 'choice' | 'yesno' | 'stmt'
 const PART2_QUESTIONS = [
   // ==================== NHÓM 1: WH- CƠ BẢN (24 LÕI + 2 MỞ RỘNG) ====================
@@ -1182,7 +1181,7 @@ const PART2_QUESTIONS = [
     answer: "A",
     tip: "Khi thấy câu đáp hỏi ngược lại kiểu 'Didn't you get my memo / email?' → tỷ lệ đúng cực cao (75–80%)!"
   },
-  // ==================== NHÓM 5: ĐỀ NGHỊ, YÊU CẦU & TRẦN THUẬT NGẮN (12 LÕI + 3 MỞ RỘNG) ====================
+  // ==================== NHÓM 5: ĐỀ NGHỊ & NHỜ VẢ (5 LÕI 450+) + TRẦN THUẬT (10 MỞ RỘNG 550+) ====================
   {
     id: "p2_76", source: "C1-T3Q20", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we — Bẫy Because)", cueKey: "stmt",
     firstWords: "Why don't we share...",
@@ -1249,7 +1248,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe 'Please + V' (nhờ làm việc) → săn ngay mẫu nhận lời kinh điển 'I'll take care of that...' hoặc 'Sure / Right away'."
   },
   {
-    id: "p2_81", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố — Giải pháp)", cueKey: "stmt",
+    id: "p2_81", group: "p2_stmt", core: false, tag: "Trần thuật 550+ (Sự cố — Giải pháp)", cueKey: "stmt",
     firstWords: "The self-checkout machine...",
     question: "The self-checkout machine is jammed again.",
     questionVi: "Máy thanh toán tự động lại bị kẹt nữa rồi.",
@@ -1262,7 +1261,7 @@ const PART2_QUESTIONS = [
     tip: "Câu trần thuật báo hỏng/kẹt → gạch ngay A (lặp 'jammed'), chọn câu đưa ra giải pháp ('find a technician')."
   },
   {
-    id: "p2_82", group: "p2_stmt", core: true, tag: "Trần thuật (Bẫy gần âm 'file/flight')", cueKey: "stmt",
+    id: "p2_82", group: "p2_stmt", core: false, tag: "Trần thuật 550+ (Bẫy gần âm 'file/flight')", cueKey: "stmt",
     firstWords: "I can't seem to...",
     question: "I can't seem to find the client's tax file anywhere.",
     questionVi: "Tôi tìm mãi không thấy hồ sơ thuế của khách hàng đâu cả.",
@@ -1275,7 +1274,7 @@ const PART2_QUESTIONS = [
     tip: "Gạch sạch bẫy âm 'file ↔ flight' và 'tax ↔ taxi' → chốt ngay câu hỏi gợi ý giải pháp B!"
   },
   {
-    id: "p2_83", source: "C1-T2Q21", group: "p2_stmt", core: true, tag: "Trần thuật (Bẫy gốc từ kép)", cueKey: "stmt",
+    id: "p2_83", source: "C1-T2Q21", group: "p2_stmt", core: false, tag: "Trần thuật 550+ (Bẫy gốc từ kép)", cueKey: "stmt",
     firstWords: "The Oakmont Gallery moved...",
     question: "The Oakmont Gallery moved their exhibit opening up to Thursday.",
     questionVi: "Phòng trưng bày Oakmont đã dời lịch khai mạc triển lãm lên thứ Năm.",
@@ -1288,7 +1287,7 @@ const PART2_QUESTIONS = [
     tip: "Câu trần thuật không cần dịch hết vẫn ăn điểm: gạch B ('opening ↔ opener') và C ('moved ↔ movers') → chốt chắc A!"
   },
   {
-    id: "p2_84", source: "C1-T2Q22", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố → Giải pháp)", cueKey: "stmt",
+    id: "p2_84", source: "C1-T2Q22", group: "p2_stmt", core: false, tag: "Trần thuật 550+ (Sự cố → Giải pháp)", cueKey: "stmt",
     firstWords: "One of the reading lamps...",
     question: "One of the reading lamps at the corner study table keeps flickering.",
     questionVi: "Một chiếc đèn đọc sách ở bàn học góc cứ nhấp nháy mãi.",
@@ -1301,7 +1300,7 @@ const PART2_QUESTIONS = [
     tip: "Nghe câu trần thuật báo đồ bị hỏng ('lamps flickering') → chọn ngay câu xử lý sự cố ('replacement bulb'). Gạch B vì gần âm 'flickering ↔ quicker'!"
   },
   {
-    id: "p2_85", group: "p2_stmt", core: true, tag: "Trần thuật (Than phiền — Giải pháp)", cueKey: "stmt",
+    id: "p2_85", group: "p2_stmt", core: false, tag: "Trần thuật 550+ (Than phiền — Giải pháp)", cueKey: "stmt",
     firstWords: "I don't think we'll...",
     question: "I don't think we'll have time to change before our dinner reservation.",
     questionVi: "Tôi không nghĩ chúng ta kịp thay đồ trước giờ đặt bàn ăn tối đâu.",
@@ -1314,7 +1313,7 @@ const PART2_QUESTIONS = [
     tip: "Gạch ngay A vì bẫy đa nghĩa 'change' (thay đồ ≠ tiền lẻ). Thấy câu trần thuật kêu khó khăn → chọn giải pháp!"
   },
   {
-    id: "p2_86", source: "C1-T10Q28", group: "p2_stmt", core: true, tag: "Trần thuật (Sự cố → Giải pháp)", cueKey: "stmt",
+    id: "p2_86", source: "C1-T10Q28", group: "p2_stmt", core: false, tag: "Trần thuật 550+ (Sự cố → Giải pháp)", cueKey: "stmt",
     firstWords: "Ms. Dalton can't...",
     question: "Ms. Dalton can't work the afternoon shift today.",
     questionVi: "Hôm nay bà Dalton không thể làm ca chiều được.",
@@ -1327,7 +1326,7 @@ const PART2_QUESTIONS = [
     tip: "Câu Trần thuật báo ai đó không làm được ('can't work') → săn ngay câu nhận làm thay/giải pháp ('Oh, then I'll cover...'). Loại C vì lặp 'today'!"
   },
   {
-    id: "p2_87", group: "p2_stmt", core: true, tag: "Đề nghị (We should...)", cueKey: "stmt",
+    id: "p2_87", group: "p2_stmt", core: false, tag: "Trần thuật / Đề nghị 550+ (We should...)", cueKey: "stmt",
     firstWords: "We should reorganize...",
     question: "We should reorganize the children's section this week.",
     questionVi: "Chúng ta nên sắp xếp lại khu vực sách thiếu nhi trong tuần này.",
@@ -1389,7 +1388,7 @@ const PART2_CUE_CHOICES = [
   { key: "wh_how_info", label: "🔧 Săn Cách làm / Giá / Số lượng / Khoảng cách / Cảm nhận / Vật cụ thể", sub: "GẠCH NGAY Yes/No!" },
   { key: "choice",      label: "🔀 Chọn 1 trong 2 / Either / Neither / Up to you", sub: "Câu có OR → GẠCH Yes/No!" },
   { key: "yesno",       label: "✅ Ưu tiên Yes / No / Sure / Từ chối gián tiếp", sub: "Trợ động từ / Phủ định / Đuôi" },
-  { key: "stmt",        label: "💬 Trần thuật / Please / Gợi ý → Săn Giải pháp / Đồng tình", sub: "Trần thuật, Please, Why don't we / How about → GẠCH lặp từ!" }
+  { key: "stmt",        label: "💬 Đề nghị / Nhờ vả (Why don't we / How about / Please)", sub: "Săn Sure / Good idea / I'll take care of... • GẠCH Because & lặp từ!" }
 ];
 
 window.PART2_RULES = PART2_RULES;

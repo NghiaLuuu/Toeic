@@ -2910,8 +2910,7 @@
               🎧 Luyện nghe & Phản xạ TOEIC Part 2 (Đa giọng chuẩn ETS: 🇺🇸 US / 🇬🇧 UK / 🇦🇺 AU / 🇨🇦 CA)
             </div>
             <div style="font-size:0.82rem; color:var(--text-muted);">
-              Bắt dính <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No</strong> trong 1 giây • Né bẫy lặp từ, đa nghĩa
-              & gần âm • Đủ <span id="p2SubtitleTotal">90</span> câu tinh tuyển từ 10 đề Study4 & ETS
+              Mặc định <strong>🔥 Lõi 450+ (73 câu làm thuần bằng mẹo)</strong>: Bắt <strong>2 chữ đầu</strong> • Gạch <strong>Yes/No & lặp từ</strong> • Bắt <strong>20 Keyword vạn năng</strong> (KHÔNG cần nghe hiểu hết câu!)
             </div>
           </div>
 
@@ -2976,7 +2975,7 @@
         <div class="p1-panel" style="gap:10px;">
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (80
+              <button type="button" class="p1-pill active" id="p2TierCore" onclick="setP2Tier('core')">🔥 Lõi 450+ (73
                 câu)</button>
               <button type="button" class="p1-pill" id="p2TierAll" onclick="setP2Tier('all')">⭐ Tất cả (90 câu)</button>
               <button type="button" class="p1-pill" id="p2BtnMiniTest" onclick="startP2MiniTest()"
@@ -2998,7 +2997,7 @@
 
         <div class="p1-quiz-card" id="p2PracticeCard">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 80</div>
+            <div class="group-tag" id="p2CounterTag">Part 2 • Câu 1 / 73</div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--accent); font-weight:700;"
                 id="p2AccentBadge">🇺🇸 Giọng Mỹ (US)</span>
@@ -3157,7 +3156,7 @@
           <div class="p1-filter-row" style="justify-content:space-between;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="p1-pill active" id="p2PasCore" onclick="setP2PassiveTier('core')">🔥 Lõi 450+
-                (80 câu)</button>
+                (73 câu)</button>
               <button type="button" class="p1-pill" id="p2PasAll" onclick="setP2PassiveTier('all')">⭐ Tất cả (90
                 câu)</button>
               <button type="button" class="p1-pill active" id="p2PasOrdRandom" onclick="setP2PassiveOrder('random')"
@@ -3223,8 +3222,19 @@
         <div class="p1-cards-grid" id="p2PassiveCardsGrid"></div>
       </div>
 
-      <!-- MODE 4: CẨM NANG 5 NHÓM, KHO CÂU VẠN NĂNG & BẪY ĐA NGHĨA / ĐỒNG ÂM -->
+      <!-- MODE 4: CẨM NANG TINH GỌN 450+ (CHỈ 3 THỨ CẦN HỌC — KHÔNG CẦN NGHE HIỂU CẢ CÂU!) -->
       <div id="p2GuideView" style="display:none; flex-direction:column; gap:16px;">
+        <div class="p1-panel" style="gap:8px; border-color:var(--accent); background:var(--accent-glow);">
+          <div style="font-size:0.98rem; font-weight:800; color:var(--text-main);">
+            🎯 Tinh giản Part 2 cho mục tiêu 450+ — CHỈ cần đúng 3 phản xạ này (không cần dịch cả câu!)
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-main); line-height:1.65;">
+            <strong>① Bắt 2 chữ đầu:</strong> Nghe <em>Who / Where / When / Why / How / Or / Do-Is-Can / Please / Why don't we</em> để khoanh vùng ngay kiểu đáp án.<br>
+            <strong>② Gạch 1 giây:</strong> Câu <em>Wh- / Or</em> gặp <strong>Yes / No / Sure → GẠCH NGAY</strong> (trừ gợi ý <em>Why don't we / How about</em>). Đáp án <strong>lặp từ / na ná âm</strong> câu hỏi → <strong>GẠCH</strong> (không cần học thuộc bảng đa nghĩa hay đồng âm!).<br>
+            <strong>③ Chốt bằng 20 Keyword vạn năng bên dưới:</strong> Không nghe kịp nội dung → nghe trúng <em>would know, takes care of, have to ask, Let me check, Actually, still waiting, Not before...</em> là chọn!
+          </div>
+        </div>
+
         <div class="p1-panel">
           <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
             🛟 Kho 20 Câu "Vạn năng" & Keyword bắt âm chốt nhanh (Đúng 80–100% ở câu hỏi!)
@@ -3235,23 +3245,30 @@
           <div class="p2-guide-grid" id="p2UniversalGrid"></div>
         </div>
 
-        <div class="p1-panel">
-          <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
-            🔊 Bẫy 28 Bộ từ Đồng âm / Phát âm na ná nhau (Bấm để nghe tai phân biệt!)
-          </div>
-          <div class="p2-sound-grid" id="p2SimilarSoundsGrid"></div>
-        </div>
-
-        <div class="p1-panel">
-          <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
-            🎭 Bẫy 18 Từ Đa nghĩa kinh điển trong Part 2 (Đừng dịch từng chữ!)
-          </div>
-          <div style="overflow-x:auto;">
-            <table class="p2-formula-table" id="p2PolysemyTable"></table>
-          </div>
-        </div>
-
         <div id="p2FormulasContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+
+        <details class="p1-panel" style="cursor:pointer;">
+          <summary style="font-size:0.9rem; font-weight:700; color:var(--text-muted); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span>📂 Tham khảo thêm (KHÔNG cần học thuộc cho 450+): Ví dụ 28 cặp gần âm & 18 từ đa nghĩa để hiểu vì sao đáp án lặp từ bị sai</span>
+            <span style="color:var(--accent); font-weight:700; white-space:nowrap;">Bấm mở ▸</span>
+          </summary>
+          <div style="display:flex; flex-direction:column; gap:16px; margin-top:14px; cursor:default;">
+            <div>
+              <div style="font-size:0.95rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">
+                🔊 28 Bộ từ Đồng âm / Phát âm na ná nhau (Chỉ xem tham khảo)
+              </div>
+              <div class="p2-sound-grid" id="p2SimilarSoundsGrid"></div>
+            </div>
+            <div>
+              <div style="font-size:0.95rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">
+                🎭 18 Từ Đa nghĩa kinh điển (Gặp lặp từ là gạch luôn — không cần học nghĩa!)
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="p2-formula-table" id="p2PolysemyTable"></table>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -6428,8 +6445,6 @@
       if (!window.PART2_QUESTIONS) return;
       const totalCnt = window.PART2_QUESTIONS.length;
       const coreCnt = window.PART2_QUESTIONS.filter(x => x.core !== false).length;
-      const subEl = document.getElementById('p2SubtitleTotal');
-      if (subEl) subEl.textContent = totalCnt;
       const tCore = document.getElementById('p2TierCore');
       if (tCore) tCore.textContent = `🔥 Lõi 450+ (${coreCnt} câu)`;
       const tAll = document.getElementById('p2TierAll');
@@ -6872,7 +6887,9 @@
     // ==================== PART 2 MODE 2: PHẢN XẠ 2 CHỮ ĐẦU ====================
     function startP2CueDrill() {
       stopP2Audio();
-      const all = shuffleNoAdjacentGroup(window.PART2_QUESTIONS || [], x => x.cueKey || x.group);
+      // Chỉ lấy nhóm Lõi 450+ (100% có từ hỏi/dấu hiệu đầu câu rõ ràng, loại câu Trần thuật thuần 550+)
+      const coreQs = (window.PART2_QUESTIONS || []).filter(x => x.core !== false);
+      const all = shuffleNoAdjacentGroup(coreQs, x => x.cueKey || x.group);
       p2CuePool = all.slice(0, Math.min(25, all.length));
       p2CueIdx = 0;
       p2CueCorrect = 0;
