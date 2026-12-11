@@ -2843,26 +2843,22 @@
 
           <div
             style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted); padding:7px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
-            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast (Việt đọc Việt • Anh đọc Anh): Số câu
-              → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ 3s → Chốt + Giải thích MẸO → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)</strong>
+            <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast (100% Tiếng Anh — Không tiếng Việt): Number X
+              → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ 3s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)</strong>
             <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; width:100%;">
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasUK" checked style="accent-color:var(--accent);" />
                 <span>🔀 Đổi đa giọng ngẫu nhiên (Q & A/B/C khác giọng chuẩn ETS)</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasTrickOnly"
-                title="Chỉ đọc & giải thích đáp án CHẮC CHẮN ĐÚNG và đáp án sai có mẹo LOẠI 1 giây (Yes/No, lặp từ, nhầm từ hỏi) — bỏ qua đáp án lạc đề gây loãng tai">
+                title="Chỉ đọc đáp án CHẮC CHẮN ĐÚNG và đáp án sai có mẹo LOẠI 1 giây (Yes/No, lặp từ, nhầm từ hỏi) — bỏ qua đáp án lạc đề gây loãng tai">
                 <input type="checkbox" id="chkP2PasTrickOnly" checked onchange="renderPart2PassiveCards()"
                   style="accent-color:var(--accent);" />
                 <span>🎯 Chỉ nghe đáp án chắc chắn ĐÚNG / LOẠI (bỏ câu lạc đề loãng)</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" id="lblP2PasRepeat">
                 <input type="checkbox" id="chkP2PasRepeat" checked style="accent-color:var(--accent);" />
-                <span>🔁 Đọc lại Q + Đáp án (chậm → nhanh) sau giải thích</span>
-              </label>
-              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-                <input type="checkbox" id="chkP2PasTip" checked style="accent-color:var(--accent);" />
-                <span>💡 Đọc kèm mẹo 450+</span>
+                <span>🔁 Đọc lại Q + Đáp án đúng (chậm → nhanh) sau khi chốt</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasLoop" style="accent-color:var(--accent);" />
@@ -6052,19 +6048,19 @@
       const hint = document.getElementById('p2PasCadenceHint');
       if (thinkWrap) thinkWrap.style.display = (style === 'podcast') ? 'flex' : 'none';
       if (lblTrickOnly) lblTrickOnly.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
-      if (lblRepeat) lblRepeat.style.display = 'inline-flex';
+      if (lblRepeat) lblRepeat.style.display = (style === 'podcast') ? 'inline-flex' : 'none';
       if (hint) {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
         hint.textContent = (style === 'podcast')
-          ? `🎙️ Nhịp Podcast (${ordTxt} • Việt đọc Việt, Anh đọc Anh): Số câu → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt + Mẹo chốt & loại → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`
-          : `⚡ Nhịp siêu nhanh (${ordTxt} • Việt đọc Việt, Anh đọc Anh): Q (Giọng 1) → Nhấn từ hỏi (chậm) → Đáp án đúng (chậm → nhanh) → Mẹo chốt → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`;
+          ? `🎙️ Nhịp Podcast (${ordTxt} • 100% Tiếng Anh): Number X → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`
+          : `⚡ Nhịp siêu nhanh (${ordTxt} • 100% Tiếng Anh): Q (chậm → nhanh, Giọng 1) → Đáp án đúng (chậm → nhanh, Giọng 2)`;
       }
       const btnPas = document.getElementById('btnP2PassivePlay');
       if (btnPas) {
         const ordLbl = p2PasOrderMode === 'random' ? 'Ngẫu nhiên đủ 100%' : 'Theo nhóm 1 → hết';
         btnPas.textContent = (style === 'podcast')
-          ? `🎙️ Bắt đầu Podcast tự giải đề (${ordLbl})`
-          : `🎧 Bắt đầu nghe nhanh (${ordLbl})`;
+          ? `🎙️ Bắt đầu Podcast thuần tiếng Anh (${ordLbl})`
+          : `🎧 Bắt đầu nghe nhanh thuần tiếng Anh (${ordLbl})`;
       }
     }
 
@@ -6076,7 +6072,7 @@
       const hint = document.getElementById('p2PasCadenceHint');
       if (hint && p2PasStyle === 'podcast') {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
-        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • Việt đọc Việt, Anh đọc Anh): Số câu → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt + Mẹo chốt & loại → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`;
+        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • 100% Tiếng Anh): Number X → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`;
       }
     }
 
@@ -6084,12 +6080,10 @@
       const best = q.options.find(o => o.key === q.answer);
       const useMultiVoice = document.getElementById('chkP2PasUK')?.checked;
       const trickOnly = document.getElementById('chkP2PasTrickOnly')?.checked;
-      const readTip = document.getElementById('chkP2PasTip')?.checked;
       const repeatBest = document.getElementById('chkP2PasRepeat')?.checked;
 
       const fastRate = Math.min(Math.max(p2Speed * 1.05, 1.0), 1.25);
       const slowRate = Math.max(Math.min(p2Speed * 0.78, 0.85), 0.68);
-      const viRate = Math.min(Math.max(p2Speed * 1.38, 1.3), 1.6);
 
       // Mỗi câu chọn ngẫu nhiên 2 người nói KHÁC accent / KHÁC giọng (chuẩn format đề thi thật ETS!)
       const qSp = useMultiVoice
@@ -6099,45 +6093,25 @@
         ? pickEtsSpeaker(p2AccentPref === 'mix' ? 'mix' : p2AccentPref, { excludeAccent: qSp.accent, excludeKey: qSp.key })
         : qSp;
 
-      // Rút gọn cụm từ hỏi đầu câu cần ghim vào tai (bỏ dấu '...')
-      const cueSpeech = String(q.firstWords || '').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').trim();
-      const enExplainRate = Math.min(Math.max(p2Speed, 0.9), 1.08);
-
+      // Chế độ nghe nhanh: 100% tiếng Anh — Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)
       if (styleOverride === 'quick') {
-        const rawTrickText = (readTip && q.tip)
-          ? `Mẹo: ${q.tip}`
-          : `${best.trapTag}`;
-        const quickSteps = [
-          { label: `Câu hỏi (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 340 }
-        ];
-        if (cueSpeech) {
-          quickSteps.push({ label: `Nhấn từ hỏi chậm (${qSp.badge})`, text: cueSpeech, acc: qSp, rate: slowRate, pause: 380 });
-        }
-        quickSteps.push(
+        return [
+          { label: `Câu hỏi chậm (${qSp.badge} ${slowRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: slowRate, pause: 340 },
+          { label: `Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 440 },
           { label: `Đáp án đúng chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 340 },
-          { label: `Đáp án đúng nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 380 }
-        );
-        pushBilingualSteps(quickSteps, rawTrickText, 'Mẹo chốt 450+', ansSp, viRate, enExplainRate, repeatBest ? 420 : 850, 'p2');
-        if (repeatBest) {
-          quickSteps.push(
-            { label: `Nghe lại Câu hỏi chậm (${qSp.badge} ${slowRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: slowRate, pause: 360 },
-            { label: `Nghe lại Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 460 },
-            { label: `Nghe lại Đáp án chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 360 },
-            { label: `Nghe lại Đáp án nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 900 }
-          );
-        }
-        return quickSteps;
+          { label: `Đáp án đúng nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 850 }
+        ];
       }
 
-      // Chế độ Podcast mẹo nhanh (KHÔNG dịch nghĩa câu hỏi & đáp án — chỉ nhấn từ hỏi + chốt đáp án + giải thích MẸO!)
-      // Nếu bật trickOnly: CHỈ đọc đáp án CHẮC CHẮN ĐÚNG & đáp án sai có mẹo LOẠI 1 giây (bỏ câu lạc đề gây loãng!)
+      // Chế độ Podcast 100% Tiếng Anh (KHÔNG đọc tiếng Việt / KHÔNG đọc giải thích gây loãng tai!)
+      // Nếu bật trickOnly: CHỈ đọc đáp án CHẮC CHẮN ĐÚNG & đáp án sai có mẹo LOẠI 1 giây
       const activeOptions = trickOnly
         ? q.options.filter(o => o.key === q.answer || isP2HardTrickWrong(o))
         : q.options;
 
       const steps = [
-        { label: `Báo số câu (🇻🇳 Việt)`, text: `Câu số ${displayNum}.`, acc: 'VI', rate: viRate, pause: 420 },
-        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 620 }
+        { label: `Number ${displayNum} (${qSp.badge})`, text: `Number ${displayNum}.`, acc: qSp, rate: Math.min(p2Speed, 1.0), pause: 340 },
+        { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 580 }
       ];
 
       activeOptions.forEach((opt, i) => {
@@ -6160,38 +6134,30 @@
         });
       });
 
-      // Chốt đáp án + nhấn mạnh đúng từ khóa đầu câu cần bắt (KHÔNG dịch nghĩa câu hỏi & đáp án!)
+      // Chốt chữ cái đáp án đúng bằng tiếng Anh thuần, sau đó đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)
       steps.push({
-        label: `Chốt đáp án ${q.answer} (🇻🇳 Việt)`,
-        text: cueSpeech ? `Đáp án ${q.answer}. Cần bắt:` : `Đáp án đúng là ${q.answer}.`,
-        acc: 'VI',
-        rate: viRate,
-        pause: 240
+        label: `Chốt đáp án (${q.answer}). (${ansSp.badge})`,
+        text: `${q.answer}.`,
+        acc: ansSp,
+        rate: Math.min(p2Speed, 0.95),
+        pause: 320
       });
 
-      if (cueSpeech) {
-        steps.push({
-          label: `Nhấn từ hỏi chậm (${qSp.badge})`,
-          text: cueSpeech,
-          acc: qSp,
-          rate: slowRate,
-          pause: 360
-        });
-      }
-
-      // Gộp toàn bộ mẹo chốt & gạch bẫy vào ĐÚNG 1 lần đọc duy nhất (q.tip) — không lặp lại 2 lần gây loãng!
-      if (readTip && q.tip) {
-        pushBilingualSteps(steps, `Mẹo: ${q.tip}.`, 'Giải thích Mẹo', ansSp, viRate, enExplainRate, repeatBest ? 420 : 1000, 'p2');
-      }
-
-      // Sau khi giải thích xong: đọc lại Câu hỏi (chậm → nhanh) + Đáp án đúng (chậm → nhanh) để ghim thuận tai!
       if (repeatBest) {
         steps.push(
           { label: `Nghe lại Câu hỏi chậm (${qSp.badge} ${slowRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: slowRate, pause: 360 },
-          { label: `Nghe lại Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 480 },
+          { label: `Nghe lại Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 460 },
           { label: `Nghe lại Đáp án (${q.answer}). chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 360 },
-          { label: `Nghe lại Đáp án (${q.answer}). nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 1000 }
+          { label: `Nghe lại Đáp án (${q.answer}). nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 950 }
         );
+      } else {
+        steps.push({
+          label: `Nghe lại Đáp án (${q.answer}). (${ansSp.badge})`,
+          text: best.text,
+          acc: ansSp,
+          rate: p2Speed,
+          pause: 900
+        });
       }
       return steps;
     }
