@@ -2901,15 +2901,53 @@
           </div>
         </div>
 
-        <div class="p1-panel">
-          <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
-            🛟 Kho 20 Câu "Vạn năng" & Keyword bắt âm chốt nhanh (Đúng 80–100% ở câu hỏi!)
+        <div class="p1-panel" style="gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:1rem; font-weight:800; color:var(--text-main);">
+                🛟 Kho 20 Câu "Vạn năng" & Keyword bắt âm chốt nhanh (Đúng 80–100% ở câu hỏi!)
+              </div>
+              <div style="font-size:0.82rem; color:var(--text-muted); margin-top:3px;">
+                Không cần nghe hiểu hết cả câu — chỉ cần tai bắt trúng <strong>🔑 Keyword màu xanh</strong>. <strong>⚠️ Lưu ý:</strong> Chỉ áp dụng khi đề là <strong>CÂU HỎI thật</strong> (không dùng mẹo <em>Check with / website</em> cho câu trần thuật kể chuyện!).
+              </div>
+            </div>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">
-            Không cần nghe hiểu hết cả câu — chỉ cần tai bắt trúng <strong>🔑 Keyword màu xanh</strong> (bấm 🇺🇸 / 🇬🇧
-            để nghe quen âm). <strong>⚠️ Lưu ý:</strong> Chỉ áp dụng khi đề là <strong>CÂU HỎI thật</strong> (không dùng
-            mẹo <em>Check with / website</em> cho câu trần thuật kể chuyện!).
+
+          <!-- BỘ PHÁT NGHE THỤ ĐỘNG RIÊNG CHO 20 CÂU VẠN NĂNG (TÁCH BIỆT HOÀN TOÀN VỚI NGHE Q&A) -->
+          <div style="display:flex; flex-direction:column; gap:9px; padding:11px 13px; border-radius:10px; background:var(--bg-primary); border:1px solid var(--border-color);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btnP2UnivPlay" onclick="toggleP2UnivPassive()">
+                🎧 Nghe thụ động 20 câu Vạn năng (Ngẫu nhiên đủ 20 câu)
+              </button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="p1-pill active" id="p2UnivOrdRandom" onclick="setP2UnivOrder('random')">🔀 Ngẫu nhiên đủ 20 câu</button>
+                <button type="button" class="p1-pill" id="p2UnivOrdSeq" onclick="setP2UnivOrder('seq')">📋 Thứ tự 1 → 20</button>
+              </div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-main); font-weight:700;">
+              🎵 Nhịp đọc riêng (Cẩm nang Nghe là Chọn): Tiếng Anh NHANH → Tiếng Anh CHẬM → Nghĩa Tiếng Việt → Đọc lại Tiếng Anh (đổi giọng khác)
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted);">
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" id="chkP2UnivMultiVoice" checked style="accent-color:var(--accent);" />
+                <span>🔀 Đổi đa giọng ngẫu nhiên (US / UK / AU)</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" id="chkP2UnivLoop" style="accent-color:var(--accent);" />
+                <span>🔁 Lặp lại khi hết 20 câu</span>
+              </label>
+            </div>
+            <div id="p2UnivNowPlayingBar"
+              style="display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 12px; border-radius:8px; background:var(--accent-glow); border:1px solid var(--accent); font-size:0.83rem;">
+              <div id="p2UnivNowPlayingText" style="font-weight:700; color:var(--accent);">🎧 Đang phát 20 câu Vạn năng...</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="p1-mini-btn" onclick="skipP2UnivNext()">⏭ Câu kế</button>
+                <button type="button" class="p1-mini-btn" onclick="stopP2UnivPassive()"
+                  style="color:var(--wrong); border-color:var(--wrong);">⏹ Dừng</button>
+              </div>
+            </div>
           </div>
+
           <div class="p2-guide-grid" id="p2UniversalGrid"></div>
         </div>
 
@@ -5791,6 +5829,7 @@
         clearTimeout(p2ChainTimer);
         p2ChainTimer = null;
       }
+      if (typeof stopP2UnivPassive === 'function') stopP2UnivPassive(true);
       highlightP2PassiveCard(null);
       // Dừng engine audio dùng chung mà không vòng lặp vô hạn
       p1AudioRunToken++;
@@ -5808,8 +5847,8 @@
       if (btnPas) {
         const ordLbl = p2PasOrderMode === 'random' ? 'Ngẫu nhiên đủ 100%' : 'Theo nhóm 1 → hết';
         btnPas.textContent = (p2PasStyle === 'podcast')
-          ? `🎙️ Bắt đầu Podcast tự giải đề (${ordLbl})`
-          : `🎧 Bắt đầu nghe nhanh (${ordLbl})`;
+          ? `🎙️ Bắt đầu Podcast thuần tiếng Anh (${ordLbl})`
+          : `🎧 Bắt đầu nghe nhanh thuần tiếng Anh (${ordLbl})`;
         btnPas.classList.add('btn-primary');
       }
       const bar = document.getElementById('p2NowPlayingBar');
@@ -6299,17 +6338,250 @@
       });
     }
 
+    // ==================== BỘ PHÁT NGHE THỤ ĐỘNG RIÊNG CHO 20 CÂU VẠN NĂNG (NGHE LÀ CHỌN) ====================
+    let p2UnivPassiveActive = false;
+    let p2UnivRunToken = 0;
+    let p2UnivTimer = null;
+    let p2UnivSkipFn = null;
+    let p2UnivOrderMode = 'random'; // 'random' | 'seq'
+
+    function getP2UnivFlatList() {
+      const flat = [];
+      let idx = 0;
+      (window.PART2_UNIVERSAL || []).forEach(g => {
+        (g.items || []).forEach(it => {
+          flat.push({ idx: idx++, group: g.group, ...it });
+        });
+      });
+      return flat;
+    }
+
+    function highlightP2UnivCard(activeIdx) {
+      document.querySelectorAll('#p2UniversalGrid .p2-univ-item').forEach(el => {
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+        el.style.background = 'var(--bg-primary)';
+      });
+      if (activeIdx === null || activeIdx === undefined) return;
+      const el = document.getElementById(`p2UnivItem_${activeIdx}`);
+      if (el) {
+        el.style.borderColor = 'var(--accent)';
+        el.style.boxShadow = '0 0 0 2px var(--accent-glow)';
+        el.style.background = 'var(--accent-glow)';
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function updateP2UnivBar(msg) {
+      const bar = document.getElementById('p2UnivNowPlayingBar');
+      const txt = document.getElementById('p2UnivNowPlayingText');
+      if (bar) bar.style.display = 'flex';
+      if (txt) txt.textContent = msg;
+    }
+
+    function stopP2UnivPassive(skipSharedCancel = false) {
+      p2UnivRunToken++;
+      p2UnivPassiveActive = false;
+      p2UnivSkipFn = null;
+      if (p2UnivTimer) {
+        clearTimeout(p2UnivTimer);
+        p2UnivTimer = null;
+      }
+      highlightP2UnivCard(null);
+      if (!skipSharedCancel) {
+        p1AudioRunToken++;
+        if (p1SpeakTimer) { clearTimeout(p1SpeakTimer); p1SpeakTimer = null; }
+        clearCurrentHtmlAudio();
+        window._p1ActiveUtterance = null;
+        if (hasNativeSpeech()) {
+          try { window.speechSynthesis.cancel(); } catch (e) { }
+        }
+      }
+      const btn = document.getElementById('btnP2UnivPlay');
+      if (btn) {
+        const ordLbl = p2UnivOrderMode === 'random' ? 'Ngẫu nhiên đủ 20 câu' : 'Thứ tự 1 → 20';
+        btn.textContent = `🎧 Nghe thụ động 20 câu Vạn năng (${ordLbl})`;
+        btn.classList.add('btn-primary');
+      }
+      const bar = document.getElementById('p2UnivNowPlayingBar');
+      if (bar) bar.style.display = 'none';
+    }
+
+    function setP2UnivOrder(mode) {
+      stopP2UnivPassive();
+      p2UnivOrderMode = mode;
+      document.getElementById('p2UnivOrdRandom')?.classList.toggle('active', mode === 'random');
+      document.getElementById('p2UnivOrdSeq')?.classList.toggle('active', mode === 'seq');
+      const btn = document.getElementById('btnP2UnivPlay');
+      if (btn) {
+        const ordLbl = mode === 'random' ? 'Ngẫu nhiên đủ 20 câu' : 'Thứ tự 1 → 20';
+        btn.textContent = `🎧 Nghe thụ động 20 câu Vạn năng (${ordLbl})`;
+      }
+    }
+
+    function skipP2UnivNext() {
+      if (typeof p2UnivSkipFn === 'function') p2UnivSkipFn();
+    }
+
+    function buildP2UnivSteps(it) {
+      const useMulti = document.getElementById('chkP2UnivMultiVoice')?.checked;
+      const fastRate = Math.min(Math.max(p2Speed * 1.08, 1.02), 1.25);
+      const slowRate = Math.max(Math.min(p2Speed * 0.78, 0.84), 0.68);
+      const viRate = Math.min(Math.max(p2Speed * 1.38, 1.3), 1.6);
+
+      const sp1 = useMulti
+        ? pickEtsSpeaker(p2AccentPref === 'mix' ? 'mix' : p2AccentPref)
+        : pickEtsSpeaker(p2AccentPref === 'mix' ? 'US' : p2AccentPref);
+      const sp2 = useMulti
+        ? pickEtsSpeaker(p2AccentPref === 'mix' ? 'mix' : p2AccentPref, { excludeAccent: sp1.accent, excludeKey: sp1.key })
+        : sp1;
+
+      // Nhịp chuẩn theo yêu cầu: EN nhanh → EN chậm → Nghĩa Việt → Đọc lại EN (đổi giọng khác)
+      return [
+        { label: `EN nhanh (${sp1.badge} ${fastRate.toFixed(2)}x)`, text: it.en, acc: sp1, rate: fastRate, pause: 340 },
+        { label: `EN chậm (${sp1.badge} ${slowRate.toFixed(2)}x)`, text: it.en, acc: sp1, rate: slowRate, pause: 380 },
+        { label: `Nghĩa Việt (🇻🇳 nhanh)`, text: `${cleanViForSpeech(it.vi)}.`, acc: 'VI', rate: viRate, pause: 420 },
+        { label: `Đọc lại EN (${sp2.badge} ${p2Speed.toFixed(2)}x)`, text: it.en, acc: sp2, rate: p2Speed, pause: 850 }
+      ];
+    }
+
+    function playP2UnivSingle(itemIdx) {
+      unlockSharedAudio();
+      const flat = getP2UnivFlatList();
+      const it = flat.find(x => x.idx === itemIdx);
+      if (!it) return;
+      stopP2Audio();
+      p2UnivPassiveActive = true;
+      const token = ++p2UnivRunToken;
+      const btn = document.getElementById('btnP2UnivPlay');
+      if (btn) {
+        btn.textContent = '⏹ Dừng nghe 20 câu Vạn năng';
+        btn.classList.remove('btn-primary');
+      }
+      highlightP2UnivCard(it.idx);
+      p2UnivSkipFn = () => {
+        if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+        const nextIdx = (itemIdx + 1) % flat.length;
+        playP2UnivSingle(nextIdx);
+      };
+
+      const steps = buildP2UnivSteps(it);
+      let sIdx = 0;
+      function runStep() {
+        if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+        if (sIdx >= steps.length) {
+          stopP2UnivPassive();
+          return;
+        }
+        const st = steps[sIdx];
+        updateP2UnivBar(`🎧 Câu #${it.idx + 1}/20 (🔑 ${it.kw || 'Vạn năng'}) — ${st.label}`);
+        speakP1Text(st.text, st.acc, st.rate, () => {
+          if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+          sIdx++;
+          p2UnivTimer = setTimeout(() => {
+            p2UnivTimer = null;
+            runStep();
+          }, st.pause);
+        });
+      }
+      runStep();
+    }
+
+    function toggleP2UnivPassive() {
+      if (p2UnivPassiveActive) {
+        stopP2UnivPassive();
+        return;
+      }
+      unlockSharedAudio();
+      stopP2Audio();
+      let list = getP2UnivFlatList();
+      if (list.length === 0) return;
+
+      p2UnivPassiveActive = true;
+      const token = ++p2UnivRunToken;
+      const btn = document.getElementById('btnP2UnivPlay');
+      if (btn) {
+        btn.textContent = '⏹ Dừng nghe 20 câu Vạn năng';
+        btn.classList.remove('btn-primary');
+      }
+
+      if (p2UnivOrderMode === 'random') {
+        list = [...list];
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+
+      let curIdx = 0;
+      function playItem() {
+        if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+        if (curIdx >= list.length) {
+          if (document.getElementById('chkP2UnivLoop')?.checked) {
+            if (p2UnivOrderMode === 'random') {
+              for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+              }
+            }
+            curIdx = 0;
+            playItem();
+          } else {
+            stopP2UnivPassive();
+          }
+          return;
+        }
+
+        const it = list[curIdx];
+        highlightP2UnivCard(it.idx);
+        const steps = buildP2UnivSteps(it);
+        p2UnivSkipFn = () => {
+          if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+          if (p2UnivTimer) { clearTimeout(p2UnivTimer); p2UnivTimer = null; }
+          p1AudioRunToken++;
+          clearCurrentHtmlAudio();
+          if (hasNativeSpeech()) { try { window.speechSynthesis.cancel(); } catch (e) { } }
+          curIdx++;
+          playItem();
+        };
+
+        let sIdx = 0;
+        function runStep() {
+          if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+          if (sIdx >= steps.length) {
+            curIdx++;
+            playItem();
+            return;
+          }
+          const st = steps[sIdx];
+          updateP2UnivBar(`🎧 Vạn năng (${curIdx + 1}/${list.length} • 🔑 ${it.kw || 'Chọn'}) — ${st.label}`);
+          speakP1Text(st.text, st.acc, st.rate, () => {
+            if (!p2UnivPassiveActive || token !== p2UnivRunToken) return;
+            sIdx++;
+            p2UnivTimer = setTimeout(() => {
+              p2UnivTimer = null;
+              runStep();
+            }, st.pause);
+          });
+        }
+        runStep();
+      }
+      playItem();
+    }
+
     function renderPart2Guide() {
       // 1. Kho 20 câu vạn năng & keyword bắt âm chuẩn ETS / Study4
       const univEl = document.getElementById('p2UniversalGrid');
       if (univEl && window.PART2_UNIVERSAL) {
+        let uSeq = 0;
         univEl.innerHTML = window.PART2_UNIVERSAL.map(g => `
           <div class="p1-card" style="padding:12px 14px; gap:8px;">
             <div style="font-size:0.88rem; font-weight:800; color:var(--accent);">${escapeHtml(g.group)}</div>
             ${g.items.map(it => {
+          const itemIdx = uSeq++;
           const safeJs = it.en.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
           return `
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
+                <div id="p2UnivItem_${itemIdx}" class="p2-univ-item" style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color); transition:border-color 0.2s, background 0.2s;">
                   <div style="display:flex; flex-direction:column; gap:3px;">
                     ${it.kw ? `<div><span class="th-chip" style="font-size:0.74rem; padding:1px 7px;">🔑 ${escapeHtml(it.kw)}</span></div>` : ''}
                     <div style="font-size:0.86rem; font-weight:700; color:var(--text-main);">"${escapeHtml(it.en)}"</div>
@@ -6317,6 +6589,7 @@
                     ${it.cue ? `<div style="font-size:0.75rem; color:var(--accent); font-weight:600;">👂 ${escapeHtml(it.cue)}</div>` : ''}
                   </div>
                   <div class="p1-speak-pair">
+                    <button type="button" class="p1-mini-btn" onclick="playP2UnivSingle(${itemIdx})" title="Nghe 4 nhịp: EN nhanh → EN chậm → Việt → EN">🎧</button>
                     <button type="button" class="p1-mini-btn" onclick="speakP2Snippet('${safeJs}', 'US')" title="Nghe giọng Mỹ">🇺🇸</button>
                     <button type="button" class="p1-mini-btn" onclick="speakP2Snippet('${safeJs}', 'UK')" title="Nghe giọng Anh">🇬🇧</button>
                   </div>
