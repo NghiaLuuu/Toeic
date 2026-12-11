@@ -4273,18 +4273,7 @@
       document.getElementById('theoryModalHeading').textContent = 'Sổ tay lý thuyết TOEIC 450+';
 
       let jumpPillsHtml = '';
-      if (activeTheoryTab === 'quickmap') {
-        const fwAll = window.PART5_FRAMEWORKS || [];
-        const cntWf = fwAll.filter(x => x.cat === 'wordform').length;
-        const cntVb = fwAll.filter(x => x.cat === 'verb').length;
-        const cntCn = fwAll.filter(x => x.cat === 'connector').length;
-        jumpPillsHtml = `
-          <button type="button" class="p1-pill ${quickMapFilter === 'all' ? 'active' : ''}" onclick="setQuickMapFilter('all')">Tất cả (${fwAll.length} khung)</button>
-          <button type="button" class="p1-pill ${quickMapFilter === 'wordform' ? 'active' : ''}" onclick="setQuickMapFilter('wordform')">🏷️ Cụm N, Linking & Từ loại (${cntWf})</button>
-          <button type="button" class="p1-pill ${quickMapFilter === 'verb' ? 'active' : ''}" onclick="setQuickMapFilter('verb')">⚙️ Động từ & Mở đầu (${cntVb})</button>
-          <button type="button" class="p1-pill ${quickMapFilter === 'connector' ? 'active' : ''}" onclick="setQuickMapFilter('connector')">🔗 Ghép câu & Khung cố định (${cntCn})</button>
-        `;
-      } else {
+      if (activeTheoryTab !== 'quickmap') {
         const source = (activeTheoryTab === 'core')
           ? (window.THEORIES_CORE || window.THEORIES_P5 || {})
           : (window.THEORIES_P6_SPECIAL || window.THEORIES_P6 || {});
@@ -4305,7 +4294,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn ${activeTheoryTab === 'quickmap' ? 'btn-primary' : ''}" onclick="switchTheoryTab('quickmap')">
-                🧭 Khung câu & Mẹo nhận biết (Part 5)
+                🧭 4 Bước đọc vị câu (Part 5)
               </button>
               <button type="button" class="btn ${activeTheoryTab === 'core' ? 'btn-primary' : ''}" onclick="switchTheoryTab('core')">
                 📘 Ngữ pháp chi tiết (21 quy tắc)
@@ -4320,13 +4309,15 @@
               </button>
             ` : ''}
           </div>
-          <div class="theory-search-wrap">
-            <input type="text" class="theory-search-input" id="theorySearchInput"
-              value="${escapeHtml(theorySearchQuery)}"
-              oninput="onTheorySearchInput(this.value)"
-              placeholder="${activeTheoryTab === 'quickmap' ? '🔍 Tìm theo khung câu / mẹo (VD: 1 động từ, cắt giới từ, linking, đuôi -s, to be, whose...)' : '🔍 Tìm xuyên cả 2 tab (VD: linking, -al, however, between, where, Date, eligible...)'}" />
-          </div>
-          <div class="theory-jump-bar">${jumpPillsHtml}</div>
+          ${activeTheoryTab !== 'quickmap' ? `
+            <div class="theory-search-wrap">
+              <input type="text" class="theory-search-input" id="theorySearchInput"
+                value="${escapeHtml(theorySearchQuery)}"
+                oninput="onTheorySearchInput(this.value)"
+                placeholder="🔍 Tìm xuyên cả 2 tab (VD: linking, -al, however, so that, Alternatively, roughly...)" />
+            </div>
+            <div class="theory-jump-bar">${jumpPillsHtml}</div>
+          ` : ''}
           <div id="theoryCardsContainer"></div>
         </div>
       `;
@@ -4340,32 +4331,17 @@
 
       const q = theorySearchQuery.trim().toLowerCase();
 
-      // Tab 1: 4 Bước đọc vị khung câu + 8 Khung cấu trúc phổ biến nhất lọc từ 258 câu Part 5
+      // Tab 1: Chỉ giữ 4 Bước đọc vị câu Part 5 gọn nhẹ (không lặp lại lý thuyết chi tiết bên Tab 2)
       if (activeTheoryTab === 'quickmap') {
         const allSteps = window.PART5_SENTENCE_STEPS || [];
-        const allFws = window.PART5_FRAMEWORKS || [];
-        const matchedSteps = allSteps.filter(st => {
-          if (quickMapFilter !== 'all' && !q) return false;
-          if (!q) return true;
-          return `${st.step} ${st.title} ${(st.points || []).join(' ')}`.toLowerCase().includes(q);
-        });
-        const matchedFws = allFws.filter(fw => {
-          if (quickMapFilter !== 'all' && fw.cat !== quickMapFilter) return false;
-          if (!q) return true;
-          return `${fw.title} ${fw.freq} ${fw.skeleton} ${(fw.flips || []).join(' ')} ${fw.example}`.toLowerCase().includes(q);
-        });
-        if (matchedSteps.length === 0 && matchedFws.length === 0) {
-          container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">Không tìm thấy khung câu / mẹo khớp với "${escapeHtml(theorySearchQuery)}".</div>`;
-          return;
-        }
-        const stepsHtml = matchedSteps.length > 0 ? `
-          <div style="margin-bottom:18px;">
+        container.innerHTML = `
+          <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border-color);">
               <span style="font-size:1.05rem;">⚡</span>
-              <span style="font-size:0.9rem; font-weight:800; color:var(--text-main); text-transform:uppercase;">Phần 1: 4 Bước đọc vị cấu trúc 1 câu Part 5 trong 5 giây (Không cần dịch)</span>
+              <span style="font-size:0.9rem; font-weight:800; color:var(--text-main); text-transform:uppercase;">4 Bước đọc vị cấu trúc 1 câu Part 5 trong 5 giây (Không cần dịch)</span>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
-              ${matchedSteps.map(st => `
+              ${allSteps.map(st => `
                 <div class="theory-box" style="margin-bottom:0; padding:12px 14px;">
                   <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
                     <span class="th-chip" style="font-size:0.74rem; padding:2px 8px;">${escapeHtml(st.step)}</span>
@@ -4377,38 +4353,13 @@
                 </div>
               `).join('')}
             </div>
-          </div>
-        ` : '';
-
-        const fwsHtml = matchedFws.length > 0 ? `
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border-color);">
-              <span style="font-size:1.05rem;">🧩</span>
-              <span style="font-size:0.9rem; font-weight:800; color:var(--text-main); text-transform:uppercase;">Phần 2: 8 Khung cấu trúc ra nhiều nhất (lọc từ 258 câu Part 5 thật — đổi 1 chữ sau → đổi đáp án)</span>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              ${matchedFws.map(fw => `
-                <div class="theory-box" style="margin-bottom:0; padding:13px 15px;">
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-                    <strong style="font-size:0.92rem; color:var(--accent);">${escapeHtml(fw.title)}</strong>
-                    <span class="th-chip" style="font-size:0.74rem; padding:2px 9px;">📊 ${escapeHtml(fw.freq)}</span>
-                  </div>
-                  <div style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; color:var(--text-main); background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:7px 10px; margin-bottom:8px; overflow-x:auto;">
-                    ${escapeHtml(fw.skeleton)}
-                  </div>
-                  <div style="display:flex; flex-direction:column; gap:4px; font-size:0.84rem; color:var(--text-main); line-height:1.5; margin-bottom:7px;">
-                    ${(fw.flips || []).map(fl => `<div>▸ ${escapeHtml(fl)}</div>`).join('')}
-                  </div>
-                  <div style="font-size:0.82rem; color:var(--correct); font-style:italic; font-weight:600;">
-                    ✅ Câu thật Part 5: ${escapeHtml(fw.example)}
-                  </div>
-                </div>
-              `).join('')}
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" onclick="switchTheoryTab('core')" style="font-size:0.84rem;">
+                📘 Xem chi tiết 21 quy tắc ngữ pháp →
+              </button>
             </div>
           </div>
-        ` : '';
-
-        container.innerHTML = stepsHtml + fwsHtml;
+        `;
         return;
       }
       // Khi đang tìm kiếm → tìm xuyên CẢ 2 tab (Ngữ pháp lõi + Đặc sản Part 6) để không bao giờ báo 0 kết quả oan!
