@@ -237,8 +237,9 @@ const groupTheories = {
       "● 3. 4 Động từ hay ra theo sau bởi [ V-ing ]: consider, recommend, suggest, avoid — VD: consider expanding / recommend booking early / suggest revising the draft / avoid making errors.\n" +
       "⚠️ Bẫy #3 — Câu ĐÃ CÓ V chính rồi (Luật 1 câu = 1 V chia thì — KHÔNG có từ nối):\n" +
       "  • GẠCH NGAY mọi đáp án chia thì (V-s, V-ed, had V3, will V)! Rồi soi ngay SAU chỗ trống:\n" +
-      "  • Sau có Tân ngữ (Cụm N, không có 'of') → ưu tiên [ to + V-bare ] (chỉ mục đích: để làm gì) hoặc [ V-ing ] (chủ động) — VD: will contact each supplier [ to confirm ] the delayed shipments (loại 'confirms', 'had confirmed' vì đã có 'will contact', loại N 'confirmation' vì sau không có 'of').\n" +
-      "  • Sau là Giới từ / Dấu câu (không có Tân ngữ) → chọn [ V3/ed ] (rút gọn bị động) — VD: the report [ submitted ] by Ms. Park."
+      "  • Sau là Cụm Danh từ đứng liền → ưu tiên [ to + V-bare ] hoặc [ V-ing ] — VD: will contact each supplier [ to confirm ] the delayed shipments (gạch Danh từ 'confirmation' vì thiếu 'of'!).\n" +
+      "  • Sau là by / in / on / at / dấu câu (không có Tân ngữ) → chọn [ V3/ed ] bị động rút gọn — VD: the report [ submitted ] by Ms. Park.\n" +
+      "  • Lưu ý: Nếu trước là 'the / a / Giới từ' và sau là 'of + Danh từ' → chọn [ Danh từ ] — VD: the [ confirmation ] of the order (KHÔNG phải V3/ed!)."
   },
   g4_4: {
     group: "Nhóm 4: Động từ — Chia thì, Thể bị động & Dạng động từ",
@@ -357,44 +358,44 @@ const groupTheories = {
   }
 };
 
-// ==================== TAB 1: KHUNG CÂU & MẸO NHẬN BIẾT CẤU TRÚC PART 5 ====================
-// Không lặp lại bảng đuôi từ/bẫy chi tiết của Tab 2 — chỉ tập trung vào:
-// (A) 4 bước đọc vị khung 1 câu tiếng Anh không cần dịch
-// (B) 8 Khung cấu trúc phổ biến nhất lọc trực tiếp từ 258 câu thật trong part5_data.js
+// ==================== TAB 1: 4 BƯỚC ĐỌC VỊ CÂU PART 5 (NGẮN GỌN, DỄ HIỂU) ====================
 const PART5_SENTENCE_STEPS = [
   {
     step: "Bước 1",
-    title: "Nhìn 4 ĐÁP ÁN trước (2 giây) để biết bài hỏi cái gì",
+    title: "Nhìn 4 ĐÁP ÁN trước (2 giây) để biết nên làm kiểu gì",
     points: [
-      "4 đáp án cùng gốc từ khác đuôi (productive / productively / production / produce) → Bài Từ loại (dùng Khung 1–3 bên dưới, KHÔNG dịch câu).",
-      "4 đáp án cùng động từ khác thì/dạng (confirms / had confirmed / to confirm / confirming) → Bài Động từ (chuyển thẳng Bước 2).",
-      "4 đáp án khác nghĩa hẳn nhau → Bài Từ vựng (quá 15 giây không biết nghĩa → lụi nhanh để giữ thời gian cho câu dễ)."
+      "Cùng gốc từ, khác đuôi (VD: direct / direction / directly / directing) → Bài Từ loại (KHÔNG cần dịch, dùng Bước 3 & 4 rồi soi Tab Ngữ pháp chi tiết).",
+      "Cùng 1 động từ, khác thì / khác dạng (VD: confirm / confirms / confirmed / to confirm) → Bài Động từ (chuyển thẳng Bước 2).",
+      "4 từ khác hẳn nhau (VD: engage / undergo / absorb / overwhelm) → Bài Từ vựng (quá 15 giây không biết nghĩa → lụi nhanh chuyển câu!)."
     ]
   },
   {
     step: "Bước 2",
-    title: "Luật sắt '1 mệnh đề = 1 Động từ chính CHIA THÌ' & 4 dấu hiệu nhận ra V chính",
+    title: "Đếm xem câu ĐÃ CÓ Động từ chính chưa (1 câu chỉ có 1 Động từ chia thì)",
     points: [
-      "Cách nhận ra Động từ chính mà không cần dịch — chỉ cần tìm 1 trong 4 dấu hiệu: (1) is / are / was / were; (2) will / can / could / must / should / may + V; (3) has / have / had + V3; (4) từ thêm -ed (reviewed, launched) hoặc thêm -s/-es (processes, posts) đứng ngay sau Chủ ngữ.",
-      "CHƯA có V chính → bắt buộc điền [ V CHIA THÌ ] (gạch ngay 'to V' & 'V-ing' đứng trơ 1 mình).",
-      "ĐÃ có V chính rồi (và không có từ nối and / because / although / who / which...) → GẠCH SẠCH mọi V chia thì! Chỉ còn chọn dạng phụ: có Tân ngữ (không có 'of') → [ to-V / V-ing ]; không có Tân ngữ → [ V3/ed ]."
+      "4 dấu hiệu nhận ra Động từ chính mà không cần dịch: (1) is / are / was / were; (2) will / can / must / should + V; (3) has / have / had + V3; (4) từ đuôi -ed hoặc -s đứng sau Chủ ngữ.",
+      "CHƯA có Động từ chính → bắt buộc chọn [ Động từ chia thì ] (gạch ngay 'to V' & 'V-ing' đứng trơ 1 mình).",
+      "ĐÃ có Động từ chính rồi (không có từ nối and / because / who / which...) → GẠCH SẠCH mọi Động từ chia thì! Rồi nhìn ngay sau chỗ trống:",
+      "  ↳ Sau là Cụm Danh từ đứng liền → chọn [ to V ] hoặc [ V-ing ] (VD: will contact suppliers [ to confirm ] the order — gạch Danh từ 'confirmation' vì thiếu 'of'!).",
+      "  ↳ Sau là by / in / on / at / dấu câu (không có vật phía sau) → chọn [ V3/ed ] bị động rút gọn (VD: the report [ submitted ] by Ms. Park).",
+      "  ↳ Lưu ý: Nếu trước là 'the / a / Giới từ' và sau là 'of + Danh từ' → chọn [ Danh từ ] (VD: the [ confirmation ] of the order — KHÔNG phải V3/ed!)."
     ]
   },
   {
     step: "Bước 3",
-    title: "Mẹo 'Cắt râu ria' — Bỏ mọi cụm Giới từ để lộ khung thật S + V + O",
+    title: "Bỏ cụm Giới từ để câu ngắn gọn, lộ ngay khung chính",
     points: [
-      "Mọi cụm bắt đầu bằng Giới từ (of, in, at, on, for, with, by, during, through, across, before, after) đều là phần phụ bổ sung — tạm che hết đi!",
-      "Ví dụ thật (p5_25): 'The operations department [at Harnett Industrial] is ___ modernizing its supply-chain network.' → Bỏ [at Harnett Industrial] lộ ngay khung: S + is ___ modernizing + O → kẹp giữa 'is' và 'modernizing' chốt ngay Trạng từ (progressively)!"
+      "Mọi cụm bắt đầu bằng of / in / at / on / for / with / by / during / through đều là phần phụ → tạm che đi để lộ rõ Chủ ngữ + Động từ + Tân ngữ.",
+      "VD: 'The team [at Harnett Industrial] is ___ modernizing its network.' → Bỏ [at Harnett Industrial] đi là thấy ngay 'is ___ modernizing' → kẹp giữa 2 động từ chốt Trạng từ (progressively)!"
     ]
   },
   {
     step: "Bước 4",
-    title: "Mẹo 'CHE chỗ trống' + Soi đuôi -s (Khỏi học nội/ngoại động từ, diệt lỗi lộn N vs Adv!)",
+    title: "Mẹo chống lộn Danh từ vs Trạng từ (chống kẹp quá tay Nhóm 0)",
     points: [
-      "CHE chỗ trống lại: bỏ đi thấy câu bị CỤT ('cần cái gì?', 'nộp cái gì?') → điền [ Danh từ ] | bỏ đi câu ĐÃ ĐỦ S + V (+ O) → điền [ Trạng từ -ly ].",
-      "Soi đuôi -s ngay trước chỗ trống: ĐÃ có V chính + ngay trước chỗ trống là N số nhiều đuôi -s (requests, orders, inquiries — trừ 3 phòng ban: sales, operations, human resources; và nhớ sở hữu cách s' như customers' là MỞ ĐẦU cụm N) → Cụm N đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]!",
-      "Chỉ cần nhớ 8 Động từ 'tự đủ nghĩa' (rise/increase/grow, fall/decline, arrive, happen/occur, expire, work/operate): sau nó là Giới từ/Dấu câu → điền [ Trạng từ -ly ] (Sales rose sharply), và CẤM chọn bị động 'be + V3'!"
+      "Mẹo lấy tay CHE chỗ trống: Che đi thấy câu bị CỤT (VD: submit their [___] through) → thiếu [ Danh từ ] (requests) | Che đi câu ĐÃ ĐỦ Ý rồi (VD: submit their checkout requests [___] through) → chốt [ Trạng từ -ly ] (directly).",
+      "Mẹo soi đuôi -s ngay trước chỗ trống: Câu đã có Động từ chính + ngay trước là danh từ số nhiều đuôi -s (requests, orders, payments) → Cụm Danh từ đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]! (Chú ý: có dấu nháy s' như customers' ___ là sở hữu → vẫn điền Danh từ.)",
+      "8 động từ tự đủ nghĩa (rise/grow, fall, arrive, happen/occur, expire, work/operate): không cần vật phía sau → sau là Giới từ/Dấu câu thì chọn [ Trạng từ -ly ] (VD: Sales rose sharply) và KHÔNG chọn bị động 'be + V3'."
     ]
   }
 ];
