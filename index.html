@@ -2844,7 +2844,7 @@
           <div
             style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.8rem; color:var(--text-muted); padding:7px 10px; border-radius:8px; background:var(--bg-primary); border:1px solid var(--border-color);">
             <strong style="color:var(--text-main);" id="p2PasCadenceHint">🎙️ Nhịp Podcast (100% Tiếng Anh — Không tiếng Việt): Number X
-              → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ 3s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)</strong>
+              → Q (Giọng 1) → A, B, C (Giọng 2) → Chờ 3s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)</strong>
             <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; width:100%;">
               <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" id="chkP2PasUK" checked style="accent-color:var(--accent);" />
@@ -5996,7 +5996,7 @@
           return `
                   <div class="p2-transcript-item ${isAns ? 'is-answer' : ''}" style="padding:8px 10px; ${isSkippedFiller ? 'opacity:0.42; border-style:dashed;' : ''}">
                     <div class="p1-example-en ${maskCls}" style="font-size:0.87rem; color:${isAns ? 'var(--correct)' : 'var(--text-main)'};">
-                      <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} (${opt.key}).</strong> ${escapeHtml(opt.text)}
+                      <strong>${isAns ? '✅' : (isSkippedFiller ? '⏭' : '✕')} ${opt.key}.</strong> ${escapeHtml(opt.text)}
                       ${isSkippedFiller ? `<span style="font-size:0.72rem; font-weight:600; color:var(--text-muted); margin-left:6px;">(Bỏ qua khi nghe thụ động — không có mẹo loại)</span>` : ''}
                     </div>
                   </div>
@@ -6052,7 +6052,7 @@
       if (hint) {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
         hint.textContent = (style === 'podcast')
-          ? `🎙️ Nhịp Podcast (${ordTxt} • 100% Tiếng Anh): Number X → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`
+          ? `🎙️ Nhịp Podcast (${ordTxt} • 100% Tiếng Anh): Number X → Q (Giọng 1) → A, B, C (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`
           : `⚡ Nhịp siêu nhanh (${ordTxt} • 100% Tiếng Anh): Q (chậm → nhanh, Giọng 1) → Đáp án đúng (chậm → nhanh, Giọng 2)`;
       }
       const btnPas = document.getElementById('btnP2PassivePlay');
@@ -6072,7 +6072,7 @@
       const hint = document.getElementById('p2PasCadenceHint');
       if (hint && p2PasStyle === 'podcast') {
         const ordTxt = p2PasOrderMode === 'random' ? 'Ngẫu nhiên không trùng dạng' : 'Theo từng nhóm';
-        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • 100% Tiếng Anh): Number X → Q (Giọng 1) → (A). (B). (C). (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`;
+        hint.textContent = `🎙️ Nhịp Podcast (${ordTxt} • 100% Tiếng Anh): Number X → Q (Giọng 1) → A, B, C (Giọng 2) → Chờ ${p2ThinkSec}s → Chốt chữ cái → Đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)`;
       }
     }
 
@@ -6110,22 +6110,22 @@
         : q.options;
 
       const steps = [
-        { label: `Number ${displayNum} (${qSp.badge})`, text: `Number ${displayNum}.`, acc: qSp, rate: Math.min(p2Speed, 1.0), pause: 340 },
+        { label: `Number ${displayNum} (${qSp.badge})`, text: `Number ${displayNum}`, acc: qSp, rate: Math.min(p2Speed, 1.0), pause: 340 },
         { label: `Đọc Câu hỏi (${qSp.badge})`, text: q.question, acc: qSp, rate: p2Speed, pause: 580 }
       ];
 
       activeOptions.forEach((opt, i) => {
         const isLastOpt = (i === activeOptions.length - 1);
-        // Tách riêng chữ cái A / B / C thành 1 nhịp đọc riêng + nghỉ 360ms để TTS không đọc nối dính vào câu trả lời
+        // Chỉ đọc thuần chữ cái A / B / C (KHÔNG ngoặc, KHÔNG dấu chấm để TTS không bao giờ đọc thành 'dot/period') + nghỉ 360ms
         steps.push({
-          label: `Đọc chữ cái (${opt.key}). (${ansSp.badge})`,
-          text: `${opt.key}.`,
+          label: `Đọc chữ cái ${opt.key} (${ansSp.badge})`,
+          text: opt.key,
           acc: ansSp,
           rate: Math.min(p2Speed, 0.95),
           pause: 360
         });
         steps.push({
-          label: `Đọc đáp án (${opt.key}). (${ansSp.badge})`,
+          label: `Đọc đáp án ${opt.key} (${ansSp.badge})`,
           text: opt.text,
           acc: ansSp,
           rate: p2Speed,
@@ -6134,10 +6134,10 @@
         });
       });
 
-      // Chốt chữ cái đáp án đúng bằng tiếng Anh thuần, sau đó đọc lại Q (chậm → nhanh) + Đáp án đúng (chậm → nhanh)
+      // Chốt chữ cái đáp án đúng thuần (không dấu) + đọc lại Q (chậm → nhanh) & Đáp án đúng (chậm → nhanh)
       steps.push({
-        label: `Chốt đáp án (${q.answer}). (${ansSp.badge})`,
-        text: `${q.answer}.`,
+        label: `Chốt đáp án ${q.answer} (${ansSp.badge})`,
+        text: q.answer,
         acc: ansSp,
         rate: Math.min(p2Speed, 0.95),
         pause: 320
@@ -6147,12 +6147,12 @@
         steps.push(
           { label: `Nghe lại Câu hỏi chậm (${qSp.badge} ${slowRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: slowRate, pause: 360 },
           { label: `Nghe lại Câu hỏi nhanh (${qSp.badge} ${fastRate.toFixed(2)}x)`, text: q.question, acc: qSp, rate: fastRate, pause: 460 },
-          { label: `Nghe lại Đáp án (${q.answer}). chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 360 },
-          { label: `Nghe lại Đáp án (${q.answer}). nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 950 }
+          { label: `Nghe lại Đáp án ${q.answer} chậm (${ansSp.badge} ${slowRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: slowRate, pause: 360 },
+          { label: `Nghe lại Đáp án ${q.answer} nhanh (${ansSp.badge} ${fastRate.toFixed(2)}x)`, text: best.text, acc: ansSp, rate: fastRate, pause: 950 }
         );
       } else {
         steps.push({
-          label: `Nghe lại Đáp án (${q.answer}). (${ansSp.badge})`,
+          label: `Nghe lại Đáp án ${q.answer} (${ansSp.badge})`,
           text: best.text,
           acc: ansSp,
           rate: p2Speed,
