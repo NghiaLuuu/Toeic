@@ -7,6 +7,12 @@ github_key
 
 # Personal study source documents (giữ lại trên máy cá nhân)
 *.pdf
+*.zip
+*.rar
+*.7z
+*.mp3
+*.wav
+*.m4a
 *.xlsx
 *.xls
 *.docx

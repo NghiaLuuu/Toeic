@@ -6,41 +6,41 @@ const PART2_RULES = [
     badge: "🎯 MẸO #1",
     type: "tip",
     title: "Bắt dính 2 chữ đầu tiên (Từ để hỏi)",
-    body: "Đừng cố dịch cả câu! Chỉ cần nghe 2 chữ đầu để bật ra-đa: Where (in/on/at), When (thời gian), Who (tên/phòng ban), Why (Because/To+V), How long (for/about), How often (every/once)."
+    body: "Đừng cố dịch cả câu! Chỉ cần nghe 2 chữ đầu để bật ra-đa: Where (in/on/at), When (thời gian), Who (tên/phòng ban), Why (Because/To+V), How often (every/once), Let's / Would you like (Yes/Sure/Good idea)."
   },
   {
     badge: "🚫 VŨ KHÍ #2",
     type: "trap",
-    title: "Quy tắc Yes/No — Gạch sai trong 1 giây",
-    body: "Câu hỏi thông tin Wh- (Who/Where/When/Why/What/Which/How) hoặc Lựa chọn (A or B?) → GẠCH NGAY đáp án có Yes / No / Sure / Of course (100% sai). Ngoại lệ duy nhất: lời gợi ý 'Why don't we...' / 'How about...' ĐƯỢC dùng Sure/Good idea và KHÔNG dùng Because! Câu Trợ động từ (Do/Did/Has/Will/Can/Isn't...) → ưu tiên Yes/No."
+    title: "Quy tắc Yes / No / OK — Gạch sai 100% trong 1 giây",
+    body: "Câu Wh- (Who/Where/When/Why/What/Which/How) hoặc Lựa chọn (A or B?) → GẠCH NGAY đáp án mở đầu bằng Yes / No / Sure / Of course / OK (chính xác 52/52 = 100% trên ETS 2026!). Câu Mời/Rủ (Let's, Would you like, Could you) & Câu hỏi đuôi (..., right?) → ưu tiên Yes / Sure / OK. ⚠️ SIÊU BẪY ETS 2026: 'No,' là bẫy tới 96% ở nhóm Trần thuật, Mời/Rủ & Câu hỏi đuôi (chỉ dùng cẩn thận ở câu hỏi Yes/No thật!). Ngoại lệ: 'Why don't we/you' được đồng ý bằng Sure/Good idea, nhưng khi từ chối vẫn có thể dùng Because."
   },
   {
     badge: "⚠️ BẪY #3",
     type: "trap",
-    title: "Lặp từ & Gần âm = 85% Bẫy (không cần biết nghĩa!)",
-    body: "Đáp án lặp y hệt từ nổi bật trong câu hỏi (floor plan ↔ this floor, change đồ ↔ change tiền lẻ, panel pin ↔ panel hội đồng) hoặc phát âm na ná (work/walk, copy/coffee, hire/higher) → mạnh dạn gạch bỏ!"
+    title: "Lặp từ & Gần âm = ~83% Bẫy (Trừ câu lựa chọn 'or'!)",
+    body: "Đáp án lặp y hệt từ nổi bật trong câu hỏi hoặc phát âm na ná (work/walk, copy/coffee, park/parking, retreat/tree) → mạnh dạn gạch bỏ (không cần biết nghĩa từ!). ⚠️ Ngoại lệ duy nhất: Câu hỏi lựa chọn 'A or B?' ĐƯỢC PHÉP lặp lại 1 trong 2 phương án A hoặc B ở đáp án đúng."
   },
   {
     badge: "🖐️ KỸ THUẬT #4",
     type: "info",
-    title: "Kỹ thuật 3 ngón tay & 20 Keyword Vạn năng",
-    body: "Nghe A/B/C bấm nút ✕ gạch ngay phương án bẫy. Không nghe hiểu cả câu → bắt 1 trong 20 Keyword vạn năng: '... would know', 'have to ask...', 'takes care of that', 'Let me check', 'Actually...', 'still waiting', 'Not before...' (đúng 80–100% ở câu hỏi!)."
+    title: "20 Câu Vạn năng chuẩn ETS 2026 (Nghe là Chọn — thắng 88–100%!)",
+    body: "Không nghe kịp cả câu → bắt 1 trong 20 mẫu Vạn năng ETS 2026: 'in charge of', 'can help you', 'hasn't been announced yet' (không có No), 'waiting for...', 'out of the office / over budget / busy', 'I'm about to / leaving', 'have time', 'A technician...', 'on their Web site / schedule is posted'."
   }
 ];
 
 const PART2_GROUPS = [
   { id: "p2_wh",     name: "Nhóm 1: Wh- cơ bản (Who, Where, When, Why, What, Which)", short: "1. Wh- cơ bản" },
-  { id: "p2_how",    name: "Nhóm 2: Biến thể HOW (How, How long/often/much/soon/come/about)", short: "2. Biến thể HOW" },
+  { id: "p2_how",    name: "Nhóm 2: Biến thể HOW (How, How often, How many, How long...)", short: "2. Biến thể HOW" },
   { id: "p2_choice", name: "Nhóm 3: Câu hỏi Lựa chọn (A or B?)", short: "3. Lựa chọn A or B" },
-  { id: "p2_yesno",  name: "Nhóm 4: Yes/No, Câu hỏi đuôi & Phủ định", short: "4. Yes/No & Phủ định" },
-  { id: "p2_stmt",   name: "Nhóm 5: Đề nghị (Why don't we) & Nhờ vả (Please)", short: "5. Đề nghị & Nhờ vả" }
+  { id: "p2_yesno",  name: "Nhóm 4: Yes/No, Câu hỏi đuôi (..., right?) & Phủ định", short: "4. Yes/No & Phủ định" },
+  { id: "p2_stmt",   name: "Nhóm 5: Mời/Rủ (Let's, Would you like), Nhờ vả & Trần thuật dễ", short: "5. Mời, Nhờ & Trần thuật" }
 ];
 
 const PART2_FORMULAS = [
   {
     group: "p2_wh",
     title: "1. Câu hỏi Wh- cơ bản (Who, Where, When, Why, What, Which)",
-    rule: "GẠCH NGAY mọi đáp án mở đầu bằng Yes / No / Sure / Of course! (Ngoại lệ duy nhất: lời gợi ý 'Why don't we...' ở Nhóm 5!)",
+    rule: "GẠCH NGAY mọi đáp án mở đầu bằng Yes / No / Sure / Of course / OK (100% sai ở Wh-!). (Ngoại lệ: lời gợi ý 'Why don't we...' ở Nhóm 5.)",
     rows: [
       { cue: "WHO (Ai)", direct: "Tên riêng (Ms. Park), chức danh (the manager), phòng ban (HR, accounting), đại từ (I did, nobody)", indirect: "Chỉ nơi chứa thông tin (Check the schedule) / Chưa phân công (It hasn't been assigned yet)", sampleQ: "Who's leading the workshop?", sampleA: "Ms. Chen from Marketing." },
       { cue: "WHERE (Ở đâu)", direct: "Giới từ nơi chốn (in, on, at, next to, by, across from, upstairs), tên phòng/khu vực (lobby, top drawer)", indirect: "Chỉ người đang giữ vật (Ask Mark, he had it last) / Không cần tìm nữa", sampleQ: "Where did you put the invoices?", sampleA: "In the top drawer." },
@@ -53,7 +53,7 @@ const PART2_FORMULAS = [
   {
     group: "p2_how",
     title: "2. Các biến thể của HOW (Bắt buộc nghe dính 2 chữ đầu!)",
-    rule: "Bỏ lỡ chữ ngay sau 'How' là dính bẫy ngay (VD: How long ≠ When). Vẫn GẠCH Yes/No! (Trừ lời gợi ý 'How about / What about'!)",
+    rule: "Trọng tâm ETS 2026: How thuần + How often + How many (chiếm 85% nhóm How). Vẫn GẠCH Yes / No / Sure / OK! (Đề mới ít dùng How much, hay hỏi 'What's the cost/rate'.)",
     rows: [
       { cue: "HOW (Cách làm / Cảm nhận)", direct: "By + V-ing / By train / You'll need to... (hướng dẫn) • Hoặc khen/chê (Pretty good, I skipped it)", indirect: "Chỉ người hỗ trợ (The information desk can help with that)", sampleQ: "How do I print my boarding pass?", sampleA: "You'll need to scan your passport first." },
       { cue: "HOW LONG (Bao lâu)", direct: "Khoảng thời gian: For + (3 days), About/Around + (20 minutes), Since Monday, Until Friday", indirect: "CẢNH GIÁC BẪY: Đáp án ghi mốc giờ cố định (At 3 PM) → SAI (đó là When)!", sampleQ: "How long will the inspection take?", sampleA: "About forty-five minutes." },
@@ -68,7 +68,7 @@ const PART2_FORMULAS = [
   {
     group: "p2_choice",
     title: "3. Câu hỏi Lựa chọn (Có chữ OR ở giữa: A or B?)",
-    rule: "GẠCH NGAY đáp án có Yes / No! Giọng đọc hay lên ở A và xuống ở B.",
+    rule: "GẠCH NGAY đáp án có Yes / No / Sure / OK! Lưu ý: đáp án đúng ĐƯỢC PHÉP lặp lại 1 trong 2 vế A hoặc B.",
     rows: [
       { cue: "Chọn 1 (Dùng đồng nghĩa)", direct: "Không lặp nguyên từ A/B mà dùng từ đồng nghĩa hoặc tính chất (train → rail, window → view)", indirect: "Nêu lý do ngầm chọn 1 bên", sampleQ: "Should we take the train or drive?", sampleA: "Let's go by rail." },
       { cue: "Chọn cả 2 / Không chọn", direct: "Both of them / Neither one / Either one is fine with me", indirect: "Tùy người kia quyết định", sampleQ: "Would you like coffee or tea?", sampleA: "Either one is fine, thanks." },
@@ -79,7 +79,7 @@ const PART2_FORMULAS = [
   {
     group: "p2_yesno",
     title: "4. Câu hỏi Yes/No, Câu hỏi đuôi (..., isn't it?) & Phủ định (Isn't...?)",
-    rule: "Ưu tiên Yes/No/Sure/Actually. Ở câu phủ định: BỎ CHỮ 'NOT' RA KHỎI ĐẦU — Đã làm = YES, Chưa làm = NO!",
+    rule: "Câu hỏi đuôi (..., right?) → ưu tiên Yes / Sure (CẢNH GIÁC 'No,' bị gài bẫy 89%!). Ở câu phủ định: BỎ 'NOT' ra khỏi đầu — Đã làm = YES, Chưa làm = NO!",
     rows: [
       { cue: "Yes/No chuẩn (Do/Did/Has/Will/Can)", direct: "Có Yes / No / Sure / Of course / Definitely / Not yet / I'm afraid not", indirect: "Không có Yes/No → nêu bằng chứng ngầm đồng ý hoặc từ chối", sampleQ: "Has tonight's performance been postponed?", sampleA: "No, it's still starting at seven thirty." },
       { cue: "Phủ định (Isn't/Didn't/Haven't...)", direct: "Ngược tiếng Việt! Sự thật ĐÚNG/ĐÃ LÀM → YES; sự thật SAI/CHƯA LÀM → NO", indirect: "Trả lời thẳng sự thật (Actually, I sent it an hour ago)", sampleQ: "Didn't you email the client yet?", sampleA: "No, I'll send it right after lunch." },
@@ -89,60 +89,61 @@ const PART2_FORMULAS = [
   },
   {
     group: "p2_stmt",
-    title: "5. Đề nghị (Why don't we) & Nhờ vả (Please) — Dễ ăn điểm 450+ (Trần thuật thuần → chỉ gạch lặp từ!)",
-    rule: "450+ ăn chắc 2 mẫu đầu câu 'Why don't we...' (gạch Because, chọn Sure/Good idea) & 'Please...' (chọn Sure/I'll take care of). Gặp câu Trần thuật không có từ hỏi → ĐỪNG cố dịch hết, chỉ gạch câu lặp từ rồi chốt nhanh!",
+    title: "5. Mời/Rủ (Let's, Would you like), Nhờ vả & Trần thuật dễ (Cực hay ra ETS 2026!)",
+    rule: "Nghe 'Let's...' / 'Would you like...' / 'Could you...' → ưu tiên Yes / Sure / Good idea / OK (CẢNH GIÁC 'No,' = 96% BẪY!). Gặp câu Trần thuật không có từ hỏi → gạch ngay 'No,' + gạch lặp từ + ưu tiên Thanks / Yes, I agree / A technician / I'll check!",
     rows: [
-      { cue: "Đề nghị (Why don't we / How about)", direct: "Đồng tình (Sure / Good idea / That works for me / Actually, I've already started) • Ngoại lệ: ĐƯỢC dùng Sure, GẠCH Because!", indirect: "Từ chối khéo kèm lý do hoặc đề xuất phương án khác", sampleQ: "Why don't we take a short break?", sampleA: "Good idea—I could use some coffee." },
-      { cue: "Yêu cầu / Nhờ vả (Please + V)", direct: "Đồng ý thực hiện ngay (Sure / No problem / I'll take care of that / Right away)", indirect: "Từ chối khéo kèm lý do bận (Sorry, I'm with a client right now)", sampleQ: "Please water the plants before you leave for the weekend.", sampleA: "Sure, I'll take care of them." },
-      { cue: "Câu Trần thuật thuần (Mở rộng 550+)", direct: "Không có từ hỏi → KHÔNG cần nghe hiểu hết: gạch ngay đáp án lặp từ / phát âm na ná (VD: panel↔panel, change↔change), ưu tiên câu đưa giải pháp ('I'll...')", indirect: "⚠️ KHÔNG dùng mẹo 'Check with / website' cho câu trần thuật kể chuyện!", sampleQ: "The self-checkout machine is jammed again.", sampleA: "I'll go find a technician right now." }
+      { cue: "Rủ rê (Let's ... — 6 câu/10 đề!)", direct: "Đồng ý ngay: Yes, that's a good idea / Sure, that will be the easiest / Good idea—we have a lot to get through", indirect: "Từ chối nhẹ kèm lý do (I'm busy / after my meeting)", sampleQ: "Let's take a taxi to the airport.", sampleA: "Sure, that will be the easiest." },
+      { cue: "Mời / Đề nghị (Would you like / Why don't we)", direct: "Đồng ý: Yes, I'd like that / Yes, I'd appreciate that / Yes, if you have time / Sure / That works for me", indirect: "Từ chối kèm lý do (Thanks, but I know how to do it / Because she's on a call)", sampleQ: "Would you like to attend our next company retreat?", sampleA: "Yes, I'd like that." },
+      { cue: "Nhờ vả (Could you / Please)", direct: "Nhận lời ngay: Sure / Of course / I'll take care of that / I have time now", indirect: "Từ chối khéo vì bận (I'm about to start a meeting / out of the office)", sampleQ: "Please water the plants before you leave for the weekend.", sampleA: "Sure, I'll take care of them." },
+      { cue: "Trần thuật dễ (Statement — 31 câu/10 đề!)", direct: "Gạch ngay 'No,' (0/11 đúng!) + gạch lặp từ → chốt câu khen/cảm ơn/đồng tình/giải pháp (Thanks for doing that / Yes, I agree / A technician has been notified / We'll check...)", indirect: "Bất ngờ / không biết (I didn't know... / That's the first I've heard)", sampleQ: "I put out more of our informational brochures in the waiting room.", sampleA: "Thanks for doing that." }
     ]
   }
 ];
 
 const PART2_UNIVERSAL = [
   {
-    group: "1. Đẩy sang người / bộ phận khác (Gần 100% ĐÚNG ở câu hỏi!)",
+    group: "1. Đẩy sang người phụ trách / Kỹ thuật viên (100% ĐÚNG ở ETS 2026!)",
     items: [
-      { en: "The facilities team would know that.", vi: "Đội cơ sở vật chất sẽ biết việc đó.", kw: "would know", cue: "wút nâu — nghe '... would know' → CHỌN!" },
-      { en: "Ramon usually takes care of all that.", vi: "Ramon thường phụ trách toàn bộ việc đó.", kw: "takes care of", cue: "tâyks ke ợp — đẩy sang người phụ trách (in charge of)" },
+      { en: "Natalie's in charge of supplies.", vi: "Natalie phụ trách phần vật tư.", kw: "in charge of", cue: "in chạc-ợp — nghe '[Tên] in charge of...' → CHỌN 100%!" },
+      { en: "Mr. Kim can help you with that.", vi: "Ông Kim có thể hỗ trợ bạn việc đó.", kw: "can help you", cue: "ken héo diu — đẩy sang người/quầy hỗ trợ (100% đúng!)" },
       { en: "You'd have to ask the attendant over there.", vi: "Bạn sẽ phải hỏi nhân viên ở đằng kia.", kw: "have to ask", cue: "háp tu át-sk — nghe 'ask + tên/chức danh' → CHỌN!" },
-      { en: "The information desk can help with that.", vi: "Quầy thông tin có thể hỗ trợ việc đó.", kw: "can help with that", cue: "ken héo uýt đát — đẩy sang quầy/phòng ban hỗ trợ" }
+      { en: "A technician's on the way.", vi: "Kỹ thuật viên đang trên đường tới rồi.", kw: "A technician", cue: "ơ téc-ni-sừn — hoặc 'A technician has been notified' (100% đúng!)" }
     ]
   },
   {
-    group: "2. Để tôi kiểm tra / Tra hệ thống / Hướng dẫn (~90–100% ĐÚNG)",
+    group: "2. Báo bận / Đi vắng / Vượt ngân sách (Thắng 90%–100% ở ETS 2026!)",
     items: [
-      { en: "Let me check the model number first.", vi: "Để tôi kiểm tra mã số mẫu máy trước đã.", kw: "Let me check", cue: "lét mi chéc — nghe đầu câu 'Let me check / look...' → CHỌN!" },
-      { en: "I'll look it up in our system.", vi: "Tôi sẽ tra thử trên hệ thống của chúng ta.", kw: "look it up", cue: "lúc ít ắp — tra máy tính / hệ thống / tài liệu" },
-      { en: "There's a setup checklist in the staff binder.", vi: "Có danh sách kiểm tra sắp xếp trong sổ tay nhân viên.", kw: "checklist / binder", cue: "chéc-lít — chỉ chỗ xem bảng hướng dẫn / sổ tay" },
-      { en: "I'm not sure, let me check my calendar.", vi: "Tôi không chắc, để tôi xem lại lịch đã.", kw: "not sure", cue: "nót sua — chưa chắc chắn, cần xem lại lịch/email" }
+      { en: "I'll be out of the office all week.", vi: "Tôi sẽ đi vắng khỏi văn phòng cả tuần.", kw: "out of the office", cue: "ao-tợp đi ó-phít — lý do vắng mặt/từ chối cực hay trúng!" },
+      { en: "We're already over budget.", vi: "Chúng ta đã vượt quá ngân sách rồi.", kw: "over budget", cue: "âu-vơ bắ-chịt — đặc sản ETS 2026 (lặp nguyên văn 2 đề!)" },
+      { en: "I'm just about to start a meeting.", vi: "Tôi vừa sắp bắt đầu một cuộc họp.", kw: "about to / meeting", cue: "ơ-bao tu — hoặc 'I'm leaving / I'm really busy' (100% đúng!)" },
+      { en: "She'll be on vacation for the next month.", vi: "Cô ấy sẽ đi nghỉ phép trong tháng tới.", kw: "on vacation", cue: "on vây-kây-sừn — hoặc 'short-staffed' (thiếu người)" }
     ]
   },
   {
-    group: "3. Chưa có lịch / Chưa chốt / Đang chờ (~80–100% ĐÚNG)",
+    group: "3. Chưa công bố / Đang chờ / Hoãn lịch (Thắng 88%–100%!)",
     items: [
-      { en: "They haven't posted the schedule yet.", vi: "Họ vẫn chưa đăng lịch trình lên.", kw: "haven't ... yet", cue: "he-vừn ... dét — chưa công bố (nhớ gạch nếu mở bằng 'No,' ở câu Wh-)" },
-      { en: "That hasn't been settled yet.", vi: "Việc đó vẫn chưa được chốt xong.", kw: "hasn't been settled", cue: "ha-zừn bin sé-tồ — đồng nghĩa 'hasn't been decided yet'" },
-      { en: "I'm still waiting to hear back about the meeting time.", vi: "Tôi vẫn đang chờ phản hồi về giờ họp.", kw: "still waiting", cue: "stiu uây-ting — nghe chữ 'still' (waiting/replacing) đúng ~80%!" },
-      { en: "Not before the middle of next week.", vi: "Không trước giữa tuần sau được đâu.", kw: "Not before / Not until", cue: "nót bi-fo / ân-tiu — chốt mốc thời gian muộn (đúng ~78%!)" }
+      { en: "It hasn't been announced yet.", vi: "Việc đó vẫn chưa được công bố.", kw: "hasn't ... yet (KHÔNG No)", cue: "ha-zừn bin ơ-nao-st dét — 5/5 đúng! ⚠️ Gạch nếu mở đầu bằng 'No,'!" },
+      { en: "We're waiting for the final cost estimate.", vi: "Chúng tôi đang chờ bảng ước tính chi phí cuối cùng.", kw: "waiting for", cue: "uây-ting fo — thắng 3/3 (100%)! Khác 'still waiting' hay bị bẫy!" },
+      { en: "It's been rescheduled for next week.", vi: "Nó đã được dời lịch sang tuần sau rồi.", kw: "rescheduled / postponed", cue: "ri-ské-đuồ / pâu-st-pôn — hoặc 'canceled' (4/4 đúng 100%!)" },
+      { en: "Not until the middle of next week.", vi: "Phải đến tận giữa tuần sau mới có.", kw: "Not until / Not before", cue: "nót ân-tiu — chốt mốc thời gian muộn (4/4 đúng ở câu When!)" }
     ]
   },
   {
-    group: "4. 'Thực ra...' / Đổi lịch / Hết đồ (Bật âm cực dễ nghe — ~80%!)",
+    group: "4. Kiểm tra lại / Tra Website, Lịch, Inbox (Thắng 90%–100%!)",
     items: [
-      { en: "It's actually been rescheduled for next week.", vi: "Thực ra nó đã được dời lịch sang tuần sau rồi.", kw: "actually / rescheduled", cue: "ác-chu-ơ-li — nghe chữ 'actually' ở câu hỏi đúng tới 82%!" },
-      { en: "Actually, someone bought it on Saturday.", vi: "Thực ra có người đã mua nó vào thứ Bảy rồi.", kw: "Actually", cue: "ác-chu-ơ-li — mở đầu cập nhật / đính chính tình huống" },
-      { en: "The printer's out of toner.", vi: "Máy in hết mực rồi.", kw: "out of", cue: "ao-tợp — báo hết đồ / hỏng (out of toner / stock / order)" },
-      { en: "I ended up skipping it.", vi: "Cuối cùng tôi đã bỏ lỡ buổi đó.", kw: "ended up", cue: "en-địt ắp — trả lời gián tiếp cho câu hỏi cảm nhận / sự kiện" }
+      { en: "Let me look at the schedule first.", vi: "Để tôi xem lại lịch trình trước đã.", kw: "Let me look / check", cue: "lét mi lúc / chéc — ⚠️ Cẩn thận bẫy 'No, I just checked'!" },
+      { en: "We'll check to see if there's a cheaper rate.", vi: "Chúng tôi sẽ kiểm tra xem có mức giá rẻ hơn không.", kw: "I'll / We'll check", cue: "uyn chéc — cam kết kiểm tra lại (3/3 đúng 100%!)" },
+      { en: "It should say on their Web site.", vi: "Trên trang web của họ chắc có ghi đấy.", kw: "on their Web site", cue: "on đe uép-sai — chỉ nguồn tra cứu (Web site / inbox)" },
+      { en: "The schedule is posted in the break room.", vi: "Lịch trình đã được dán trong phòng nghỉ rồi.", kw: "schedule is posted", cue: "ské-đuồ iz pâu-stịt — hoặc 'Here's the schedule / Check your inbox'" }
     ]
   },
   {
-    group: "5. Tùy điều kiện / Hỏi ngược & Đề xuất (Đặc sản đề mới)",
+    group: "5. Báo giờ rảnh / Tùy điều kiện / Bất ngờ chưa nghe (Thắng 83%–100%!)",
     items: [
+      { en: "I'll have time after my meeting.", vi: "Tôi sẽ có thời gian rảnh sau cuộc họp.", kw: "have time", cue: "háp tai-m — hoặc 'I have time now' / 'Yes, if you have time' (3/3!)" },
       { en: "It depends on our budget.", vi: "Còn tùy thuộc vào ngân sách của chúng ta.", kw: "depends on", cue: "đi-pen-dz on — tùy ngân sách / lịch trình / thời tiết" },
-      { en: "Why don't we go with the grilled chicken?", vi: "Sao chúng ta không chọn món gà nướng nhỉ?", kw: "Why don't we", cue: "oai đôn uy — đề xuất ngược lại khi bị hỏi Which / What" },
-      { en: "Of course, which day works better?", vi: "Tất nhiên rồi, ngày nào thuận tiện hơn?", kw: "which ... works better", cue: "uých ... wớks bé-tơ — đồng ý kèm hỏi lại chốt lịch" },
-      { en: "Didn't you get my memo?", vi: "Bạn chưa nhận được thông báo của tôi à?", kw: "Didn't you / Isn't that", cue: "đí-đừn diu — hỏi ngược lại để xác nhận (hoặc Which one?)" }
+      { en: "I'm not sure, let me check my calendar.", vi: "Tôi không chắc, để tôi xem lại lịch đã.", kw: "I'm not sure", cue: "am nót sua — chưa chắc chắn, cần kiểm tra lại" },
+      { en: "That's the first I've heard of it.", vi: "Đây là lần đầu tiên tôi nghe chuyện đó.", kw: "first I've heard / didn't know", cue: "phớt ai-v hớt — hoặc 'I didn't know...' (cực hay trúng ở Trần thuật!)" }
     ]
   }
 ];
@@ -487,7 +488,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "Yes, that one's out of order today.", vi: "Vâng, cái đó hôm nay bị hỏng.", trapTag: "🚫 Gạch ngay 1 giây: How often không trả lời 'Yes'!" }
     ],
     answer: "B",
-    tip: "Nghe 'How often' → gạch C ('Yes') và A ('For 20 minutes' là của How long), chốt B ('every twenty minutes')!"
+    tip: "Nghe 'How often' → gạch C ('Yes') và A ('For around twenty minutes' là của How long), chốt B ('every three months')!"
   },
   {
     id: "p2_27", source: "C1-T6Q18", group: "p2_how", core: true, tag: "How long (Bao lâu — Bẫy How often)",
@@ -670,7 +671,7 @@ const PART2_QUESTIONS = [
       { key: "C", text: "The elevator is out of order.", vi: "Thang máy bị hỏng rồi.", trapTag: "🚫 Lặp từ 'order'" }
     ],
     answer: "A",
-    tip: "Nghe 'Could you' → gạch B (gần âm 'coffee ↔ copies') và C (lặp 'order'), chốt A ('I'll do it right away')!"
+    tip: "Nghe câu 'or' → gạch B (gần âm 'coffee ↔ copies') và C (lặp 'order'), chốt A ('Both')!"
   },
   {
     id: "p2_41", source: "C1-T8Q24", group: "p2_choice", core: true, tag: "A or B? (Bẫy Yes + Gần âm)",
@@ -894,71 +895,149 @@ const PART2_QUESTIONS = [
     answer: "C",
     tip: "Gạch ngay B vì lặp gốc từ 'recorded ↔ record' và A (nói giờ). Gặp mẫu 'would know' là chốt ngay!"
   },
-  // ==================== NHÓM 5: ĐỀ NGHỊ (WHY DON'T WE) & NHỜ VẢ (PLEASE) (5 CÂU THUẦN MẸO) ====================
+  // ==================== NHÓM 5: MỜI/RỦ (LET'S, WOULD YOU LIKE), NHỜ VẢ & TRẦN THUẬT DỄ (ETS 2026) ====================
   {
-    id: "p2_58", source: "C1-T3Q20", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we — Bẫy Because)",
-    firstWords: "Why don't we share...",
-    question: "Why don't we share a taxi to the trade show instead of waiting for the shuttle?",
-    questionVi: "Tại sao chúng ta không đi chung taxi đến hội chợ thương mại thay vì chờ xe đưa đón?",
+    id: "p2_58", source: "ETS26-T1Q12", group: "p2_stmt", core: true, tag: "Rủ rê (Let's — Ăn 1 giây)",
+    firstWords: "Let's go on...",
+    question: "Let's go on the company retreat.",
+    questionVi: "Chúng ta hãy đi chuyến dã ngoại công ty đi.",
     options: [
-      { key: "A", text: "Because it needs a new chair.", vi: "Vì nó cần một chiếc ghế mới.", trapTag: "🚫 BẪY KÉP KINH ĐIỂN: 'Why don't we' là lời gợi ý (KHÔNG trả lời 'Because') + bẫy âm 'share ↔ chair'!" },
-      { key: "B", text: "It's just past the main station.", vi: "Nó ngay sau ga chính.", trapTag: "🚫 Nhầm từ hỏi: trả lời địa điểm (Where)" },
-      { key: "C", text: "That works for me.", vi: "Điều đó ổn với tôi.", trapTag: "✅ Chuẩn lời gợi ý: đồng ý ngay ('That works for me')!" }
-    ],
-    answer: "C",
-    tip: "NHỚ KỸ: 'Why don't we' = Lời gợi ý, KHÔNG phải hỏi lý do! Gạch A ('Because' + 'share ↔ chair'), chốt ngay 'That works for me'!"
-  },
-  {
-    id: "p2_59", source: "C1-T8Q21", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we... — Bẫy Because & Đồng âm)",
-    firstWords: "Why don't we haul...",
-    question: "Why don't we haul the kayaks up before the tide comes in?",
-    questionVi: "Sao chúng ta không kéo mấy chiếc thuyền kayak lên trước khi thủy triều dâng?",
-    options: [
-      { key: "A", text: "The hall is being repainted this week.", vi: "Hội trường đang được sơn lại trong tuần này.", trapTag: "🚫 Đồng âm 'haul ↔ hall'" },
-      { key: "B", text: "Actually, I've already started on that.", vi: "Thực ra, tôi đã bắt đầu làm việc đó rồi.", trapTag: "✅ Chuẩn 100%: Phản hồi lời gợi ý bằng mẫu câu quen thuộc 'Actually, I've already...'" },
-      { key: "C", text: "Because the tide's higher than usual.", vi: "Vì thủy triều cao hơn bình thường.", trapTag: "🚫 Bẫy kinh điển: 'Why don't we' là GỢI Ý (không phải hỏi lý do) → gạch ngay 'Because' + lặp từ 'tide'" }
+      { key: "A", text: "Oh, did he?", vi: "Ồ, anh ấy đã làm vậy sao?", trapTag: "🚫 Lệch đại từ ('he' không khớp 'Let's' = chúng ta) + câu hỏi lạc đề" },
+      { key: "B", text: "Yes, that's a good idea.", vi: "Vâng, đó là một ý kiến hay.", trapTag: "✅ Chuẩn 100% mẫu 'Let's': đồng ý ngay ('Yes, that's a good idea')" },
+      { key: "C", text: "He tried to solve that problem.", vi: "Anh ấy đã cố giải quyết vấn đề đó.", trapTag: "🚫 Lệch đại từ 'he' + lạc đề" }
     ],
     answer: "B",
-    tip: "Cực quan trọng: 'Why don't we' là GỢI Ý, thấy 'Because' (C) là gạch ngay! Loại thêm A (đồng âm haul ↔ hall) → chốt B."
+    tip: "Nghe 'Let's' (6 câu/10 đề ETS 2026!) → ưu tiên ngay 'Yes / Good idea / Sure / OK'! Gạch A và C lệch đại từ 'he'."
   },
   {
-    id: "p2_60", source: "C1-T10Q23", group: "p2_stmt", core: true, tag: "Đề nghị (Why don't we — Đồng ý 'Sure')",
-    firstWords: "Why don't we...",
-    question: "Why don't we pack up the leftover produce early today?",
-    questionVi: "Sao hôm nay chúng ta không dọn gói nông sản còn lại sớm nhỉ?",
+    id: "p2_59", source: "ETS26-T2Q13", group: "p2_stmt", core: true, tag: "Rủ rê (Let's — Bẫy No & Lặp từ)",
+    firstWords: "Let's begin our...",
+    question: "Let's begin our meeting about the Taylor project.",
+    questionVi: "Hãy bắt đầu cuộc họp về dự án Taylor.",
     options: [
-      { key: "A", text: "Sure, as long as we've helped the last customer.", vi: "Được thôi, miễn là chúng ta đã phục vụ xong vị khách cuối cùng.", trapTag: "✅ Chuẩn 100%: 'Why don't we...' là lời gợi ý nên đồng ý bằng 'Sure, ...' là ĐÚNG!" },
-      { key: "B", text: "About five baskets of apples are left.", vi: "Còn lại khoảng năm giỏ táo.", trapTag: "🚫 Bẫy lặp gốc từ 'leftover ↔ left' + trả lời số lượng (How many)" },
-      { key: "C", text: "The tomatoes and lettuce sitting over by the front table.", vi: "Cà chua và rau xà lách để ở bên bàn phía trước.", trapTag: "🚫 Nhầm sang nơi chốn (Where)" }
+      { key: "A", text: "Good idea—we have a lot to get through.", vi: "Ý kiến hay đấy — chúng ta có nhiều việc phải giải quyết.", trapTag: "✅ Chuẩn 100% mẫu 'Let's': đồng ý ngay ('Good idea')" },
+      { key: "B", text: "Some project proposals.", vi: "Một vài bản đề xuất dự án.", trapTag: "🚫 Bẫy lặp từ 'project'" },
+      { key: "C", text: "No, in room 725.", vi: "Không, ở phòng 725.", trapTag: "🚫 Siêu bẫy ETS 2026: 'No,' lạc đề + trả lời vị trí (Where)" }
     ],
     answer: "A",
-    tip: "CỰC QUAN TRỌNG: 'Why don't we' là LỜI GỢI Ý (KHÔNG gạch 'Sure' như câu Why thường!). Loại B (lặp 'left') & C → chốt A."
+    tip: "Nghe 'Let's' → gạch ngay B (lặp 'project') và C (siêu bẫy 'No,' + nơi chốn), chốt A ('Good idea')!"
   },
   {
-    id: "p2_61", source: "C1-T1Q13", group: "p2_stmt", core: true, tag: "Yêu cầu (Please... — Bẫy gần âm)",
+    id: "p2_60", source: "ETS26-T3Q21", group: "p2_stmt", core: true, tag: "Rủ rê (Let's — Đồng ý 'Sure')",
+    firstWords: "Let's take a...",
+    question: "Let's take a taxi to the airport.",
+    questionVi: "Hãy bắt taxi ra sân bay đi.",
+    options: [
+      { key: "A", text: "My seats are in section 21.", vi: "Ghế của tôi ở khu 21.", trapTag: "🚫 Bẫy ngữ cảnh sân bay (airport ↔ seats)" },
+      { key: "B", text: "Sure, that will be the easiest.", vi: "Chắc chắn rồi, đó sẽ là cách dễ nhất.", trapTag: "✅ Chuẩn 100% mẫu 'Let's': đồng ý ngay ('Sure')" },
+      { key: "C", text: "The cafe is a few blocks away.", vi: "Quán cà phê cách đây vài dãy nhà.", trapTag: "🚫 Trả lời khoảng cách (How far)" }
+    ],
+    answer: "B",
+    tip: "Nghe 'Let's' → gạch A (lạc đề) và C (khoảng cách/How far), chốt ngay B mở đầu bằng 'Sure'!"
+  },
+  {
+    id: "p2_61", source: "ETS26-T4Q9", group: "p2_stmt", core: true, tag: "Mời (Would you like — Bẫy gần âm)",
+    firstWords: "Would you like to...",
+    question: "Would you like to attend our next company retreat?",
+    questionVi: "Bạn có muốn tham dự chuyến dã ngoại công ty sắp tới không?",
+    options: [
+      { key: "A", text: "I'm parked next to that tree.", vi: "Tôi đỗ xe ngay cạnh cái cây đó.", trapTag: "🚫 Bẫy gần âm 'retreat ↔ tree' + lặp 'next'" },
+      { key: "B", text: "Yes, I'd like that.", vi: "Vâng, tôi rất thích điều đó.", trapTag: "✅ Chuẩn 100% lời mời 'Would you like': 'Yes, I'd like that'" },
+      { key: "C", text: "Just some grilled vegetables.", vi: "Chỉ một ít rau củ nướng thôi.", trapTag: "🚫 Lạc đề sang đồ ăn" }
+    ],
+    answer: "B",
+    tip: "Nghe 'Would you like' → gạch A (gần âm 'retreat ↔ tree' + lặp 'next'), chốt ngay B ('Yes, I'd like that')!"
+  },
+  {
+    id: "p2_62", source: "ETS26-T6Q12", group: "p2_stmt", core: true, tag: "Mời giúp (Would you like — 'have time')",
+    firstWords: "Would you like me to...",
+    question: "Would you like me to process your travel voucher?",
+    questionVi: "Bạn có muốn tôi xử lý phiếu chi phí đi lại giúp bạn không?",
+    options: [
+      { key: "A", text: "I didn't know that.", vi: "Tôi không biết điều đó.", trapTag: "🚫 Lạc đề (không phản hồi lời đề nghị giúp)" },
+      { key: "B", text: "A much larger convention center.", vi: "Một trung tâm hội nghị lớn hơn nhiều.", trapTag: "🚫 Lạc đề sang địa điểm" },
+      { key: "C", text: "Yes, if you have time.", vi: "Vâng, nếu bạn có thời gian.", trapTag: "✅ Chuẩn 100%: 'Yes' + Keyword Vạn năng 'have time'" }
+    ],
+    answer: "C",
+    tip: "Nghe 'Would you like me to' → chốt ngay C có cả 'Yes' lẫn Keyword Vạn năng ETS 2026 'have time'!"
+  },
+  {
+    id: "p2_63", source: "C1-T1Q13", group: "p2_stmt", core: true, tag: "Nhờ vả (Please — Bẫy gần âm)",
     firstWords: "Please water the...",
     question: "Please water the plants before you leave for the weekend.",
     questionVi: "Nhớ tưới cây trước khi bạn nghỉ cuối tuần nhé.",
     options: [
       { key: "A", text: "My plans have changed.", vi: "Kế hoạch của tôi đã thay đổi.", trapTag: "🚫 Gần âm 'plants ↔ plans'" },
-      { key: "B", text: "Sure, I'll take care of them.", vi: "Chắc chắn rồi, tôi sẽ lo việc đó.", trapTag: "✅ Chuẩn lời yêu cầu 'Please...': đồng ý ngay ('Sure, I'll take care of them')" },
+      { key: "B", text: "Sure, I'll take care of them.", vi: "Chắc chắn rồi, tôi sẽ lo việc đó.", trapTag: "✅ Chuẩn lời yêu cầu 'Please': đồng ý ngay ('Sure')" },
       { key: "C", text: "It's a brand-new leaf design.", vi: "Đó là một thiết kế hình chiếc lá hoàn toàn mới.", trapTag: "🚫 Gần âm 'leave ↔ leaf'" }
     ],
     answer: "B",
-    tip: "Nghe 'Please' (lời nhờ vả) → săn ngay 'Sure / No problem / I'll take care of'. Gạch A ('plants/plans') và C ('leave/leaf')!"
+    tip: "Nghe 'Please' (nhờ vả) → gạch ngay A ('plants ↔ plans') và C ('leave ↔ leaf'), chốt B ('Sure')!"
   },
   {
-    id: "p2_62", source: "C1-T7Q16", group: "p2_stmt", core: true, tag: "Yêu cầu (Please... — Nhận lời)",
-    firstWords: "Please stock the...",
-    question: "Please stock the refrigerator with fresh ingredients before the evening service starts.",
-    questionVi: "Vui lòng xếp đầy nguyên liệu tươi vào tủ mát trước khi ca phục vụ buổi tối bắt đầu.",
+    id: "p2_64", source: "ETS26-T8Q15", group: "p2_stmt", core: true, tag: "Trần thuật dễ (Bẫy 'No,' + Lặp từ)",
+    firstWords: "I put out more...",
+    question: "I put out more of our informational brochures in the waiting room.",
+    questionVi: "Tôi đã bày thêm tờ rơi giới thiệu của công ty ở phòng chờ.",
     options: [
-      { key: "A", text: "Right behind the prep counter, near the sink.", vi: "Ngay sau quầy sơ chế, gần bồn rửa.", trapTag: "🚫 Nhầm sang vị trí (Where), không phản hồi lời nhờ vả" },
-      { key: "B", text: "I'll take care of that as soon as I've finished this order.", vi: "Tôi sẽ lo việc đó ngay sau khi làm xong đơn này.", trapTag: "✅ Chuẩn câu yêu cầu 'Please...': đồng ý làm ('I'll take care of that')" },
-      { key: "C", text: "No, the soup came out a little cold.", vi: "Không, món súp hơi bị nguội.", trapTag: "🚫 Bẫy ngữ cảnh nhà bếp (soup/cold) + 'No' lạc đề" }
+      { key: "A", text: "Thanks for doing that.", vi: "Cảm ơn bạn đã làm việc đó.", trapTag: "✅ Chuẩn Trần thuật dễ: cảm ơn đồng nghiệp ('Thanks for doing that')" },
+      { key: "B", text: "No, he's still waiting.", vi: "Không, anh ấy vẫn đang chờ.", trapTag: "🚫 Bẫy kép ETS 2026: 'No,' ở câu Trần thuật + lặp từ 'waiting'" },
+      { key: "C", text: "About eight pages, I think.", vi: "Khoảng tám trang thì phải.", trapTag: "🚫 Trả lời số lượng (How many)" }
+    ],
+    answer: "A",
+    tip: "Câu Trần thuật không có từ hỏi → gạch ngay B (siêu bẫy 'No,' + lặp 'waiting') và C (số lượng), chốt A ('Thanks for doing that')!"
+  },
+  {
+    id: "p2_65", source: "ETS26-T1Q17", group: "p2_stmt", core: true, tag: "Trần thuật dễ (Bẫy 'No,' + Lặp 'pick')",
+    firstWords: "I picked up some...",
+    question: "I picked up some flowers for Tunji's retirement party.",
+    questionVi: "Tôi vừa mua ít hoa cho tiệc nghỉ hưu của Tunji.",
+    options: [
+      { key: "A", text: "No, pick any day.", vi: "Không, chọn ngày nào cũng được.", trapTag: "🚫 Bẫy kép ETS 2026: 'No,' ở câu Trần thuật + lặp từ 'picked ↔ pick'" },
+      { key: "B", text: "That was thoughtful.", vi: "Bạn thật chu đáo.", trapTag: "✅ Chuẩn Trần thuật dễ: phản hồi khen ngợi/cảm kích" },
+      { key: "C", text: "A delivery driver.", vi: "Một tài xế giao hàng.", trapTag: "🚫 Trả lời người (Who)" }
     ],
     answer: "B",
-    tip: "Nghe 'Please' (nhờ vả) → gạch A (vị trí/Where) và C ('No' lạc đề), chốt B nhận lời ('I'll take care of that right away')!"
+    tip: "Câu Trần thuật → gạch ngay A (siêu bẫy 'No,' + lặp 'pick') và C (chỉ người/Who), chốt B!"
+  },
+  {
+    id: "p2_66", source: "ETS26-T10Q18", group: "p2_stmt", core: true, tag: "Trần thuật dễ (Keyword 'A technician')",
+    firstWords: "The projector needs...",
+    question: "The projector needs to be repaired before our presentation.",
+    questionVi: "Máy chiếu cần được sửa trước buổi thuyết trình của chúng ta.",
+    options: [
+      { key: "A", text: "A technician has been notified.", vi: "Kỹ thuật viên đã được thông báo rồi.", trapTag: "✅ Chuẩn 100%: Keyword Vạn năng ETS 2026 'A technician'" },
+      { key: "B", text: "The quarterly sales figures.", vi: "Số liệu doanh thu hàng quý.", trapTag: "🚫 Lạc đề sang danh từ số liệu" },
+      { key: "C", text: "These pens have our logo on them.", vi: "Mấy chiếc bút này có in logo của chúng ta.", trapTag: "🚫 Lạc đề sang đồ vật khác" }
+    ],
+    answer: "A",
+    tip: "Trần thuật báo máy hỏng → bắt ngay Keyword Vạn năng ETS 2026 'A technician has been notified' ở A!"
+  },
+  {
+    id: "p2_67", source: "ETS26-T9Q28", group: "p2_yesno", core: true, tag: "Phủ định (Can't we — Keyword 'over budget')",
+    firstWords: "Can't we extend...",
+    question: "Can't we extend the advertising campaign?",
+    questionVi: "Chúng ta không thể kéo dài chiến dịch quảng cáo sao?",
+    options: [
+      { key: "A", text: "We're already over budget.", vi: "Chúng ta đã vượt quá ngân sách rồi.", trapTag: "✅ Đặc sản ETS 2026 (lặp 2 đề!): Keyword Vạn năng 'over budget'" },
+      { key: "B", text: "Yes, it's a new printer.", vi: "Vâng, đó là một chiếc máy in mới.", trapTag: "🚫 Bẫy 'Yes' lạc đề hoàn toàn" },
+      { key: "C", text: "A retirement bonus.", vi: "Tiền thưởng nghỉ hưu.", trapTag: "🚫 Cụm danh từ lạc đề" }
+    ],
+    answer: "A",
+    tip: "Nghe 'Can't we' → bắt ngay Keyword Vạn năng ETS 2026 'We're already over budget' ở A, gạch B ('Yes' lạc đề)!"
+  },
+  {
+    id: "p2_68", source: "ETS26-T1Q9", group: "p2_yesno", core: true, tag: "Câu hỏi đuôi (..., right? — Lặp 'park')",
+    firstWords: "There's a nice park..., right?",
+    question: "There's a nice park nearby, right?",
+    questionVi: "Có một công viên đẹp ở gần đây, đúng không?",
+    options: [
+      { key: "A", text: "Did you order paper for the copier?", vi: "Bạn đã đặt giấy cho máy photocopy chưa?", trapTag: "🚫 Hỏi ngược lạc đề (bẫy 78% sai ở ETS 2026!)" },
+      { key: "B", text: "Yes, it's next to Greendale Lake.", vi: "Đúng vậy, nó nằm ngay cạnh hồ Greendale.", trapTag: "✅ Chuẩn 100% câu hỏi đuôi 'right?': 'Yes' + xác nhận vị trí" },
+      { key: "C", text: "They're in the parking garage.", vi: "Họ đang ở trong nhà để xe.", trapTag: "🚫 Bẫy lặp gốc từ 'park ↔ parking'" }
+    ],
+    answer: "B",
+    tip: "Câu hỏi đuôi 'right?' → gạch C (lặp 'park ↔ parking') và A (hỏi ngược lạc đề), chốt B ('Yes')!"
   }
 ];
 

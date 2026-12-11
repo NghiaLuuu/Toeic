@@ -22,7 +22,7 @@ const groupTheories = {
       "  • We need [several] experienced [technicians] [for] the project → N chính = 'technicians'.\n" +
       "⚠️ Bẫy kẹp quá tay (hay lộn Danh từ vs Trạng từ — đồng bộ với Quy tắc 2.3):\n" +
       "  • CHE chỗ trống đi: nếu câu bị CỤT → [ Danh từ ] | nếu câu đã ĐỦ S + V + O → chọn [ Trạng từ -ly ] — VD: submit their checkout requests [ directly ] through the app.\n" +
-      "  • Mẹo soi đuôi -s: ĐÃ có V chính + ngay trước chỗ trống là N số nhiều đuôi -s (trừ 3 phòng ban: sales, operations, human resources) → Cụm N đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]! (Nếu CHƯA có V chính → điền Động từ chính.)"
+      "  • Mẹo soi đuôi -s: ĐÃ có V chính + ngay trước chỗ trống là N số nhiều đuôi -s (trừ 3 phòng ban: sales, operations, human resources) → Cụm N đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]! ⚠️ Lưu ý: sở hữu cách số nhiều có dấu nháy s' (VD: customers' inquiries) là MỞ ĐẦU cụm N, KHÔNG phải đuôi đóng sổ! (Nếu CHƯA có V chính → điền Động từ chính.)"
   },
   g1_1: {
     group: "Nhóm 1: Tính từ (Adjectives) & So sánh",
@@ -39,10 +39,10 @@ const groupTheories = {
       "⚠️ Bẫy #1 — Phân từ -ed vs -ing trước Danh từ (KHÔNG máy móc 'vật = V-ed'):\n" +
       "  • Chọn [ V-ed ] (Bị tác động / Đã hoàn tất / Cảm xúc người): giấy tờ, sản phẩm, quy định hoặc Người.\n" +
       "    VD: attached file, updated schedule, limited time, required documents, installed machines, restricted access, satisfied customers, experienced staff.\n" +
-      "  • Chọn [ V-ing ] (Tự diễn ra / Xu hướng / Gây tính chất): sự kiện, số liệu/xu hướng, công ty, công việc.\n" +
-      "    VD: upcoming event, rising costs, growing demand, leading company, existing clients, challenging task.\n" +
-      "⚠️ Bẫy #2 — Tính từ đuôi -ly (đứng trước N là TÍNH TỪ, KHÔNG phải Trạng từ):\n" +
-      "  • timely (in a timely manner), costly (costly repairs), friendly (friendly staff), likely (a likely outcome), daily / weekly / monthly / quarterly (a monthly report).\n" +
+      "  • Chọn [ V-ing ] (Tự diễn ra / Xu hướng / Gây tính chất / Công dụng): sự kiện, số liệu/xu hướng, công ty, công việc, loại hình.\n" +
+      "    VD: upcoming event, rising costs, growing demand, leading company, existing clients, challenging task, manufacturing plant, parking restrictions.\n" +
+      "⚠️ Bẫy #2 — Tính từ đuôi -ly & ngoại lệ 'former' (đứng trước N là TÍNH TỪ):\n" +
+      "  • timely (in a timely manner), costly (costly repairs), friendly (friendly staff), likely (a likely outcome), daily / weekly / monthly / quarterly (a monthly report), former (cựu/trước đây — VD: former director, KHÔNG phải danh từ đuôi -er!).\n" +
       "⚠️ Bẫy #3 — Danh từ đuôi -al (nhìn tưởng Tính từ): approval, proposal, renewal, arrival, removal — VD: written approval / automatic renewal (xem Quy tắc 3.1).\n" +
       "● Mẹo loại trừ 450: Tính từ không bao giờ chia số nhiều thêm -s / -es (trừ đuôi tính từ -ous như famous, various và đuôi -less như wireless, seamless)."
   },
@@ -125,12 +125,11 @@ const groupTheories = {
       "  • Nhờ vả (have / get + O + V3/ed) + [ Adv ] — VD: have your cards printed promptly.\n" +
       "⚠️ 2 Phép thử 2 giây chống lộn Danh từ vs Trạng từ (KHÔNG cần thuộc khái niệm nội/ngoại động từ):\n" +
       "  • Test 1 (CHE chỗ trống): Bỏ đi thấy câu CỤT ('cần cái gì?', 'nộp cái gì?') → [ Danh từ ] (3.2 — VD: submit their [ requests ] through) | Bỏ đi câu ĐÃ ĐỦ S+V(+O) → [ Trạng từ -ly ] (VD: submit their checkout requests [ directly ] through).\n" +
-      "  • Test 2 (Soi đuôi -s trước chỗ trống): ĐÃ có V chính + trước chỗ trống là N số nhiều đuôi -s (requests, inquiries, reports — trừ 3 phòng ban: sales / operations / human resources) → Cụm N đã đóng sổ → gạch Danh từ, chọn [ Trạng từ -ly ]! (Nếu CHƯA có V chính → điền Động từ chính.)\n" +
+      "  • Test 2 (Soi đuôi -s trước chỗ trống): ĐÃ có V chính + trước chỗ trống là N số nhiều đuôi -s (requests, inquiries, reports — trừ 3 phòng ban: sales / operations / human resources; và nhớ sở hữu cách s' như customers' là MỞ ĐẦU cụm N) → Cụm N đã đóng sổ → gạch Danh từ, chọn [ Trạng từ -ly ]! (Nếu CHƯA có V chính → điền Động từ chính.)\n" +
       "⚠️ Bẫy Trạng từ bất quy tắc (KHÔNG có -ly hoặc đổi nghĩa khi thêm -ly):\n" +
       "  • well (trạng từ của good — VD: performs well) | fast (KHÔNG có 'fastly' — VD: runs fast).\n" +
-      "  • hard (chăm chỉ — VD: work hard) ≠ hardly (hầu như không — VD: hardly ever misses a deadline).\n" +
-      "  • late (muộn — VD: arrived late) ≠ lately (gần đây — VD: Lately, orders have increased).\n" +
-      "  • high (cao — VD: aim high) ≠ highly (rất, đánh giá cao — VD: highly recommended / highly qualified)."
+      "  • near (gần) ≠ nearly (gần như — VD: nearly 4,000 systems / nearly caused) | short (ngắn) ≠ shortly (sắp sửa — VD: will be e-mailed shortly).\n" +
+      "  • hard (chăm chỉ — VD: work hard) ≠ hardly (hầu như không) | late (muộn) ≠ lately (gần đây) | high (cao) ≠ highly (rất, đánh giá cao)."
   },
   g2_4: {
     group: "Nhóm 2: Trạng từ (Adverbs — Đuôi -ly)",
@@ -160,6 +159,9 @@ const groupTheories = {
       "  • VD: written approval / detailed proposal / automatic renewal / upon arrival / the removal of old cabling.\n" +
       "⚠️ Bẫy #2 — 4 Danh từ đuôi -ive hay gặp:\n" +
       "  • representative (a sales representative) | executive (senior executives) | objective (our main objective) | alternative (a viable alternative).\n" +
+      "⚠️ Bẫy #3 (Cực hay ra ETS 2026) — Phân biệt N Chỉ NGƯỜI vs N Chỉ VẬT/KHÁI NIỆM & N đếm được số ít KHÔNG đứng trơ 1 mình:\n" +
+      "  • Cùng gốc từ có cả Người (-er/-or) & Vật/Sự việc → đối chiếu ngữ cảnh/động từ (VD: supplier ≠ supply | reviewer ≠ review | producer ≠ productivity | inquirers ≠ inquiries | copier ≠ copies).\n" +
+      "  • Trước chỗ trống KHÔNG có a/an/the/sở hữu (hoặc V chia số nhiều) → LOẠI Danh từ đếm được số ít trơ trọi, chọn [ N số nhiều -s ] hoặc [ N không đếm được ] — VD: unlimited transfers / holding auditions / parking restrictions have been... / Production (loại Product trơ).\n" +
       "● Danh từ ghép (N + N): Sau chỗ trống đã có N chính nhưng 4 đáp án không có Tính từ phù hợp → chọn Danh từ phụ.\n" +
       "  • VD: maintenance schedule, application form, safety regulations."
   },
@@ -188,7 +190,7 @@ const groupTheories = {
       "  • ĐÃ có V chính rồi (và không có từ nối and / because / although / who / which...) → GẠCH SẠCH mọi V chia thì! Chọn dạng không chia thì (xem Quy tắc 4.3) — VD: will contact each supplier [ to confirm ] the shipments.\n" +
       "● 6 Thì cốt lõi 450+:\n" +
       "  1. Hiện tại đơn (V-s/es | V-bare): every day/week, regularly, usually, annually — VD: posts updates weekly.\n" +
-      "  2. Hiện tại tiếp diễn (am/is/are + V-ing): currently, now, at the moment, right now — VD: Currently, the group is developing a new app.\n" +
+      "  2. Hiện tại tiếp diễn (am/is/are + V-ing): currently, now, at the moment, right now (hoặc chỉ lịch trình tương lai đã lên kế hoạch khi không có 'will' — VD: is representing the hospital at next weekend's fair).\n" +
       "  3. Quá khứ đơn (V2/ed): yesterday, last week/Saturday, ago, this morning, in 2022 — VD: hosted a seminar last month.\n" +
       "  4. Tương lai đơn (will + V-bare): tomorrow, next week/month, soon, upcoming — VD: will update next week.\n" +
       "  5. Mệnh đề thời gian / điều kiện (before, after, once, when, until, if): KHÔNG dùng 'will' → chia Hiện tại đơn — VD: Once the shipment arrives / If the budget allows / before the contract expires.\n" +
@@ -219,8 +221,10 @@ const groupTheories = {
     theory:
       "🔑 Chốt nhanh: Modal + [ V-bare ] | to + [ V-bare ] (trừ 5 cụm ngoại lệ to + N/V-ing) | Giới từ + [ V-ing ] + Tân ngữ ≠ Giới từ + (the) + [ Danh từ gốc ] + Giới từ / Dấu câu.\n" +
       "● 1. Sau Modal verbs (can, could, will, would, should, must, may) → [ V-bare ] — VD: must submit, will notify, can access.\n" +
-      "● 2. Sau 'to' thông thường (chưa có V-bare phía sau) → [ V-bare ] — VD: required to complete, agreed to confirm.\n" +
-      "  • Lưu ý: nếu sau chỗ trống ĐÃ có V-bare thì điền Trạng từ — VD: to quickly finish (Quy tắc 2.2).\n" +
+      "● 2. Sau 'to' & Nhóm Động từ kéo [ to + V-bare ] / bị động [ to be + V3 ] (ra cực dày ETS 2026!):\n" +
+      "  • Sau 'to' thường (chưa có V-bare phía sau) → [ V-bare ] (nếu ĐÃ có V-bare thì điền Trạng từ — VD: to quickly finish, Quy tắc 2.2).\n" +
+      "  • Động từ + [ to V ] hoặc V + O + [ to V ] / be V3 + [ to V ]: prefer, promise, decide (+ wh-word + to V), allow, ask, cause, require, expect — VD: prefers to commute / allows customers to place / are asked to respect / decide which printer to buy.\n" +
+      "  • Bị động nguyên mẫu [ to be + V3 ] (sau allow/cause/ask/expect + O và phía sau có 'by'/không có O) — VD: cause small businesses to be forgotten by their customers.\n" +
       "⚠️ Bẫy #1 — 5 Ngoại lệ vàng 'to' là Giới từ (+ [ Danh từ / V-ing ]):\n" +
       "  • look forward to (mong đợi — VD: look forward to meeting you)\n" +
       "  • prior to (trước khi — VD: prior to receiving access)\n" +
@@ -278,45 +282,44 @@ const groupTheories = {
     group: "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     rule: "Quy tắc 5.3 — Đại từ & Trạng từ quan hệ (who, which, that, whose, where)",
     theory:
-      "🔑 Chốt nhanh: Người + [ who ] + V | Vật + [ which ] + V | [ whose ] + N không mạo từ | Nơi chốn + [ where ] + S + V đầy đủ.\n" +
+      "🔑 Chốt nhanh: Người + [ who / that ] + V | Vật + [ which / that ] + V | [ whose ] + N không mạo từ | Nơi chốn + [ where ] + S + V đầy đủ.\n" +
       "● 5 Từ quan hệ cốt lõi 450+:\n" +
       "  • [ who ] + V (chỉ người làm chủ ngữ) — VD: staff members who attend the session.\n" +
       "  • [ which ] + V (vật / nơi chốn thiếu chủ ngữ) — VD: the branch which employs 50 people.\n" +
+      "  • [ that ] + V (thay ĐƯỢC cho cả Người & Vật khi KHÔNG có dấu phẩy và KHÔNG có giới từ ngay trước!) — VD: a one-year warranty that includes free repair.\n" +
       "  • [ whose ] + Danh từ không có a/an/the (lụi 5 giây!) — VD: employees whose badges have expired.\n" +
       "  • [ where ] + Mệnh đề ĐẦY ĐỦ (S + V, sau danh từ nơi chốn) — VD: the branch where she works.\n" +
-      "  • Biết thêm 550+: Giới từ + [ whom ] (VD: the consultant with whom we met) | [ when ] + S + V (VD: the day when the store opens).\n" +
-      "⚠️ Bẫy CẤM tuyệt đối của 'that':\n" +
-      "  • KHÔNG chọn 'that' sau dấu phẩy (,) → chọn [ which ] (vật) hoặc [ who ] (người) — VD: the report, which was updated... / Ms. Lee, who leads HR... (LOẠI that!).\n" +
-      "  • KHÔNG chọn 'that' ngay sau Giới từ — VD: the room in which we met / the client with whom we worked."
+      "  • Biết thêm 550+: Giới từ + [ which / whom ] (VD: at 6:00 P.M., after which attendees may ask questions / with whom we met).\n" +
+      "⚠️ Khi nào CẤM chọn 'that' (chỉ 2 trường hợp duy nhất):\n" +
+      "  • KHÔNG chọn 'that' sau dấu phẩy (,) → chọn [ which ] (vật) hoặc [ who ] (người) — VD: the report, which was updated... / Ms. Lee, who leads HR...\n" +
+      "  • KHÔNG chọn 'that' ngay sau Giới từ — VD: the room in which we met / after which attendees..."
   },
   g5_4: {
     group: "Nhóm 5: Đại từ, Đại từ quan hệ & Lượng từ",
     rule: "Quy tắc 5.4 — Lượng từ cơ bản & Bộ lượng từ bẫy ETS",
     theory:
-      "🔑 Chốt nhanh: another + N ít | other + N nhiều | others đứng 1 mình | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N.\n" +
-      "● Bộ 4 từ dễ nhầm nhất:\n" +
-      "  • [ another ] + N đếm được số ít — VD: open another location.\n" +
-      "  • [ other ] + N số nhiều / không đếm được — VD: managers from other departments.\n" +
-      "  • [ the other ] (+ N, cái còn lại trong 2 cái) — VD: One office is downtown; the other (office) is near the airport.\n" +
-      "  • [ others ] đứng một mình (KHÔNG có N sau) — VD: Some requested print, while others have chosen digital.\n" +
-      "● Số ít vs Số nhiều & Phủ định:\n" +
-      "  • Phủ định: not + [ any ] — VD: did not receive any complaints.\n" +
-      "  • [ Each / Every ] + N số ít + V ÍT (VD: Each member receives a badge) | [ One of the ] + N số nhiều + V ÍT (VD: One of the files is missing).\n" +
-      "  • [ All / Several / Numerous / Many ] + N số nhiều + V NHIỀU — VD: Several clients have requested a refund.\n" +
-      "⚠️ Bẫy 'Most' vs 'Almost':\n" +
-      "  • [ Most ] + N (VD: Most employees) hoặc [ Most of the ] + N (VD: Most of the interns completed the course).\n" +
-      "  • 'Almost' là trạng từ → KHÔNG đứng trực tiếp trước N hoặc 'of' — VD: Almost all of the interns / Almost every room."
+      "🔑 Chốt nhanh: Trước CON SỐ / 'all' → [ nearly / almost / roughly / around / up to ] | [ those who + V nhiều ] ≠ [ Anyone who + V ít ] | [ neither ] (2) ≠ [ one ] (3+).\n" +
+      "● ⭐ Ăn điểm 3 giây (Đặc sản ETS 2026 — 6 lần/10 đề): Từ ước lượng ngay trước CON SỐ hoặc 'all':\n" +
+      "  • [ nearly / almost / roughly / around / up to ] + Con số / all — VD: roughly €5,000 / Almost 4,000 systems / up to five files / nearly all of the sales / end around 4:00 P.M.\n" +
+      "● ⭐ Cặp đại từ hay ra ETS 2026 (dễ ăn điểm 450+):\n" +
+      "  • [ those who ] + V SỐ NHIỀU (những người mà — VD: for those who want...) ≠ [ Anyone who ] + V SỐ ÍT (bất kỳ ai — VD: Anyone who is unable...).\n" +
+      "  • [ neither ] đứng 1 mình cho 2 người (VD: both were qualified, but neither got the job) ≠ [ one ] cho 1 trong 3+ người (VD: among seven candidates, choose only one — LOẠI either!).\n" +
+      "  • [ Something ] + V SỐ ÍT (VD: Something is preventing...) | [ enough ] + to V (VD: enough to approve).\n" +
+      "● Bộ lượng từ cổ điển (phòng hờ):\n" +
+      "  • [ another ] + N ít (another location) | [ other ] + N nhiều (other departments) | [ others ] đứng 1 mình | [ One of the ] + N nhiều + V ÍT | [ Each / Every ] + N ít + V ÍT | Phủ định: not + [ any ].\n" +
+      "  • [ Most ] + N (Most employees) ≠ [ Almost all / Almost every ] + N (Almost KHÔNG đứng trực tiếp trước N hoặc 'of')."
   },
   g6_1: {
     group: "Nhóm 6: Giới từ, Liên từ & Bẫy dấu câu",
     rule: "Quy tắc 6.1 — Liên từ (+ S+V) vs Giới từ (+ Cụm N) & Bẫy dấu câu Trạng từ liên kết",
     theory:
-      "🔑 Chốt nhanh: Sau chỗ trống có S + V → chọn [ Liên từ ] | Chỉ có Cụm N / V-ing → chọn [ Giới từ ]. Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n" +
-      "● 3 Bộ đôi cốt lõi 450+ (thuộc mặt chữ là ăn điểm):\n" +
-      "  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to ] (+ Cụm N) — VD: because it rained ≠ due to high winds.\n" +
-      "  2. Mặc dù: Liên từ [ although / even though / though ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N) — VD: although costs rose ≠ despite supply delays.\n" +
-      "  3. Trong khi / Trong suốt: Liên từ [ while ] (+ S+V) ≠ Giới từ [ during ] (+ Cụm N) — VD: while it ran ≠ during the renovation.\n" +
-      "  • Biết thêm: Điều kiện [ if / unless ] (+ S+V — VD: unless he confirms) ≠ [ without / in case of ] (+ N — VD: in case of rain) | Mục đích [ so that ] (+ S+V — VD: so that staff can rest) ≠ [ in order to ] (+ V-bare — VD: in order to save time).\n" +
+      "🔑 Chốt nhanh: Sau chỗ trống có S + V → [ Liên từ ] | Chỉ có Cụm N / V-ing → [ Giới từ ] (⚠️ Ngoại lệ: 'the fact that + S+V' vẫn là Cụm N → chọn Despite!). Thấy 'S+V, [___] S+V' → LOẠI ngay however/therefore/meanwhile/otherwise!\n" +
+      "● 5 Nhóm Liên từ vs Giới từ cốt lõi ETS 2026 (chiếm tới 6.4 câu/đề!):\n" +
+      "  1. Bởi vì: Liên từ [ because / since / as ] (+ S+V) ≠ Giới từ [ because of / due to / owing to / given ] (+ Cụm N — VD: Given its sound reputation...).\n" +
+      "  2. Mặc dù: Liên từ [ although / even though / though / while (đầu câu) ] (+ S+V) ≠ Giới từ [ despite / in spite of ] (+ Cụm N / V-ing / the fact that + S+V — VD: despite being new / Despite the fact that social media is widespread!).\n" +
+      "  3. Mục đích (ăn 3 giây — 3 lần ETS 2026!): [ so that ] + S + can/could/may (+ V) — VD: gave approval so that the project can move forward ≠ [ in order to ] + V-bare.\n" +
+      "  4. Thay vì / Song song (4 lần ETS 2026!): [ rather than ] (thay vì — VD: posted online rather than mailed) | [ as well as ] (cũng như).\n" +
+      "  5. Thời gian & Điều kiện: [ while ] (+ S+V) ≠ [ during ] (+ Cụm N) | [ if / unless / in case / whenever ] (+ S+V — VD: in case Mr. Chen arrives late) ≠ [ without / in case of ] (+ N) | [ before / after / until ] dùng được cho CẢ S+V lẫn Cụm N/V-ing!\n" +
       "⚠️ Bẫy dấu câu sống còn — Trạng từ liên kết (However, Therefore, Meanwhile, Otherwise):\n" +
       "  • Nhóm này KHÔNG nối được 2 mệnh đề S + V chỉ bằng dấu phẩy (,). Chúng chỉ đứng sau dấu chấm (.) hoặc chấm phẩy (;).\n" +
       "  • VD chuẩn: Sales rose, but costs also grew (chọn Liên từ 'but', LOẠI 'however') ≠ Sales rose. However, costs also grew (sau dấu chấm mới dùng 'However')."
@@ -342,17 +345,15 @@ const groupTheories = {
       "● Cặp phạm vi bẫy kinh điển:\n" +
       "  • [ between ] (2 đối tượng / A and B) — VD: between 8 and 11 A.M. / between the two branches.\n" +
       "  • [ among ] (3+ đối tượng / tập thể số nhiều) — VD: popular among employees / distributed among all five teams.\n" +
-      "● Bộ Giới từ thời gian chuẩn ETS:\n" +
-      "  • [ by ] + mốc (hạn chót 1 lần — submit, finish, register) — VD: submit by 5 P.M. on Friday.\n" +
-      "  • [ until ] + mốc (kéo dài liên tục — remain open, stay, wait) — VD: remain open until 10 P.M.\n" +
-      "  • [ since ] + mốc / QKĐ (đi với HTHT — VD: since 2020 / since she joined) | [ for ] + khoảng thời gian (VD: for twenty years).\n" +
-      "  • [ within ] + khoảng (trong vòng — VD: within five business days) | [ prior to ] (= before — VD: prior to the inspection).\n" +
-      "  • [ at ] + giờ (VD: at 9 A.M.) | [ on ] + thứ / ngày (VD: on May 12) | [ in ] + tháng / năm / mùa (VD: in June, in 2026).\n" +
-      "● 8 Cặp Giới từ cố định ăn điểm trong 2 giây (450+ siêu hay ra):\n" +
-      "  • [ eligible for ] (VD: eligible for a discount) | [ responsible for ] (VD: responsible for auditing)\n" +
-      "  • [ interested in ] (VD: interested in joining) | [ participate in ] (VD: participate in the survey)\n" +
-      "  • [ familiar with ] (VD: familiar with the policy) | [ comply with ] (VD: comply with safety rules)\n" +
-      "  • [ depend on ] (VD: depend on demand) | [ available for / at ] (VD: available at the front desk)."
+      "● Bộ Giới từ thời gian & phương thức chuẩn ETS 2026:\n" +
+      "  • [ following ] (= after + N — VD: served following the meeting) | [ over ] + the past/last + thời gian (VD: over the past ten years).\n" +
+      "  • [ by ] + mốc hạn chót (by 5 P.M.) / + V-ing phương thức (reached by calling) / + phương tiện (commute by train).\n" +
+      "  • [ until ] + mốc (kéo dài liên tục — remain open until 10 P.M.) | [ before / after ] (+ N / V-ing / S+V, và mẫu ', after which').\n" +
+      "  • [ since ] + mốc / QKĐ (đi với HTHT) | [ for ] + khoảng thời gian | [ within ] + khoảng (within five days) | [ prior to ] (= before).\n" +
+      "  • [ at ] + giờ / địa điểm (at 9 A.M., available at select stores) | [ on ] + thứ / ngày | [ in ] + tháng / năm / mùa.\n" +
+      "● Cụm Giới từ cố định ăn điểm trong 2 giây (450+ siêu hay ra):\n" +
+      "  • [ available at / for ] | [ responsible for ] | [ eligible for ] | [ role in ] | [ in response to ] | [ serve as ]\n" +
+      "  • [ interested in ] | [ participate in ] | [ familiar with ] | [ comply with ] | [ depend on ] | [ feedback about/on ]."
   }
 };
 
@@ -392,7 +393,7 @@ const PART5_SENTENCE_STEPS = [
     title: "Mẹo 'CHE chỗ trống' + Soi đuôi -s (Khỏi học nội/ngoại động từ, diệt lỗi lộn N vs Adv!)",
     points: [
       "CHE chỗ trống lại: bỏ đi thấy câu bị CỤT ('cần cái gì?', 'nộp cái gì?') → điền [ Danh từ ] | bỏ đi câu ĐÃ ĐỦ S + V (+ O) → điền [ Trạng từ -ly ].",
-      "Soi đuôi -s ngay trước chỗ trống: ĐÃ có V chính + ngay trước chỗ trống là N số nhiều đuôi -s (requests, orders, inquiries — trừ 3 phòng ban: sales, operations, human resources) → Cụm N đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]!",
+      "Soi đuôi -s ngay trước chỗ trống: ĐÃ có V chính + ngay trước chỗ trống là N số nhiều đuôi -s (requests, orders, inquiries — trừ 3 phòng ban: sales, operations, human resources; và nhớ sở hữu cách s' như customers' là MỞ ĐẦU cụm N) → Cụm N đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]!",
       "Chỉ cần nhớ 8 Động từ 'tự đủ nghĩa' (rise/increase/grow, fall/decline, arrive, happen/occur, expire, work/operate): sau nó là Giới từ/Dấu câu → điền [ Trạng từ -ly ] (Sales rose sharply), và CẤM chọn bị động 'be + V3'!"
     ]
   }
@@ -450,32 +451,32 @@ const PART5_FRAMEWORKS = [
   },
   {
     id: "fw_5", cat: "connector",
-    title: "Khung 5 — Khung Ghép 2 vế: Liên từ vs Giới từ & Bẫy dấu phẩy",
-    freq: "40/258 câu (~16% đề)",
-    skeleton: "Vế 1 (S + V) + [ Liên từ + S + V  |  Giới từ + Cụm N ]",
+    title: "Khung 5 — Khung Ghép 2 vế: Giới từ & Liên từ (KHUNG LỚN NHẤT ETS 2026!)",
+    freq: "64/196 câu NP ETS 2026 (~33% = 6.4 câu/đề!)",
+    skeleton: "Vế 1 (S + V) + [ Liên từ + S + V  |  Giới từ + Cụm N / V-ing / the fact that ]",
     flips: [
-      "Sau chỗ trống có S + V → [ Liên từ ] (because, although, while, unless) | Chỉ có Cụm N / V-ing → [ Giới từ ] (due to, despite, during) (Quy tắc 6.1)",
-      "Thấy 'S + V, [ ___ ] S + V' (nối qua 1 dấu phẩy) → GẠCH NGAY however / therefore / meanwhile / otherwise (chỉ đứng sau dấu chấm/chấm phẩy!)",
-      "Cặp tương quan cứng (either...or, neither...nor, both...and, not only...but also, whether...or) & Giới từ cố định (eligible for, comply with...) (Quy tắc 6.2 & 6.3)"
+      "Sau chỗ trống có S + V → [ Liên từ ] (because, although, while, so that + S + can/may, in case) | Chỉ có Cụm N / V-ing / 'the fact that' → [ Giới từ ] (despite, due to, during, following, given) (Quy tắc 6.1)",
+      "Nối 2 thành phần song song: [ rather than ] (thay vì) | [ as well as ] | Cặp tương quan (both...and, either...or) | Thời gian lưỡng tính: before / after / until (+ N hoặc S+V; ', after which') & over the past... (Quy tắc 6.2 & 6.3)",
+      "Thấy 'S + V, [ ___ ] S + V' (nối qua 1 dấu phẩy) → GẠCH NGAY however / therefore / meanwhile / otherwise (chỉ đứng sau dấu chấm/chấm phẩy!)"
     ],
-    example: "The lobby elevators will be unavailable this weekend (because) the maintenance crew must replace cables. (sau có S+V → Liên từ)"
+    example: "gave his approval (so that) the project can move forward.  |  (Despite) the fact that social media is widespread..."
   },
   {
     id: "fw_6", cat: "connector",
     title: "Khung 6 — Khung Mệnh đề quan hệ (Nối thông tin bổ nghĩa cho Danh từ)",
-    freq: "11/258 câu (~4% đề)",
-    skeleton: "Danh từ (Người / Vật / Nơi chốn) + [ who / which / whose / where ] + ...",
+    freq: "5–11 câu (~4% đề)",
+    skeleton: "Danh từ (Người / Vật / Nơi chốn) + [ who / which / that / whose / where ] + ...",
     flips: [
-      "Sau là Động từ (thiếu S): Người → [ who ] | Vật → [ which ]",
+      "Sau là Động từ (thiếu S): Người → [ who / that ] | Vật → [ which / that ] (nhớ: 'that' DÙNG ĐƯỢC bình thường khi KHÔNG có dấu phẩy và KHÔNG có giới từ ngay trước!)",
       "Sau là Danh từ trơ KHÔNG có a/an/the → chốt 3 giây [ whose ]",
-      "Sau Nơi chốn + Mệnh đề S + V đầy đủ → [ where ] | CẤM chọn 'that' sau dấu phẩy (,) hoặc sau Giới từ! (Quy tắc 5.3)"
+      "Sau Nơi chốn + Mệnh đề S + V đầy đủ → [ where ] | Chỉ CẤM 'that' sau dấu phẩy (,) hoặc ngay sau Giới từ (', after which')! (Quy tắc 5.3)"
     ],
-    example: "Attendees (who) register before noon will receive a printed name badge. (Người + V 'register' → who)"
+    example: "a one-year warranty (that) includes free repair.  |  Attendees (who) register before noon will receive..."
   },
   {
     id: "fw_7", cat: "verb",
     title: "Khung 7 — Khung Mở đầu đặc biệt (Ăn điểm chắc chắn trong 3 giây!)",
-    freq: "8/258 câu (~3% đề)",
+    freq: "Phòng hờ (~1–3% đề)",
     skeleton: "[ Trạng từ -ly ], S + V ...  |  (Please / Do not / Always) + [ V-bare ] + Tân ngữ",
     flips: [
       "Ngay đầu câu + dấu phẩy (,) phía sau → chốt [ Trạng từ -ly ] (Quy tắc 2.4)",
@@ -485,15 +486,15 @@ const PART5_FRAMEWORKS = [
   },
   {
     id: "fw_8", cat: "connector",
-    title: "Khung 8 — Khung Cấu trúc cố định: make/keep/find + O + Adj, So sánh & Đại từ/Lượng từ",
-    freq: "34/258 câu (~13% đề)",
-    skeleton: "make/keep/find/consider/leave + O + [Adj]  |  Đại từ 4 cột / -self  |  Lượng từ",
+    title: "Khung 8 — Khung Từ ước lượng trước CON SỐ, Đại từ & Lượng từ (Ăn điểm cực nhanh!)",
+    freq: "24/196 câu NP ETS 2026 (~12% đề)",
+    skeleton: "[nearly/almost/roughly/up to] + Con số/all  |  Đại từ 4 cột  |  those/Anyone who  |  make/keep + O + Adj",
     flips: [
-      "Bộ 5 động từ (make, keep, find, consider, leave) + O + [ Tính từ ] — và bị động be made/kept/found/considered/left + [ Tính từ ] (Quy tắc 1.3)",
-      "Đại từ 4 cột: Trước V → S | Sau V/Giới từ → O | Trước N → Sở hữu | Đứng 1 mình → Đại từ sở hữu; sau 'by' → -self/-selves (Quy tắc 5.1 & 5.2)",
-      "Lượng từ bẫy: another + N ít | other + N nhiều | others (1 mình) | One of the + N nhiều + V ÍT | Most + N ≠ Almost all + N (Quy tắc 5.4)"
+      "Trước CON SỐ hoặc 'all' → chốt 3 giây [ nearly / almost / roughly / around / up to ] (6 lần/10 đề ETS 2026!, Quy tắc 5.4)",
+      "Đại từ 4 cột (Trước V → S | Sau V/Giới từ → O | Trước N → Sở hữu [ra 9 lần/10 đề!]) & cặp [ those who + V nhiều ] ≠ [ Anyone who + V ít ] | [ neither ] (2) ≠ [ one ] (3+) (Quy tắc 5.1 & 5.4)",
+      "Cấu trúc cố định: make / keep / find / consider / leave + O + [ Tính từ ] & So sánh hơn/nhất (Quy tắc 1.3)"
     ],
-    example: "Self-checkout terminals make it far (easier) for shoppers.  |  One of the printers (is) missing."
+    example: "will cost (roughly) €5,000.  |  for (those) who want greater peace of mind.  |  (Anyone) who is unable to attend..."
   }
 ];
 

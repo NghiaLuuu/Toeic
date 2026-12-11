@@ -7,6 +7,12 @@ github_key
 .env
 .env.*
 *.pdf
+*.zip
+*.rar
+*.7z
+*.mp3
+*.wav
+*.m4a
 *.xlsx
 *.xls
 *.docx
