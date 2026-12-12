@@ -1,69 +1,27 @@
-// 4 Đặc sản riêng của TOEIC Part 6 (Ngữ pháp lõi Nhóm 0–6 dùng chung tại theories.js, không lặp lại)
-const groupTheoriesP6 = {
-  p6_4_1: {
-    group: "Đặc sản Part 6 — 1. Chia thì theo mạch đoạn, Modal 'can be + V3' & Đại từ theo mạch",
-    rule: "Quy tắc 4.1 — Chia thì theo mạch đoạn văn, 'can be + V3' & Soi dòng Date:",
-    theory:
-      "🔑 Chốt nhanh: Dấu hiệu chia thì Part 6 nằm ở MẠCH CÂU TRƯỚC/SAU (ra 47%) và mẫu bị động [ can be + V3 ] (ra 20%) — nếu là Email/Memo có dòng Date: thì đối chiếu thêm ngày!\n" +
-      "● Mẹo 1 (Ăn điểm nhiều nhất!) — Liếc nhanh mạch động từ câu trước & câu sau:\n" +
-      "  • Đoạn đang kể chuyện đã qua (was/were/V-ed) → giữ [ Quá khứ đơn ] — VD: The team met yesterday and finalized the schedule.\n" +
-      "  • Đoạn thông báo sự kiện sắp tới (will, upcoming, next month) → chọn [ Tương lai ] (will + V / will be + V3) — VD: Next week, crews will install the new lights.\n" +
-      "  • Bài báo đưa tin sự kiện mới ra mắt (không cần since/for) → hay dùng [ Hiện tại hoàn thành ] — VD: The company has launched a new line.\n" +
-      "  • Mệnh đề thời gian / điều kiện (before, after, once, when, if) → KHÔNG dùng 'will', chia [ Hiện tại đơn ] — VD: once the audit ends.\n" +
-      "● Mẹo 2 (Đặc sản ETS 2026 — 3 lần/10 đề!) — Mẫu Modal bị động [ can be ] (+ V3 sẵn phía sau):\n" +
-      "  • Trong brochure/hướng dẫn/quy định, thấy sau chỗ trống có sẵn V3/ed (accessed, found, damaged, downloaded) → ưu tiên chốt [ can be ] — VD: Forms can be accessed online / Details can be found on our site.\n" +
-      "● Mẹo 3 — Soi dòng 'Date:' (khi gặp Email / Memo) & Đại từ khớp ngôi câu trước:\n" +
-      "  • Ngày sự kiện TRƯỚC dòng Date: → [ Quá khứ ] | Ngày sự kiện SAU dòng Date: → [ Tương lai ] (VD: Date: Sept 15 ... on Sept 25 → will be announced).\n" +
-      "  • Đại từ Part 6 hay hỏi khớp NGÔI / SỐ ÍT-NHIỀU theo người viết hoặc danh từ câu trước (our / we / I / they / It / Its)."
+// Đặc sản riêng của Part 6 — chỉ gồm những quy tắc RIÊNG của Part 6 (đọc nối câu/đoạn).
+// 21 quy tắc ngữ pháp lõi (Từ loại, Động từ, Đại từ, Giới từ/Liên từ) dùng chung từ theories.js — không lặp lại!
+window.THEORIES_P6_SPECIAL = {
+  "p6_4_1": {
+    "group": "Đặc sản Part 6 — 1. Chia thì & Đại từ theo cả đoạn văn",
+    "rule": "Quy tắc 4.1 (Part 6) — Chia thì theo ngày tháng & mốc sự kiện của cả đoạn (ETS 2026: 18% đề!)",
+    "theory": "🔑 Chốt nhanh: Part 6 KHÔNG chỉ nhìn 1 câu! Phải soi THÌ CHỦ ĐẠO của câu trước/sau & ngày tháng đầu bài (Date) → Chọn [ Quá khứ / Hiện tại / Tương lai ] khớp cả đoạn!\n● 3 Mẹo soi nhanh trên ETS 2026:\n  • Mẹo 1 — Soi câu ngay trước/sau & ngày đầu thư: Đoạn kể việc đã diễn ra (last week, recently, launched, was) → chia [ Quá khứ đơn ] (V2/ed = quá khứ cột 2 hoặc thêm -ed) | Đoạn thông báo kế hoạch sắp tới (next month, upcoming, will) → chia [ Tương lai ] (will + V-bare hoặc be going to + V-bare).\n  • Mẹo 2 — Thấy mốc tích lũy từ quá khứ đến nay (over the past year, for the past decade, since + mốc thời gian) → chốt [ Hiện tại hoàn thành ] (has / have + V3/ed).\n  • Mẹo 3 — Thấy [ By + mốc tương lai ] (by Friday, by July 1, by the end of the week) → ưu tiên [ will have + V3/ed ] hoặc [ will be + V3/ed ].\n● Nhớ thêm 2 bẫy hay ra trong Part 6:\n  • Khi nói về tương lai, ngay sau before / after / once / when / if → KHÔNG dùng 'will', mà chia [ Hiện tại đơn ] — VD: once the audit ends.\n  • Mẫu bị động [ can be + V3/ed ] (= có thể được làm gì) — VD: details can be found online / inquiries can be directed to HR.\n  • 2 dạng hay nhầm: [ be + V-ing ] (đang làm gì — sau có Cụm Danh từ) ≠ [ be + V3/ed ] (được/bị làm gì — sau là by / giới từ / dấu câu).\n● Đại từ nối giữa 2 câu (ETS 2026 ra rất đều!):\n  • Đại từ Part 6 phải khớp NGÔI và SỐ ÍT/NHIỀU với người viết hoặc danh từ câu trước — VD: công ty gửi khách xưng we/our; cá nhân viết xưng I/my; nhắc lại 1 sản phẩm/công ty dùng it/its; nhắc nhiều người/vật dùng they/their."
   },
-  p6_6_1: {
-    group: "Đặc sản Part 6 — 2. Trạng từ liên kết đầu câu (Cập nhật ETS 2026)",
-    rule: "Quy tắc 6.1 — Trạng từ liên kết đầu câu & Cụm chuyển mạch ETS 2026",
-    theory:
-      "🔑 Chốt nhanh: Đọc kẹp 1 câu trước + 1 câu chứa chỗ trống để bắt đúng quan hệ ý nghĩa — TOP 1 ETS 2026 là [ Alternatively ] (Hoặc là / Phương án 2)!\n" +
-      "● 7 Nhóm Trạng từ liên kết ETS 2026 hay ra nhất:\n" +
-      "  1. Phương án thay thế #2 (TOP 1 ETS 2026 — 3 lần/10 đề!): [ Alternatively ] (Hoặc là) — VD: Register via the app. Alternatively, visit any branch.\n" +
-      "  2. Tương phản / Thay thế: [ However ] (Tuy nhiên) | [ Instead ] (Thay vào đó) | [ In contrast ] (Ngược lại — hay đi cặp Some ... In contrast, others...) | [ Even so ] (Dù vậy).\n" +
-      "  3. Điều kiện / Tình huống ngắn đầu câu (rất hay ra ETS 2026!): [ If not ] (Nếu không thì — đồng nghĩa Otherwise) | [ In that case ] (Trong trường hợp đó) | [ Before you do ] (Trước khi làm vậy).\n" +
-      "  4. Bổ sung ý (Ngoài ra): [ In addition ], [ Furthermore ], [ Moreover ], [ Also ] — và [ as well ] đứng CUỐI câu (VD: Drinks are included as well).\n" +
-      "  5. Kết quả (Do đó): [ As a result ], [ Therefore ], [ Consequently ] — VD: As a result, unit costs fell sharply.\n" +
-      "  6. Ví dụ minh họa: [ For instance ], [ For example ] — VD: Many perks are included. For instance, gym access is free.\n" +
-      "  7. Thời gian / Nhấn mạnh: [ Before long ] (Chẳng bao lâu sau) | [ Most significantly ] (Quan trọng nhất là).\n" +
-      "⚠️ Lưu ý dấu câu: Nhóm trạng từ liên kết (However, Alternatively, Therefore...) đứng sau dấu chấm (.) hoặc chấm phẩy (;) — KHÔNG nối 2 mệnh đề chỉ qua 1 dấu phẩy (,)."
+  "p6_6_1": {
+    "group": "Đặc sản Part 6 — 2. Từ chuyển ý đầu câu & Liên kết giữa 2 câu",
+    "rule": "Quy tắc 6.1 (Part 6) — Từ chuyển ý đứng đầu câu (ETS 2026: 10% đề — ĂN ĐIỂM NHANH!)",
+    "theory": "🔑 Chốt nhanh: Thấy chỗ trống đứng ĐẦU CÂU + ngay sau là DẤU PHẨY (,) → 95% là Từ chuyển ý nối mạch giữa câu TRƯỚC và câu SAU!\n● Đọc nhanh 2 câu (TRƯỚC & SAU chỗ trống) để khớp 5 nhóm hay ra nhất ETS 2026:\n  1. Đưa thêm lựa chọn #2 / Liệt kê: [ Additionally ] (Ngoài ra) | [ Furthermore / Moreover ] (Hơn nữa) | [ Alternatively ] (Hoặc là — đưa thêm cách làm số 2 song song cách 1) | [ First / Next / Finally ] (Đầu tiên / Tiếp theo / Cuối cùng).\n  2. Tương phản / Thay đổi: [ However ] (Tuy nhiên) | [ Nevertheless ] (Dù vậy) | [ Instead ] (Thay vào đó — bỏ cái trước, làm cái sau) | [ Otherwise ] (Nếu không thì).\n  3. Kết quả / Ví dụ: [ Therefore / Thus / Consequently ] (Do đó / Vì vậy) | [ For example / For instance ] (Ví dụ).\n  4. Điều kiện / Trình tự ngắn ngay đầu câu (ETS 2026 hay ra!): [ If not, ] (Nếu không thì — VD: If not, late fees will apply) | [ In that case, ] (Trong trường hợp đó — VD: In that case, please call us) | [ Before you do, ] (Trước khi bạn làm vậy) | [ Before long, ] (Chẳng bao lâu sau — VD: Before long, sales doubled).\n● ⚠️ Cực dễ ăn điểm khi loại trừ:\n  • Chỗ trống ngay ĐẦU CÂU + dấu phẩy (,) → gạch ngay [ because / although / despite / while ] (vì chúng không đứng 1 mình trước dấu phẩy)!\n  • Ngược lại, thấy 'S + V, [ ___ ] S + V' (nối 2 vế câu đủ S + V chỉ bằng 1 dấu phẩy) → gạch ngay [ however / therefore / moreover / instead ] (chúng chỉ đứng sau dấu chấm '.' hoặc chấm phẩy ';')!"
   },
-  p6_7_1: {
-    group: "Nhóm 7: Dạng điền cả câu (Chiếm 4/16 câu Part 6)",
-    rule: "Quy tắc 7.1 — Chiến thuật 5 bước làm câu điền cả câu (Chuẩn ETS 2026)",
-    theory:
-      "🔑 Chốt nhanh: Đọc kẹp 2 câu (trước + sau) → soi từ chuyển mạch đầu đáp án + bắt từ chỉ định (They/This) + từ đồng nghĩa/bao hàm + loại sai Thì!\n" +
-      "● Bước 1 — Đọc kẹp 2 câu: Chỉ đọc kỹ 1 câu ngay trước và 1 câu ngay sau chỗ trống (không cần dịch cả bài dài).\n" +
-      "● Bước 2 — Soi Từ chuyển mạch ngay ĐẦU đáp án (17.5% câu ETS 2026!): [ But ], [ Or ], [ Then, ], [ Nonetheless ], [ Accordingly ], [ Doing so ] — đối chiếu thẳng mạch xuôi/ngược hoặc bước tiếp theo với câu trước!\n" +
-      "● Bước 3 — Bắt cặp Từ chỉ định (this / that / these / those / it / they / he / she):\n" +
-      "  • Đại từ phải khớp số ít/nhiều với danh từ câu trước (VD: 'twelve specialists' → 'They will begin...').\n" +
-      "  • ⚠️ Bẫy mới ETS 2026: Nếu cả 4 đáp án dùng CHUNG 1 đại từ (đều là 'They...' hoặc 'more of them') → chuyển ngay sang Bước 4 (từ đồng nghĩa/thái độ tích cực-tiêu cực) & Bước 5 (loại sai Thì)!\n" +
-      "● Bước 4 — Bắt cặp Từ đồng nghĩa / Từ bao hàm & Vị trí CUỐI bài:\n" +
-      "  • VD: No additional fee ↔ complimentary | on a budget ↔ inexpensive | candid ↔ honest | Winning recipes ↔ Contest winners.\n" +
-      "  • Chỗ trống ở CUỐI / GẦN CUỐI bài → ưu tiên câu kêu gọi hành động (CTA), lời mời hoặc cảm ơn (VD: Contact us if..., Visit our site today...).\n" +
-      "● Bước 5 — Loại trừ bằng Thì (Tense): Đoạn đang thông báo kế hoạch Tương lai → gạch ngay đáp án kể Quá khứ đã xong!"
+  "p6_7_1": {
+    "group": "Nhóm 7: Điền cả câu (Sentence Insertion — Độc quyền Part 6)",
+    "rule": "Quy tắc 7.1 — Kỹ thuật Điền cả câu (4 câu/đề = 25% Part 6 — Công thức 4 bước ETS 2026)",
+    "theory": "🔑 Chốt nhanh: ĐỌC KỸ câu NGAY TRƯỚC + câu NGAY SAU chỗ trống (tìm từ nối giữa 2 câu — không cần đọc cả bài dài!).\n● 4 Bước ăn chắc 3/4 câu Điền cả câu trong 30 giây:\n  • Bước 1 — Bắt Đại từ & Chữ chỉ định ngay ĐẦU đáp án: [ This / That / These / Such + N ], [ It / They / He / She ], [ Its / Their ] → Phải khớp 100% với Danh từ vừa xuất hiện ở câu TRƯỚC (VD: câu trước nhắc 'Mr. Chen' → chọn đáp án có 'He'; nhắc 'new products' → chọn 'They / These items').\n  • Bước 2 — Soi Từ nối ngay ĐẦU đáp án (17.5% câu ETS 2026!): mạch ngược [ But (Nhưng), Nonetheless (Tuy nhiên / Dù vậy) ] | lựa chọn [ Or (Hoặc) ] | mạch xuôi / bước tiếp theo [ Then (Sau đó), Accordingly (Vì vậy / Theo đó), Doing so (Làm như vậy) ] → đối chiếu thẳng với câu trước!\n  • Bước 3 — Khớp THÌ & CHỦ NGỮ giữa 2 câu kề nhau: Đáp án nằm giữa 2 câu Quá khứ thì phải chia Quá khứ; câu sau dùng 'This service' thì câu cần điền PHẢI nhắc đến 1 dịch vụ!\n  • Bước 4 — Bắt cặp Từ đồng nghĩa / Từ gọi chung & Vị trí CUỐI bài: VD: No additional fee (không phụ phí) ↔ complimentary (miễn phí) | on a budget (ngân sách hẹp) ↔ inexpensive (rẻ) | candid ↔ honest (thẳng thắn) | Winning recipes ↔ Contest winners (người thắng giải).\n  • Mẹo vị trí CUỐI bài (thư / email / thông báo): Ưu tiên câu chốt lịch sự / hướng dẫn bước tiếp theo (VD: 'We look forward to...', 'Please contact us if...', 'Thank you for your patience.').\n● ⚠️ Mẹo 450+ tiết kiệm thời gian: Câu Điền cả câu nào đọc quá 45 giây chưa chắc → chọn câu có nhiều từ khóa / đại từ trùng với câu trước-sau nhất rồi đi tiếp, đừng sa lầy!"
   },
-  p6_8_1: {
-    group: "Nhóm 8: Từ vựng theo ngữ cảnh (Mẹo 'This + N bao hàm' & Chủ đề ETS 2026)",
-    rule: "Quy tắc 8.1 — Bắt cặp 'This/The + Danh từ bao hàm' & Chủ đề ETS 2026",
-    theory:
-      "🔑 Chốt nhanh: 67.5% câu từ vựng Part 6 là DANH TỪ — đặc biệt 27.5% ăn điểm siêu nhanh nhờ mẹo 'This / That / These / Those / The + [Danh từ bao hàm]' lặp lại ý câu trước!\n" +
-      "● Bước 1 (Vũ khí ăn điểm nhanh nhất 450+!) — Soi 'This / That / These / Those / The + [ ___ ]':\n" +
-      "  • Chỉ cần quay lên câu trước tìm vật/sự kiện vừa nhắc rồi chọn Danh từ bao hàm tương ứng (không cần dịch cả bài!):\n" +
-      "  • VD thật ETS 2026: bicycle racks → [ This equipment ] | Flexmerge crates → [ These containers ] | different paints → [ those colors ] | online payroll portal → [ the system ] | lease → [ your contract ] | acquisition → [ This purchase ] | bistro → [ The eatery ] | 30th anniversary → [ this milestone ] | art director → [ this role ] | critics argue → [ that criticism ].\n" +
-      "● Bước 2 — Soi Tiêu đề bài viết / dòng 'Subject:' (nếu là Email/Memo) + 4 Chủ đề lớn nhất ETS 2026:\n" +
-      "  1. Quảng cáo / Sản phẩm & Dịch vụ (14/40 đoạn): [ complimentary ], [ durable ], [ launch ], [ customize ], [ outlet / eatery ].\n" +
-      "  2. Thông báo / Quy định / Hệ thống online (7/40 đoạn): [ portal / system ], [ access ], [ regarding ], [ compliance ], [ outage ].\n" +
-      "  3. Tin tức / Sự kiện / Hội thảo (10/40 đoạn): [ milestone ], [ keynote ], [ attendees ], [ itinerary ], [ acquisition / purchase ].\n" +
-      "  4. Nhân sự nội bộ & Bảo trì CSVC (6/40 đoạn): [ role / position ], [ promotion ], [ relocate ], [ disruption ], [ renovation ]."
+  "p6_8_1": {
+    "group": "Nhóm 8: Từ vựng theo Ngữ cảnh & Cụm cố định (ETS 2026: 34% Part 6!)",
+    "rule": "Quy tắc 8.1 — Từ vựng theo ngữ cảnh + Mẹo 'This + Từ gọi chung' (ETS 2026)",
+    "theory": "🔑 Chốt nhanh: Khoảng 1/3 câu Part 6 là Từ vựng (4 đáp án cùng từ loại nhưng khác nghĩa) — ăn điểm bằng 2 mũi nhọn sau:\n● Mũi 1 — Mẹo 'This / These / The + Từ gọi chung' (siêu hay ra ở Part 6!):\n  • Từ gọi chung = 1 danh từ khái quát thay cho vật/việc cụ thể vừa nhắc ở câu trước. Nhìn lại câu trước xem đang nói đến vật/việc gì → chọn đúng từ gọi chung ở câu sau!\n  • Cặp chuẩn ETS 2026: bicycle racks (giá để xe đạp) → [ This equipment ] (thiết bị này) | crates (thùng hàng) → [ These containers ] (những thùng chứa này) | training program → [ this initiative ] (chương trình/sáng kiến này) | bistro → [ The eatery ] (quán ăn này) | acquisition (vụ mua lại) → [ This purchase ] (thương vụ mua này) | 30th anniversary → [ this milestone ] (cột mốc này) | electric buses → [ These vehicles ] (những phương tiện này).\n● Mũi 2 — 4 nhóm từ vựng văn phòng hay lặp nhất Part 6 (có sẵn nghĩa để thuộc nhanh):\n  1. Quảng cáo / Sản phẩm: complimentary (miễn phí), durable (bền), launch (ra mắt), customize (tùy chỉnh), outlet / eatery (cửa hàng / quán ăn).\n  2. Thông báo / Hệ thống online: portal / system (cổng thông tin / hệ thống), access (truy cập), regarding (về việc), compliance (tuân thủ), outage (sự cố mất điện/mạng).\n  3. Tin tức / Sự kiện: milestone (cột mốc), keynote (bài phát biểu chính), attendees (người tham dự), itinerary (lịch trình), acquisition / purchase (vụ mua lại).\n  4. Nhân sự & Bảo trì cơ sở vật chất: role / position (vị trí), promotion (thăng chức), relocate (chuyển địa điểm), disruption (sự gián đoạn), renovation (cải tạo/sửa chữa)."
   }
 };
 
-if (typeof module !== 'undefined') module.exports = { groupTheoriesP6 };
-if (typeof window !== 'undefined') {
-  window.THEORIES_P6_SPECIAL = groupTheoriesP6;
-  window.THEORIES_P6 = groupTheoriesP6;
-}
+// Backwards-compatible alias cho code cũ
+window.THEORIES_P6 = window.THEORIES_P6_SPECIAL;
