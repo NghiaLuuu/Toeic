@@ -119,7 +119,7 @@ const groupTheories = {
     theory:
       "🔑 Chốt nhanh: Mệnh đề đã đủ S + V (+ O) hoặc bị động hoàn chỉnh (CHE chỗ trống đi câu vẫn đủ) → chốt [ Trạng từ (-ly) ].\n" +
       "● 4 Mẫu đuôi mệnh đề hay ra nhất:\n" +
-      "  • Sau 8 Động từ 'tự đủ nghĩa' (không cần vật phía sau: rise/increase/grow, fall/decline, arrive, happen/occur, expire, work/operate) + [ Adv ] — VD: The new printers operate reliably / Sales rose sharply (nhóm này cũng KHÔNG chia bị động be+V3, xem 4.2).\n" +
+      "  • Sau 8 Động từ 'tự đủ nghĩa' (không cần Tân ngữ/Danh từ phía sau: rise/increase/grow, fall/decline, arrive, happen/occur, expire, work/operate) + [ Adv ] — VD: The new printers operate reliably / Sales rose sharply (nhóm này cũng KHÔNG chia bị động be+V3, xem 4.2).\n" +
       "  • S + V + O (đã đủ) + [ Adv ] — VD: Representatives handle inquiries professionally.\n" +
       "  • Bị động (be + V3/ed) + [ Adv ] — VD: Every application is evaluated carefully.\n" +
       "  • Nhờ vả (have / get + O + V3/ed) + [ Adv ] — VD: have your cards printed promptly.\n" +
@@ -377,7 +377,7 @@ const PART5_SENTENCE_STEPS = [
       "CHƯA có Động từ chính → bắt buộc chọn [ Động từ chia thì ] (gạch ngay 'to V' & 'V-ing' đứng trơ 1 mình).",
       "ĐÃ có Động từ chính rồi (không có từ nối and / because / who / which...) → GẠCH SẠCH mọi Động từ chia thì! Rồi nhìn ngay sau chỗ trống:",
       "  ↳ Sau là Cụm Danh từ đứng liền → chọn [ to V ] hoặc [ V-ing ] (VD: will contact suppliers [ to confirm ] the order — gạch Danh từ 'confirmation' vì thiếu 'of'!).",
-      "  ↳ Sau là by / in / on / at / dấu câu (không có vật phía sau) → chọn [ V3/ed ] bị động rút gọn (VD: the report [ submitted ] by Ms. Park).",
+      "  ↳ Sau là by / in / on / at / dấu câu (không có Tân ngữ phía sau) → chọn [ V3/ed ] bị động rút gọn (VD: the report [ submitted ] by Ms. Park).",
       "  ↳ Lưu ý: Nếu trước là 'the / a / Giới từ' và sau là 'of + Danh từ' → chọn [ Danh từ ] (VD: the [ confirmation ] of the order — KHÔNG phải V3/ed!)."
     ]
   },
@@ -395,7 +395,7 @@ const PART5_SENTENCE_STEPS = [
     points: [
       "Mẹo lấy tay CHE chỗ trống: Che đi thấy câu bị CỤT (VD: submit their [___] through) → thiếu [ Danh từ ] (requests) | Che đi câu ĐÃ ĐỦ Ý rồi (VD: submit their checkout requests [___] through) → chốt [ Trạng từ -ly ] (directly).",
       "Mẹo soi đuôi -s ngay trước chỗ trống: Câu đã có Động từ chính + ngay trước là danh từ số nhiều đuôi -s (requests, orders, payments) → Cụm Danh từ đã đóng sổ → gạch Danh từ, chốt [ Trạng từ -ly ]! (Chú ý: có dấu nháy s' như customers' ___ là sở hữu → vẫn điền Danh từ.)",
-      "8 động từ tự đủ nghĩa (rise/grow, fall, arrive, happen/occur, expire, work/operate): không cần vật phía sau → sau là Giới từ/Dấu câu thì chọn [ Trạng từ -ly ] (VD: Sales rose sharply) và KHÔNG chọn bị động 'be + V3'."
+      "8 động từ tự đủ nghĩa (rise/grow, fall, arrive, happen/occur, expire, work/operate): không cần Tân ngữ (Danh từ) phía sau → sau là Giới từ/Dấu câu thì chọn [ Trạng từ -ly ] (VD: Sales rose sharply) và KHÔNG chọn bị động 'be + V3'."
     ]
   }
 ];
