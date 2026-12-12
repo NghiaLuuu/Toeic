@@ -12,6 +12,7 @@
   <script src="part6_data.js"></script>
   <script src="theories.js"></script>
   <script src="theories_part6.js"></script>
+  <script src="theories_part34.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1133,6 +1134,125 @@
       border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-glow);
+    }
+
+    /* Part 3 & 4 Handbook Tab */
+    .p34-section {
+      margin-bottom: 18px;
+    }
+
+    .p34-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .p34-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .p34-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .p34-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .p34-card-skip {
+      border-color: rgba(239, 68, 68, 0.38);
+      background: rgba(239, 68, 68, 0.06);
+    }
+
+    .p34-card-keep {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .p34-badge-red {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    [data-theme="light"] .p34-badge-red {
+      color: #b91c1c;
+    }
+
+    .p34-badge-green {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    [data-theme="light"] .p34-badge-green {
+      color: #047857;
+    }
+
+    .p34-para-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .p34-para-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p34-para-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .p34-para-audio {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+    }
+
+    .p34-para-ans {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.84rem;
     }
 
     .explanation-box {
@@ -2438,7 +2558,10 @@
       }
 
       .p2-guide-grid,
-      .p2-sound-grid {
+      .p2-sound-grid,
+      .p34-grid-2,
+      .p34-grid-3,
+      .p34-para-grid {
         grid-template-columns: 1fr;
       }
 
@@ -4273,7 +4396,7 @@
       document.getElementById('theoryModalHeading').textContent = 'Sổ tay lý thuyết TOEIC 450+';
 
       let jumpPillsHtml = '';
-      if (activeTheoryTab !== 'quickmap') {
+      if (activeTheoryTab === 'core' || activeTheoryTab === 'p6') {
         const source = (activeTheoryTab === 'core')
           ? (window.THEORIES_CORE || window.THEORIES_P5 || {})
           : (window.THEORIES_P6_SPECIAL || window.THEORIES_P6 || {});
@@ -4287,7 +4410,20 @@
         jumpPillsHtml = groupNames.map((g, idx) => {
           return `<button type="button" class="theory-jump-pill" onclick="jumpToTheoryGroup(${idx})">${escapeHtml(getTheoryShortPill(g))}</button>`;
         }).join('');
+      } else if (activeTheoryTab === 'p34') {
+        const p34Jumps = [
+          ['p34SecSkipKeep', '🔴 Bỏ vs 🟢 Giữ'],
+          ['p34Sec68s', '⏱️ Quy trình 6–8 giây'],
+          ['p34SecListen', '🔊 Vị trí & Còi báo'],
+          ['p34SecTraps', '⚠️ 4 Bẫy đọc y hệt'],
+          ['p34SecPara', '🔁 20 Cặp đổi từ']
+        ];
+        jumpPillsHtml = p34Jumps.map(([id, lbl]) =>
+          `<button type="button" class="theory-jump-pill" onclick="jumpToP34Section('${id}')">${lbl}</button>`
+        ).join('');
       }
+
+      const isRuleTab = (activeTheoryTab === 'core' || activeTheoryTab === 'p6');
 
       body.innerHTML = `
         <div>
@@ -4302,14 +4438,17 @@
               <button type="button" class="btn ${activeTheoryTab === 'p6' ? 'btn-primary' : ''}" onclick="switchTheoryTab('p6')">
                 📗 Đặc sản Part 6 (4 mục)
               </button>
+              <button type="button" class="btn ${activeTheoryTab === 'p34' ? 'btn-primary' : ''}" onclick="switchTheoryTab('p34')">
+                🎧 Mẹo Part 3 & 4 (ETS 2026)
+              </button>
             </div>
-            ${activeTheoryTab !== 'quickmap' ? `
+            ${isRuleTab ? `
               <button type="button" class="btn" id="btnTheoryExpandAll" onclick="toggleTheoryExpandAll()" style="font-size:0.8rem; padding:6px 11px;">
                 ${theoryExpandAll ? '📁 Thu gọn tất cả' : '📂 Mở rộng tất cả'}
               </button>
             ` : ''}
           </div>
-          ${activeTheoryTab !== 'quickmap' ? `
+          ${isRuleTab ? `
             <div class="theory-search-wrap">
               <input type="text" class="theory-search-input" id="theorySearchInput"
                 value="${escapeHtml(theorySearchQuery)}"
@@ -4317,12 +4456,28 @@
                 placeholder="🔍 Tìm xuyên cả 2 tab (VD: linking, -al, however, so that, Alternatively, roughly...)" />
             </div>
             <div class="theory-jump-bar">${jumpPillsHtml}</div>
-          ` : ''}
+          ` : (activeTheoryTab === 'p34' ? `<div class="theory-jump-bar">${jumpPillsHtml}</div>` : '')}
           <div id="theoryCardsContainer"></div>
         </div>
       `;
       renderTheoryCardsOnly();
       body.scrollTop = 0;
+    }
+
+    function jumpToP34Section(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function speakP34El(btn) {
+      if (!btn) return;
+      const sayA = btn.getAttribute('data-say-a') || '';
+      const sayB = btn.getAttribute('data-say-b') || '';
+      if (sayA && sayB) {
+        speakP2SamplePair(sayA, sayB, 'US');
+      } else if (sayA) {
+        speakP2Snippet(sayA, 'US');
+      }
     }
 
     function renderTheoryCardsOnly() {
@@ -4362,6 +4517,173 @@
         `;
         return;
       }
+      // Tab 4: Mẹo thực chiến Part 3 & 4 (ETS 2026 — 690 câu thật, mục tiêu 450+ cả lụi)
+      if (activeTheoryTab === 'p34') {
+        const d = window.PART34_GUIDE_DATA;
+        if (!d) {
+          container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">Không tải được dữ liệu Part 3 & 4.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div>
+            <div class="th-quick" style="margin-bottom:14px; font-size:0.85rem; line-height:1.55;">
+              📊 <strong>Kiểm toán 690 câu thật (10 đề ETS 2026):</strong> ~<strong>86–88%</strong> câu Part 3 & 4 không cần nghe hiểu cả đoạn! Chỉ cần làm đúng 3 việc: <strong>(1) Bỏ thẳng 5 câu ngoặc kép "..."</strong> → <strong>(2) Đọc trước 6–8 giây lấy 1–2 từ khóa</strong> → <strong>(3) Canh đúng vị trí Đầu–Giữa–Cuối (99.6%) & bắt từ khóa là khoanh!</strong>
+            </div>
+
+            <!-- 1. Bỏ vs Giữ -->
+            <div class="p34-section" id="p34SecSkipKeep">
+              <div class="p34-sec-head"><span>🎯</span> 1. Lướt thấy câu nào là BỎ — câu nào PHẢI GIỮ?</div>
+              <div class="p34-grid-2">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${d.skipRules.map(r => `
+                    <div class="p34-card p34-card-skip">
+                      <div><span class="p34-badge-red">${escapeHtml(r.badge)}</span></div>
+                      <strong style="font-size:0.86rem; color:var(--text-main);">${escapeHtml(r.title)}</strong>
+                      <div style="display:flex; flex-direction:column; gap:4px; font-size:0.81rem; color:var(--text-main); line-height:1.48;">
+                        ${r.points.map(p => `<div>• ${escapeHtml(p)}</div>`).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${d.keepRules.map(r => `
+                    <div class="p34-card p34-card-keep">
+                      <div><span class="p34-badge-green">${escapeHtml(r.badge)}</span></div>
+                      <strong style="font-size:0.86rem; color:var(--text-main);">${escapeHtml(r.title)}</strong>
+                      <div style="display:flex; flex-direction:column; gap:4px; font-size:0.81rem; color:var(--text-main); line-height:1.48;">
+                        ${r.points.map(p => `<div>• ${escapeHtml(p)}</div>`).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                  <div class="p34-card" style="padding:10px 12px;">
+                    <strong style="font-size:0.82rem; color:var(--accent);">📈 Tỷ lệ thật trên 10 đề ETS 2026</strong>
+                    <div style="display:flex; flex-direction:column; gap:4px; font-size:0.79rem; color:var(--text-main);">
+                      ${d.stats.map(s => `
+                        <div style="display:flex; justify-content:space-between; gap:8px; border-bottom:1px dashed rgba(148,163,184,0.2); padding-bottom:3px;">
+                          <span>${escapeHtml(s.label)}</span>
+                          <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent); white-space:nowrap;">P3: ${escapeHtml(s.p3)} · P4: ${escapeHtml(s.p4)}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Quy trình 6-8 giây -->
+            <div class="p34-section" id="p34Sec68s">
+              <div class="p34-sec-head"><span>⏱️</span> 2. Quy trình 6–8 giây vàng trước khi băng chạy (Không cần dịch)</div>
+              <div class="p34-grid-3" style="margin-bottom:12px;">
+                ${d.preReadSteps.map(st => `
+                  <div class="theory-box" style="margin-bottom:0; padding:11px 12px;">
+                    <div style="margin-bottom:5px;"><span class="th-chip" style="font-size:0.74rem;">${escapeHtml(st.time)}</span></div>
+                    <strong style="display:block; font-size:0.84rem; color:var(--accent); margin-bottom:4px;">${escapeHtml(st.title)}</strong>
+                    <div style="font-size:0.8rem; color:var(--text-main); line-height:1.45;">${escapeHtml(st.desc)}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-bottom:6px;">📌 Bảng rút gọn Câu hỏi còn 2–3 chữ lõi (~85% đề ETS 2026):</div>
+              <table class="p2-formula-table" style="width:100%; border-collapse:collapse; font-size:0.81rem;">
+                <thead>
+                  <tr style="text-align:left; border-bottom:1px solid var(--border-color); color:var(--text-muted);">
+                    <th style="padding:7px 8px;">Thấy trong câu hỏi</th>
+                    <th style="padding:7px 8px;">Rút gọn 2–3 chữ</th>
+                    <th style="padding:7px 8px;">Vị trí rơi</th>
+                    <th style="padding:7px 8px;">Ai nói (Part 3)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${d.questionShortcuts.map(row => `
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.16);">
+                      <td data-label="Thấy trong câu hỏi" style="padding:7px 8px; font-family:var(--font-mono); font-size:0.77rem;">${escapeHtml(row.pattern)}</td>
+                      <td data-label="Rút gọn 2–3 chữ" style="padding:7px 8px; font-weight:800; color:var(--accent);">${escapeHtml(row.short)}</td>
+                      <td data-label="Vị trí rơi" style="padding:7px 8px;">${escapeHtml(row.pos)}</td>
+                      <td data-label="Ai nói (Part 3)" style="padding:7px 8px; color:var(--text-muted);">${escapeHtml(row.who)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+              <div class="th-quick" style="margin-top:8px; font-size:0.8rem; line-height:1.5;">
+                💡 <strong>Chụp nhanh A/B/C/D không cần dịch:</strong> Bỏ chữ đầu giống nhau (<code>At a / To / By / Some</code>) → chỉ giữ <strong>1–2 Danh từ chính</strong> hoặc <strong>Động từ + Danh từ</strong>. Nếu không kịp đọc hết cả 3 câu, <strong>ưu tiên đọc đủ 3 CÂU HỎI trước</strong> + A/B/C/D của Câu 1 & Câu 2!
+              </div>
+            </div>
+
+            <!-- 3. Nghe ở đâu & Còi báo -->
+            <div class="p34-section" id="p34SecListen">
+              <div class="p34-sec-head"><span>🔊</span> 3. Lúc nghe: Vị trí + Giọng Nam/Nữ + Còi báo đáp án</div>
+              <div class="p34-grid-2" style="margin-bottom:10px;">
+                <div class="p34-card">
+                  <strong style="font-size:0.84rem; color:var(--accent);">📍 99.6% đi đúng thứ tự Đầu → Giữa → Cuối</strong>
+                  <div style="font-size:0.81rem; line-height:1.5;">
+                    • <strong>0–10s đầu:</strong> Chốt Câu 1 (xong là nhảy mắt ngay xuống Câu 2).<br>
+                    • <strong>10–22s giữa:</strong> Chốt Câu 2.<br>
+                    • <strong>22–35s cuối:</strong> Chốt Câu 3.
+                  </div>
+                </div>
+                <div class="p34-card">
+                  <strong style="font-size:0.84rem; color:var(--accent);">🗣️ Riêng Part 3 — Luật giọng Nam (M) / Nữ (W)</strong>
+                  <div style="font-size:0.81rem; line-height:1.5;">
+                    • Hỏi <strong>hành động / lời nói</strong> (say, ask, suggest, will do, worried) → <strong>96% nằm ở CHÍNH NGƯỜI ĐÓ!</strong><br>
+                    • <strong>2 ngoại lệ nghe NGƯỜI KIA:</strong> (1) Hỏi nghề / chuyên môn / nơi làm / bị giao việc (~68% người kia nói); (2) Đáp cụt (<em>Certainly / I'll check it out</em>) → lấy danh từ người kia vừa nói ngay trước 1 câu!
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-bottom:6px;">🚨 Còi báo sắp tới đáp án (bấm 🔊 để nghe quen tai):</div>
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                ${d.signposts.map(sp => `
+                  <div class="p34-card" style="padding:10px 12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="th-chip" style="font-size:0.72rem;">${escapeHtml(sp.stage)}</span>
+                        <span style="font-size:0.73rem; font-weight:700; color:var(--text-muted);">${escapeHtml(sp.part)}</span>
+                      </div>
+                      <button type="button" class="p1-speak-btn" data-say-a="${escapeHtml(sp.audio)}" onclick="speakP34El(this)">🔊 Nghe mẫu</button>
+                    </div>
+                    <div style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--accent);">${escapeHtml(sp.phrases)}</div>
+                    <div style="font-size:0.8rem; color:var(--text-main); line-height:1.45;">→ ${escapeHtml(sp.meaning)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 4. 4 Bẫy đọc y hệt -->
+            <div class="p34-section" id="p34SecTraps">
+              <div class="p34-sec-head"><span>⚠️</span> 4. Cảnh báo 4 bẫy "Đọc y hệt nhưng SAI" (~21% đề)</div>
+              <div class="p34-grid-2">
+                ${d.traps.map(t => `
+                  <div class="p34-card">
+                    <strong style="font-size:0.84rem; color:#f59e0b;">${escapeHtml(t.title)}</strong>
+                    <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.45;">${escapeHtml(t.example)}</div>
+                    <div style="font-size:0.8rem; color:var(--text-main); font-weight:600; line-height:1.45;">✅ Né bẫy: ${escapeHtml(t.fix)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 5. Top 20 Cặp Paraphrase 1-đổi-1 -->
+            <div class="p34-section" id="p34SecPara">
+              <div class="p34-sec-head"><span>🔁</span> 5. Top 20 cặp đổi từ 1-đổi-1 tủ nhất ETS 2026 (Bấm 🔊 nghe cả 2 vế)</div>
+              <div class="p34-para-grid">
+                ${d.paraphrases.map((item, idx) => `
+                  <div class="p34-para-card">
+                    <div class="p34-para-body">
+                      <div class="p34-para-audio">#${idx + 1} 🎧 ${escapeHtml(item.audio)}</div>
+                      <div class="p34-para-ans">→ 📝 ${escapeHtml(item.answer)}</div>
+                    </div>
+                    <button type="button" class="p1-speak-btn" style="flex-shrink:0;" data-say-a="${escapeHtml(item.speakA)}" data-say-b="${escapeHtml(item.speakB)}" onclick="speakP34El(this)">🔊</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="th-trap" style="margin-top:8px; font-size:0.82rem; line-height:1.55;">
+              🏆 <strong>Ước tính mốc 450+ (tính cả lụi):</strong> Part 3 (16–20/39) + Part 4 (12–15/30) + Part 1–2 (16–19/31) = <strong>44–54/100 câu Nghe (~225–285 điểm Listening)</strong> — chỉ cần thêm ~200–225 điểm Đọc là đậu chắc 450+ ra trường!
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       // Khi đang tìm kiếm → tìm xuyên CẢ 2 tab (Ngữ pháp lõi + Đặc sản Part 6) để không bao giờ báo 0 kết quả oan!
       let rulesList;
       if (q) {
